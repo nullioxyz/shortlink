@@ -1,6 +1,6 @@
-# Páginas de link na bio — 3 templates
+# Páginas de link na bio — 5 templates
 
-Três conceitos visuais distintos, um único arquivo de dados por cliente,
+Cinco conceitos visuais distintos, um único arquivo de dados por cliente,
 HTML estático de verdade. Sem framework, sem CDN, sem backend.
 
 | Template | Para quem | A ideia |
@@ -9,6 +9,8 @@ HTML estático de verdade. Sem framework, sem CDN, sem backend.
 | `b-vitrine` | hamburgueria, pizzaria, barbearia, salão, lojinha de bairro | o **cardápio de parede à noite**: toldo listrado de bainha recortada, tipo gigante, preço com fio-guia e etiqueta adesiva |
 | `c-cartao` | dentista, advogado, contador, psicólogo, estética | o **cartão gravado**: filete duplo, selo-monograma e rótulos pendurados na margem |
 | `d-floricultura` | floricultura, garden, presentes | o **buquê com a etiqueta de barbante**: pedido por ocasião no topo, vitrine de alturas irregulares e faixa de data comemorativa |
+| `e-moda` | moda feminina, boutique, alfaiataria | **"escolha sua loja"**: editorial off-white com didone fina, fotos verticais sangrando e um seletor de unidade em CSS puro que re-mira todos os botões |
+| `f-meialuz` | moda feminina, loja de bairro, catálogo curto | **a régua que completa o título**: creme morno, serifa fina e um fio que corre do fim de cada título até a borda; no catálogo a peça entra inteira no quadro, sem corte, e cada uma tem seu botão de WhatsApp |
 
 ---
 
@@ -33,14 +35,19 @@ node build.mjs exemplos/a-alinhamento.json        a-oficina      --saida dist/a-
 node build.mjs exemplos/b-hamburgueria.json       b-vitrine      --saida dist/b-vitrine
 node build.mjs exemplos/c-odontologia.json        c-cartao       --saida dist/c-cartao
 node build.mjs exemplos/floricultura-ficticia.json d-floricultura --saida dist/d-alecrim
+node build.mjs exemplos/moda-ficticia.json           e-moda         --saida dist/e-velame
 ```
 
 E a demonstração da Tom Flores, montada só com o que eles já publicam
 (veja `exemplos/tom-flores-PENDENCIAS.md` antes de mostrar):
 
 ```bash
-node build.mjs exemplos/tom-flores.json d-floricultura --saida dist/d-tom-flores
+node build.mjs exemplos/tom-flores.json       d-floricultura --saida dist/d-tom-flores
+node build.mjs exemplos/michele-hoffmann.json e-moda         --saida dist/e-michele
+node build.mjs exemplos/majulita.json         f-meialuz      --saida dist/f-majulita
 ```
+
+Cada uma tem um `*-PENDENCIAS.md` ao lado, com o que ainda falta pedir.
 
 O build avisa no terminal o que está faltando (WhatsApp, horários, imagem de
 compartilhamento, contraste da cor escolhida) e **nunca quebra**: seção sem
@@ -143,12 +150,80 @@ Todos opcionais; os outros templates ignoram. O exemplo completo está em
 | `dataEspecial` | a faixa comemorativa: `ativa`, `titulo`, `texto`, `prazo`, `botao`, `mensagem`. `ativa: false` (ou tirar o bloco) desliga |
 | `entrega` | `resumo` mais uma lista de `itens` (bairro, taxa, prazo). Aceita só uma frase solta |
 
+### Campos extras do `e-moda`
+
+Todos opcionais; os outros templates ignoram. O exemplo completo está em
+`exemplos/moda-ficticia.json`.
+
+| Campo | O que é |
+|---|---|
+| `unidades` | as lojas da mesma marca: `nome`, `whatsapp` e, se tiver, `endereco`, `horarios`, `mapa`, `telefone`, `nota`. Com duas ou mais aparece o seletor "Escolha sua loja" |
+| `unidades[].vendedoras` | quem atende naquela loja: `nome`, `funcao`, `foto` e, se ela tiver número próprio, `whatsapp`. Sem `foto`, entra a marca da loja no lugar do retrato |
+| `estiloNome` | `"sans"` compõe o nome da marca na fonte de texto, como logotipo, em vez da serifa editorial. Use quando o letreiro do cliente for uma sem-serifa |
+| `galeria` | o catálogo de peças: `src`, `alt`, `nome`, `detalhe` e, se quiser, `mensagem`. Cada peça ganha um botão que abre o WhatsApp da loja escolhida citando aquela peça. A grade é um mosaico de células iguais |
+| `catalogoNota` | frase abaixo do título do catálogo, para avisar o que ainda falta (preço, tamanho) |
+| `logoCompleto` | `true` quando o arquivo do logo já traz o nome escrito: a imagem vira o cabeçalho e o nome em texto fica só para leitor de tela, sem repetir |
+| `envio` | o bloco "Compro de outra cidade": `titulo`, `texto`, `botao`, `mensagem` |
+| `atendimento` | botão extra: `rotulo`, `link`, `nota`. Sem `link`, some |
+| `tiktok`, `facebook` | só o usuário; a seção de redes aparece com pelo menos um link |
+
+**O seletor de loja é CSS puro** — campo de rádio mais `:has()`, nenhuma linha
+de JavaScript. Escolher a unidade re-mira o botão de envio e os quatro de
+ocasião. Em navegador sem `:has()` o seletor se esconde sozinho e cada botão
+aparece uma vez por loja, com o nome da unidade escrito: a página fica mais
+longa, mas nada quebra.
+
+**Nenhuma foto é recortada.** O quadro de cada imagem é travado na proporção
+do próprio arquivo, lida pelo build. Serve para moda, onde cortar a peça ou o
+rosto não é opção.
+
+O `e-moda` **não desenha** `avaliacoes`, `diferenciais`, `vitrine`, `servicos`
+nem `dataEspecial`. Se vierem no JSON, o build avisa no terminal.
+
 **`tom: "sobrio"` é para a coroa de flores.** Tira a cor de destaque, tira a
 marca botânica, diminui o rótulo e deixa a faixa sem animação nenhuma. É luto,
 não promoção — não mude isso para "vender melhor".
 
 O `d-floricultura` **não desenha** `avaliacoes` nem `diferenciais`. Se vierem no
 JSON, o build avisa no terminal em vez de engolir calado.
+
+### Campos extras do `f-meialuz`
+
+Todos opcionais; os outros templates ignoram. O exemplo está em
+`exemplos/majulita.json` (loja de verdade — leia o
+`exemplos/majulita-PENDENCIAS.md` antes de mostrar).
+
+| Campo | O que é |
+|---|---|
+| `tons` | as três cores da página: `fundo`, `alt` (as faixas e os cartões claros) e `tinta` (o texto sobre o fundo). O template traz um padrão escuro — café quase preto, creme e dourado — e o JSON troca o que quiser. **O build deriva o resto a partir daí** (texto apagado, fios, tinta dos cartões) conferindo o contraste a cada build, então inverter a página de escura para clara não quebra nenhuma legibilidade |
+| `whatsappLink` | um link pronto de WhatsApp no lugar do número: o atalho `wa.me/message/XXXX` do WhatsApp Business. Serve de quebra-galho — veja o aviso abaixo |
+| `galeriaTitulo` | o título do catálogo. Padrão: "O catálogo" |
+| `galeriaBotao` | o texto do botão de cada cartão. Padrão: "Quero esta peça" |
+| `galeriaNota` | frase abaixo do título. Sem ela, e sem número de WhatsApp, entra sozinho o aviso da conversa em branco |
+| `galeria[]` | uma peça por item: `src`, `alt`, `nome` ("Saia tricô evasê"), `detalhe` (as cores) e, se quiser, `mensagem`. Sem `mensagem`, o build escreve "Olá! Vim pelo site da *loja* e me interessei por: *peça*." |
+| `momentosTitulo` | o título da seção de `ocasioes`. Padrão: "Por momento" |
+
+O `f-meialuz` usa `ocasioes`, `unidades`, `endereco`, `horarios`, `mapa`,
+`envio`, `atendimento` e as redes exatamente como os outros. Cada um só
+aparece se estiver no JSON. Ele **não desenha** `avaliacoes`, `diferenciais`,
+`vitrine`, `servicos`, `dataEspecial` nem `entrega` — se vierem, o build avisa.
+
+**Nenhuma peça é cortada.** No catálogo cada foto entra inteira num quadro de
+proporção fixa (`object-fit: contain`), com uma mata clara de 8 px em volta.
+Assim a grade alinha nas duas pontas — e os botões de todas as peças caem na
+mesma linha — sem que ninguém perca a barra da saia. É a diferença para o
+`e-moda`, que preenche a célula (`cover`) e aceita o corte.
+
+**Sobre o `whatsappLink`.** Conferido contra o servidor do WhatsApp:
+`wa.me/message/XXXX?text=…` **descarta a mensagem** — o 302 do `wa.me` manda
+para `api.whatsapp.com/message/XXXX?autoload=1&app_absent=0` e o `text=` fica
+pelo caminho. Já `api.whatsapp.com/message/XXXX?text=…` carrega o parâmetro
+até o fim. Por isso o build **reescreve o atalho para essa forma** antes de
+anexar o texto, e cada peça do catálogo abre o WhatsApp citando o próprio nome.
+
+Ainda assim é quebra-galho: só o número em `whatsapp` garante a mensagem em
+qualquer aparelho. Com o atalho, **teste no celular antes de entregar** — o
+build avisa no terminal toda vez.
 
 Só `nome` e `whatsapp` são realmente obrigatórios. Testado: com esses dois a
 página gera e fica apresentável.
@@ -213,7 +288,7 @@ Entre 100 e 140 KB por cliente, com fonte e tudo.
   a página não pula enquanto as fotos carregam.
 - **JSON-LD `LocalBusiness`** com endereço, horários, avaliações e catálogo
   de serviços. O `@type` muda por template (`AutoRepair`, `LocalBusiness`,
-  `ProfessionalService`, `Florist`). Os produtos da vitrine entram no catálogo
+  `ProfessionalService`, `Florist`, `ClothingStore`). Os produtos da vitrine entram no catálogo
   como `Product` — sem preço numérico, porque o campo é texto livre.
 - **Favicon** é gerado em SVG embutido, com as iniciais sobre a cor de
   destaque. Nenhum arquivo extra.
@@ -226,7 +301,8 @@ Entre 100 e 140 KB por cliente, com fonte e tudo.
 build.mjs            o gerador
 cliente.json         esqueleto em branco, para copiar por cliente
 nucleo/              dados, cor, horários, imagem, <head>, aberto.js, licença das fontes
-templates/           a-oficina, b-vitrine, c-cartao, d-floricultura
+templates/           a-oficina, b-vitrine, c-cartao, d-floricultura,
+                     e-moda, f-meialuz
                      (render.mjs + estilo.css + fontes)
 exemplos/            os três negócios fictícios de demonstração
 _fontes/             de onde as woff2 vieram, com o script de download

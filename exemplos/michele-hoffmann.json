@@ -1,0 +1,106 @@
+{
+  "indexar": false,
+  "nome": "Michele Hoffmann",
+  "ramo": "Moda feminina do P ao Plus Size",
+  "subtitulo": "Looks versáteis e atemporais do P ao Plus Size",
+  "desde": 2018,
+  "descricao": "Looks versáteis e atemporais do P ao Plus Size, desde 2018. Duas lojas e envio para todo o Brasil.",
+  "cor": "#6e1e33",
+  "logo": "imagens/michele-hoffmann/logo.svg",
+  "unidades": [
+    {
+      "nome": "Júlio",
+      "whatsapp": "5567991724993",
+      "endereco": {
+        "rua": "Av. Júlio de Castilho, 78"
+      },
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Av.%20J%C3%BAlio%20de%20Castilho%2C%2078",
+      "vendedoras": [
+        {
+          "nome": "Karen",
+          "funcao": "vendedora",
+          "foto": "imagens/michele-hoffmann/karen.webp",
+          "fotoAlt": "Karen, vendedora da loja Júlio"
+        }
+      ]
+    },
+    {
+      "nome": "Rodolfo",
+      "whatsapp": "5567999835155",
+      "endereco": {
+        "rua": "Av. Rodolfo José Pinho, 1541"
+      },
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Av.%20Rodolfo%20Jos%C3%A9%20Pinho%2C%201541",
+      "vendedoras": [
+        {
+          "nome": "Carla",
+          "funcao": "vendedora"
+        },
+        {
+          "nome": "Daniela",
+          "funcao": "vendedora"
+        }
+      ]
+    }
+  ],
+  "envio": {
+    "titulo": "Compro de outra cidade",
+    "texto": "Enviamos para todo o Brasil.",
+    "botao": "Falar sobre envio",
+    "mensagem": "Olá! Vim pela página da Michele Hoffmann. Sou de outra cidade e queria saber sobre envio. Procuro ______ no tamanho ______."
+  },
+  "ocasioes": [
+    {
+      "rotulo": "Trabalho",
+      "mensagem": "Olá! Vim pela página da Michele Hoffmann. Procuro peças para trabalhar. Visto tamanho ______."
+    },
+    {
+      "rotulo": "Festa",
+      "mensagem": "Olá! Vim pela página da Michele Hoffmann. Procuro um look de festa. A ocasião é ______ e visto tamanho ______."
+    },
+    {
+      "rotulo": "Dia a dia",
+      "mensagem": "Olá! Vim pela página da Michele Hoffmann. Procuro peças para o dia a dia. Visto tamanho ______."
+    },
+    {
+      "rotulo": "Plus Size",
+      "mensagem": "Olá! Vim pela página da Michele Hoffmann. Procuro peças plus size. Visto tamanho ______."
+    }
+  ],
+  "galeria": [
+    {
+      "src": "imagens/michele-hoffmann/vitrine-perolas.webp",
+      "nome": "Blusa de gola de pérolas",
+      "detalhe": "Off-white, sem manga, com calça vermelha de amarrar.",
+      "alt": "Manequim com blusa off-white de gola de pérolas e calça vermelha, ao lado de uma arara de blusas em tons pastel"
+    },
+    {
+      "src": "imagens/michele-hoffmann/rendas-manequim.webp",
+      "nome": "Blusa de renda",
+      "detalhe": "Manga curta, com barra rendada.",
+      "alt": "Blusas de renda branca em manequim e em cabides, na loja"
+    },
+    {
+      "src": "imagens/michele-hoffmann/bolsas-prateleira.webp",
+      "nome": "Bolsa de couro com carteira",
+      "detalhe": "Preta, bege e verde, com ferragem dourada.",
+      "alt": "Bolsas de couro preta, bege e verde sobre prateleira branca"
+    },
+    {
+      "src": "imagens/michele-hoffmann/rendas-cabide.webp",
+      "nome": "Blusa de renda nas quatro cores",
+      "detalhe": "Preta, marrom, creme e branca.",
+      "alt": "Quatro blusas de renda em cabides, nas cores preta, marrom, creme e branca"
+    },
+    {
+      "src": "imagens/michele-hoffmann/bolsas-couro.webp",
+      "nome": "Bolsa tote de couro",
+      "detalhe": "Off-white, marrom e verde, com carteira combinando.",
+      "alt": "Bolsas de couro off-white, marrom e verde expostas na loja"
+    }
+  ],
+  "og": "imagens/michele-hoffmann/og.webp",
+  "estiloNome": "sans",
+  "logoCompleto": true,
+  "catalogoNota": "Descrições escritas a partir das fotos — tamanhos, cores disponíveis e preços a gente passa no WhatsApp."
+}

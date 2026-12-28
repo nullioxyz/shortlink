@@ -162,7 +162,7 @@ ${d.whatsLink ? `          <a class="acao acao--principal" href="${esc(d.whatsLi
 ${d.desde || d.cidadeUf ? `      <p class="rodape__creditos">${t(d.nome)}${d.desde ? ` — desde ${esc(d.desde)}` : ""}${d.cidadeUf ? `, ${t(d.cidadeUf)}` : ""}</p>\n` : ""}
     </footer>
   </div>
-${d.horarios ? `  <script src="aberto.js" defer></script>\n` : ""}</body>
+${d.horarios ? `  <script src="aberto.js${d.versao ? `?v=${d.versao}` : ""}" defer></script>\n` : ""}</body>
 </html>
 `;
 }

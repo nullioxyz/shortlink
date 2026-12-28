@@ -1,0 +1,55 @@
+{
+  "indexar": false,
+  "nome": "Majulita",
+  "ramo": "Moda feminina",
+  "descricao": "Catálogo da Majulita: veja as peças e fale direto no WhatsApp.",
+  "whatsappLink": "https://wa.me/message/FFECN4PNLRBAD1",
+  "mensagem": "Olá! Vim pelo site da Majulita e queria ver as peças.",
+  "cor": "#c89a5b",
+  "tons": {
+    "fundo": "#faf6f0",
+    "alt": "#ffffff",
+    "tinta": "#2a2118"
+  },
+  "logo": "imagens/majulita/logo.webp",
+  "galeriaTitulo": "Catálogo",
+  "galeriaBotao": "Quero esta peça",
+  "galeria": [
+    {
+      "src": "imagens/majulita/saia-tricot.webp",
+      "nome": "Saia tricô evasê",
+      "detalhe": "Rosa, branca, vermelha e marinho",
+      "alt": "Quatro saias de tricô evasê penduradas em cabides de madeira, nas cores rosa, branca, vermelha e azul-marinho, com a etiqueta da Majulita"
+    },
+    {
+      "src": "imagens/majulita/top-corselet.webp",
+      "nome": "Top corselet de alça",
+      "detalhe": "Off-white, marrom e preto",
+      "alt": "Quatro tops corselet de alça fina em cabides de madeira, dois off-white, um marrom e um preto"
+    },
+    {
+      "src": "imagens/majulita/top-laco.webp",
+      "nome": "Top de alça com laço",
+      "detalhe": "Vermelho, off-white, amarelo, marrom, preto e verde-água",
+      "alt": "Vários tops de alça com laço no ombro, dispostos no chão de madeira clara, nas cores vermelha, off-white, amarela, marrom, preta e verde-água"
+    },
+    {
+      "src": "imagens/majulita/short-alfaiataria.webp",
+      "nome": "Short de alfaiataria",
+      "detalhe": "Preto, rosa e azul-claro",
+      "alt": "Três shorts de alfaiataria em cabides de madeira, nas cores preta, rosa e azul-claro"
+    },
+    {
+      "src": "imagens/majulita/calca-pantalona.webp",
+      "nome": "Calça jeans pantalona",
+      "detalhe": "Jeans escuro",
+      "alt": "Duas calças jeans pantalona de lavagem escura penduradas na arara da loja"
+    },
+    {
+      "src": "imagens/majulita/renda-babados.webp",
+      "nome": "Top de renda com babados",
+      "detalhe": "Preto e vermelho",
+      "alt": "Dois tops de renda com babados e alças de amarrar, um preto e um vermelho, em cabides de madeira"
+    }
+  ]
+}

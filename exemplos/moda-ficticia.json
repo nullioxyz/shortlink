@@ -1,0 +1,190 @@
+{
+  "indexar": true,
+  "site": "https://ateliervelame.example.com",
+  "nome": "Velame",
+  "ramo": "Alfaiataria e moda feminina",
+  "slogan": "Peça provada na loja, ajustada na hora e entregue no mesmo dia.",
+  "desde": 2014,
+  "cidade": "Campo Grande",
+  "uf": "MS",
+  "cor": "#2f4858",
+  "endereco": {
+    "rua": "Rua Marechal Rondon, 820",
+    "bairro": "Centro",
+    "cidade": "Campo Grande",
+    "uf": "MS",
+    "cep": "79002-000"
+  },
+  "cnpj": "00.000.000/0001-00",
+  "telefone": "(67) 3000-0000",
+  "email": "contato@ateliervelame.example.com",
+  "instagram": "velame.exemplo",
+  "tiktok": "velame.exemplo",
+  "facebook": "velame.exemplo",
+  "unidades": [
+    {
+      "nome": "Centro",
+      "whatsapp": "(67) 99000-0000",
+      "endereco": {
+        "rua": "Rua Marechal Rondon, 820",
+        "bairro": "Centro",
+        "cidade": "Campo Grande",
+        "uf": "MS"
+      },
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Rua+Marechal+Rondon+820+Campo+Grande+MS",
+      "horarios": {
+        "seg": [
+          [
+            "09:00",
+            "18:30"
+          ]
+        ],
+        "ter": [
+          [
+            "09:00",
+            "18:30"
+          ]
+        ],
+        "qua": [
+          [
+            "09:00",
+            "18:30"
+          ]
+        ],
+        "qui": [
+          [
+            "09:00",
+            "18:30"
+          ]
+        ],
+        "sex": [
+          [
+            "09:00",
+            "18:30"
+          ]
+        ],
+        "sab": [
+          [
+            "09:00",
+            "13:00"
+          ]
+        ],
+        "dom": []
+      },
+      "vendedoras": [
+        {
+          "nome": "Rita",
+          "funcao": "alfaiataria"
+        },
+        {
+          "nome": "Sueli",
+          "funcao": "festa e formatura"
+        },
+        {
+          "nome": "Tatiane",
+          "funcao": "plus size"
+        }
+      ]
+    },
+    {
+      "nome": "Shopping",
+      "whatsapp": "(67) 99000-1111",
+      "endereco": {
+        "rua": "Av. Afonso Pena, 4100",
+        "complemento": "piso L2, loja 212",
+        "bairro": "Santa Fé",
+        "cidade": "Campo Grande",
+        "uf": "MS"
+      },
+      "mapa": "https://www.google.com/maps/search/?api=1&query=Av.+Afonso+Pena+4100+Campo+Grande+MS",
+      "nota": "Entrada pelo estacionamento coberto.",
+      "horarios": {
+        "seg": [
+          [
+            "10:00",
+            "22:00"
+          ]
+        ],
+        "ter": [
+          [
+            "10:00",
+            "22:00"
+          ]
+        ],
+        "qua": [
+          [
+            "10:00",
+            "22:00"
+          ]
+        ],
+        "qui": [
+          [
+            "10:00",
+            "22:00"
+          ]
+        ],
+        "sex": [
+          [
+            "10:00",
+            "22:00"
+          ]
+        ],
+        "sab": [
+          [
+            "10:00",
+            "22:00"
+          ]
+        ],
+        "dom": [
+          [
+            "13:00",
+            "19:00"
+          ]
+        ]
+      },
+      "vendedoras": [
+        {
+          "nome": "Vanessa",
+          "funcao": "dia a dia"
+        },
+        {
+          "nome": "Yara",
+          "funcao": "ajustes e provas"
+        }
+      ]
+    }
+  ],
+  "envio": {
+    "titulo": "Compro de outra cidade",
+    "texto": "Mandamos foto e medida da peça antes de fechar, e enviamos para todo o Brasil pelos Correios ou por transportadora.",
+    "botao": "Falar sobre envio",
+    "mensagem": "Olá! Vim pela página da Velame. Sou de ______ e queria saber sobre envio. Procuro ______ no tamanho ______."
+  },
+  "ocasioes": [
+    {
+      "rotulo": "Trabalho",
+      "nota": "Alfaiataria, camisaria e o que aguenta o dia inteiro.",
+      "mensagem": "Olá! Vim pela página da Velame. Procuro peças para trabalhar. Visto tamanho ______."
+    },
+    {
+      "rotulo": "Festa",
+      "nota": "Vestido, macacão e a saia que combina com o que você já tem.",
+      "mensagem": "Olá! Vim pela página da Velame. Procuro um look de festa. A ocasião é ______ e visto tamanho ______."
+    },
+    {
+      "rotulo": "Dia a dia",
+      "nota": "Malha, linho e jeans que não amassam no caminho.",
+      "mensagem": "Olá! Vim pela página da Velame. Procuro peças para o dia a dia. Visto tamanho ______."
+    },
+    {
+      "rotulo": "Plus Size",
+      "nota": "Grade do 46 ao 56, com ajuste de barra incluso.",
+      "mensagem": "Olá! Vim pela página da Velame. Procuro peças plus size. Visto tamanho ______."
+    }
+  ],
+  "atendimento": {
+    "rotulo": "Catálogo da semana",
+    "nota": "Fotos, tamanhos e preços do que entrou nesta semana, atualizado toda terça.",
+    "link": "https://ateliervelame.example.com/catalogo"
+  }
+}

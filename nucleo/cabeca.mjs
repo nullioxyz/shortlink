@@ -16,7 +16,15 @@ function favicon(d) {
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
-export function cabeca(d, { fontes = [], tema }) {
+/**
+ * @param {object} opcoes
+ * @param {string[]} opcoes.fontes  woff2 a pré-carregar
+ * @param {string}   opcoes.tema    cor da barra do navegador
+ * @param {object}   opcoes.vars    variáveis CSS extras do template, já
+ *   calculadas pelo render (tons derivados, por exemplo). Template que não
+ *   passa nada continua recebendo exatamente o mesmo <style> de antes.
+ */
+export function cabeca(d, { fontes = [], tema, vars = {} }) {
   const url = d.site || "";
   const ogImg = d.og ? (url ? `${url}/${d.og.replace(/^\//, "")}` : d.og) : "";
   const p = d.paleta;
@@ -39,7 +47,7 @@ ${d.descricao ? `  <meta property="og:description" content="${esc(d.descricao)}"
   }${ogImg ? `  <meta property="og:image" content="${esc(ogImg)}">\n  <meta property="og:image:alt" content="${esc(d.nome)}">\n` : ""}  <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="${ogImg ? "summary_large_image" : "summary"}">
 ${preload ? preload + "\n" : ""}  <link rel="icon" href="${favicon(d)}">
-  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="estilo.css${d.versao ? `?v=${d.versao}` : ""}">
   <style>
     :root {
       --nome-ajuste: ${d.ajusteNome};
@@ -51,7 +59,7 @@ ${preload ? preload + "\n" : ""}  <link rel="icon" href="${favicon(d)}">
       --cor-forte: ${p.forte};
       --cor-veu: ${p.veu};
       --cor-fraca: ${p.fraca};
-    }
+${Object.entries(vars).map(([k, v]) => `      --${k}: ${v};`).join("\n")}${Object.keys(vars).length ? "\n" : ""}    }
   </style>
   <script type="application/ld+json">${escJson(d.jsonLd)}</script>`;
 }

@@ -64,9 +64,140 @@ function normalizarAvaliacoes(bruto) {
   })).filter((a) => a.texto);
 }
 
-/** Monta um link de WhatsApp com a mensagem já escrita. */
-function linkWhats(whats, mensagem) {
-  return whats && mensagem ? `https://wa.me/${whats}?text=${encodeURIComponent(mensagem)}` : "";
+/**
+ * Monta um link de WhatsApp com a mensagem já escrita.
+ *
+ * `direto` é um link pronto que o cliente mandou no lugar do número — o
+ * atalho `wa.me/message/XXXX` do WhatsApp Business.
+ *
+ * Testado contra o servidor: `wa.me/message/XXXX?text=…` **descarta a
+ * mensagem** — o 302 do wa.me redireciona para
+ * `api.whatsapp.com/message/XXXX?autoload=1&app_absent=0` e o `text=` não vai
+ * junto. Já o `api.whatsapp.com/message/XXXX?text=…` carrega o parâmetro até
+ * o fim. Por isso o atalho é reescrito para essa forma antes de levar o texto.
+ *
+ * Mesmo assim o atalho é um quebra-galho: só o número em `whatsapp` garante a
+ * mensagem em todo aparelho. Com o atalho, teste no celular antes de entregar.
+ */
+export function linkWhats(whats, mensagem, direto = "") {
+  if (whats && mensagem) return `https://wa.me/${whats}?text=${encodeURIComponent(mensagem)}`;
+  if (!direto) return "";
+  if (!mensagem) return direto;
+  const curto = direto.match(/^https:\/\/wa\.me\/message\/([A-Za-z0-9]+)\/?$/i);
+  const base = curto ? `https://api.whatsapp.com/message/${curto[1]}` : direto;
+  return `${base}${base.includes("?") ? "&" : "?"}text=${encodeURIComponent(mensagem)}`;
+}
+
+/** Aceita só links de WhatsApp, para não virar porta de saída para qualquer URL. */
+function linkDeWhatsapp(bruto) {
+  const v = texto(bruto);
+  return /^https:\/\/(wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com)\//i.test(v) ? v : "";
+}
+
+/**
+ * Unidades da mesma marca (duas lojas, dois WhatsApp). Cada uma carrega o
+ * próprio número, endereço e horário — tudo opcional menos o nome.
+ */
+function normalizarVendedoras(bruto, nome, unidade, whatsUnidade) {
+  return lista(bruto).map((v) => {
+    if (typeof v === "string") v = { nome: v };
+    const pessoa = texto(v?.nome);
+    if (!pessoa) return null;
+    const whats = numeroWhatsapp(v?.whatsapp) || whatsUnidade;
+    const mensagem = texto(v?.mensagem)
+      || `Olá, ${pessoa}! Vim pela página da ${nome}${unidade ? ` e queria falar com a loja ${unidade}` : ""}.`;
+    return {
+      nome: pessoa,
+      foto: texto(v?.foto),
+      fotoAlt: texto(v?.fotoAlt),
+      funcao: texto(v?.funcao),
+      whats,
+      mensagem,
+      link: linkWhats(whats, mensagem),
+    };
+  }).filter((v) => v && v.link);
+}
+
+function normalizarUnidades(bruto, nome) {
+  return lista(bruto).map((u, i) => {
+    if (!u || typeof u !== "object") return null;
+    const rotulo = texto(u.nome) || `Unidade ${i + 1}`;
+    const whats = numeroWhatsapp(u.whatsapp);
+    const direto = linkDeWhatsapp(u.whatsappLink);
+    const telefone = texto(u.telefone);
+    const horarios = normalizarHorarios(u.horarios);
+    const mensagem = texto(u.mensagem) || `Olá! Vim pela página da ${nome} e queria falar com a loja ${rotulo}.`;
+    return {
+      nome: rotulo,
+      id: `u${i}`,
+      whats,
+      whatsFmt: whats ? formatarTelefone(whats) : "",
+      mensagem,
+      direto,
+      mensagemPronta: Boolean(whats),
+      link: linkWhats(whats, mensagem, direto),
+      telefone,
+      telefoneFmt: formatarTelefone(telefone),
+      telefoneLink: telefone ? `tel:+55${telefone.replace(/\D/g, "").replace(/^55/, "")}` : "",
+      endereco: montarEndereco(u.endereco),
+      mapa: texto(u.mapa),
+      horarios,
+      horariosGrupos: agruparHorarios(horarios),
+      nota: texto(u.nota),
+      vendedoras: normalizarVendedoras(u.vendedoras, nome, rotulo, whats),
+    };
+  }).filter((u) => u && (u.whats || u.direto));
+}
+
+/**
+ * Fotos editoriais que o template distribui entre as seções.
+ *
+ * Cada foto também pode ser um item de catálogo: com `nome` ("Saia tricô
+ * evasê") e `detalhe` ("Rosa, branca, vermelha e marinho") ela ganha legenda
+ * e botão próprio de WhatsApp. Sem `nome`, continua sendo só uma foto — é
+ * assim que o e-moda usa.
+ */
+function normalizarGaleria(bruto, nome, whats, direto) {
+  return lista(bruto).map((g, i) => {
+    if (typeof g === "string") g = { src: g };
+    const src = texto(g?.src) || texto(g?.foto);
+    if (!src) return null;
+    const titulo = texto(g?.nome);
+    // A mensagem leva as duas coisas que a loja precisa saber de cara: de
+    // onde a pessoa veio e qual peça ela estava olhando.
+    const mensagem = texto(g?.mensagem) || (titulo
+      ? `Olá! Vim pelo site da ${nome} e me interessei por: ${titulo}.`
+      : `Olá! Vim pelo site da ${nome} e me interessei pela foto ${i + 1} do catálogo.`);
+    return {
+      src,
+      alt: texto(g?.alt),
+      nome: titulo,
+      detalhe: texto(g?.detalhe),
+      mensagem,
+      link: linkWhats(whats, mensagem, direto),
+    };
+  }).filter(Boolean);
+}
+
+/** Bloco de "compro de outra cidade": envio para fora. */
+function normalizarEnvio(bruto, nome) {
+  if (!bruto || typeof bruto !== "object") return null;
+  const titulo = texto(bruto.titulo);
+  if (!titulo) return null;
+  return {
+    titulo,
+    texto: texto(bruto.texto),
+    botao: texto(bruto.botao) || "Falar no WhatsApp",
+    mensagem: texto(bruto.mensagem) || `Olá! Vim pela página da ${nome} e compro de outra cidade. Queria saber sobre envio.`,
+  };
+}
+
+/** Botão opcional de atendimento automático (catálogo, bot, loja virtual). */
+function normalizarAtendimento(bruto) {
+  if (!bruto || typeof bruto !== "object") return null;
+  const link = texto(bruto.link);
+  if (!link) return null;
+  return { rotulo: texto(bruto.rotulo) || "Atendimento automático", link, nota: texto(bruto.nota) };
 }
 
 /**
@@ -160,7 +291,11 @@ function montarEndereco(e) {
 
 export function normalizar(bruto, baseTemplate) {
   const nome = texto(bruto?.nome) || "Sem nome";
-  const whats = numeroWhatsapp(bruto?.whatsapp);
+  const unidades = normalizarUnidades(bruto?.unidades, nome);
+  // Sem WhatsApp no topo, o da primeira unidade vira o padrão da página.
+  const whats = numeroWhatsapp(bruto?.whatsapp) || unidades[0]?.whats || "";
+  // Link pronto do WhatsApp, para quem mandou o atalho em vez do número.
+  const whatsDireto = linkDeWhatsapp(bruto?.whatsappLink) || unidades[0]?.direto || "";
   const mensagem = texto(bruto?.mensagem) || `Olá! Vim pela página do ${nome} e queria um orçamento.`;
   const horarios = normalizarHorarios(bruto?.horarios);
   const endereco = montarEndereco(bruto?.endereco);
@@ -176,8 +311,16 @@ export function normalizar(bruto, baseTemplate) {
   const limite = baseTemplate.limiteNome || 10;
   const ajusteNome = Math.min(1, Math.round((limite / Math.max(maiorPalavra, 1)) * 1000) / 1000);
 
+  // Tons da página: o template traz os padrões e o JSON pode trocar os três
+  // (campo "tons"). A derivação de contraste usa os valores já trocados —
+  // senão a garantia de AA valeria para um fundo que não está mais lá.
+  const tons = {
+    fundo: lerHex(bruto?.tons?.fundo, baseTemplate.fundo),
+    alt: lerHex(bruto?.tons?.alt, baseTemplate.fundoAlt),
+    tinta: lerHex(bruto?.tons?.tinta, baseTemplate.tinta),
+  };
   const cor = lerHex(bruto?.cor, baseTemplate.corPadrao);
-  const paleta = tokensDeCor(cor, baseTemplate.fundo, baseTemplate.tinta, baseTemplate.fundoAlt);
+  const paleta = tokensDeCor(cor, tons.fundo, tons.tinta, tons.alt);
 
   const site = texto(bruto?.site).replace(/\/$/, "");
   const slogan = texto(bruto?.slogan);
@@ -190,6 +333,15 @@ export function normalizar(bruto, baseTemplate) {
   const dados = {
     nome,
     ramo: texto(bruto?.ramo),
+    // Linha de apresentação da marca. Sem ela, o template compõe a partir de
+    // "ramo" e "desde".
+    subtitulo: texto(bruto?.subtitulo),
+    // "sans" quando o letreiro da marca do cliente é uma sem-serifa e o nome
+    // precisa ser composto como logotipo, não como título editorial.
+    estiloNome: texto(bruto?.estiloNome) === "sans" ? "sans" : "serifa",
+    // true quando o arquivo da logo já contém o nome escrito: aí a imagem vira
+    // o cabeçalho e o nome em texto fica só para leitor de tela, sem repetir.
+    logoCompleto: bruto?.logoCompleto === true,
     tempo: texto(bruto?.tempo),
     slogan,
     descricao,
@@ -204,7 +356,11 @@ export function normalizar(bruto, baseTemplate) {
     telefoneLink: telefone ? `tel:+55${telefone.replace(/\D/g, "").replace(/^55/, "")}` : "",
     whats,
     whatsFmt: whats ? formatarTelefone(whats) : "",
-    whatsLink: whats ? `https://wa.me/${whats}?text=${encodeURIComponent(mensagem)}` : "",
+    whatsLink: linkWhats(whats, mensagem, whatsDireto),
+    whatsDireto,
+    // Só dá para entregar a conversa já escrita quando existe um número de
+    // verdade. Com o atalho wa.me/message o WhatsApp ignora o ?text=.
+    mensagemPronta: Boolean(whats),
     mensagem,
     instagram,
     instagramLink: instagram ? `https://instagram.com/${instagram}` : "",
@@ -220,8 +376,19 @@ export function normalizar(bruto, baseTemplate) {
     ocasioes: normalizarOcasioes(bruto?.ocasioes, nome, whats),
     vitrine: normalizarVitrine(bruto?.vitrine, nome, whats),
     vitrineNota: texto(bruto?.vitrineNota),
+    catalogoNota: texto(bruto?.catalogoNota),
     dataEspecial: normalizarDataEspecial(bruto?.dataEspecial, nome, whats),
     entrega: normalizarEntrega(bruto?.entrega),
+    unidades,
+    galeria: normalizarGaleria(bruto?.galeria, nome, whats, whatsDireto),
+    galeriaTitulo: texto(bruto?.galeriaTitulo),
+    galeriaNota: texto(bruto?.galeriaNota),
+    galeriaBotao: texto(bruto?.galeriaBotao),
+    momentosTitulo: texto(bruto?.momentosTitulo),
+    envio: normalizarEnvio(bruto?.envio, nome),
+    atendimento: normalizarAtendimento(bruto?.atendimento),
+    tiktok: texto(bruto?.tiktok).replace(/^@/, "").replace(/^https?:\/\/(www\.)?tiktok\.com\/@?/, "").replace(/\/$/, ""),
+    facebook: texto(bruto?.facebook).replace(/^https?:\/\/(www\.)?facebook\.com\//, "").replace(/\/$/, ""),
     logo: texto(bruto?.logo),
     foto: texto(bruto?.foto),
     fotoAlt: texto(bruto?.fotoAlt),
@@ -229,11 +396,15 @@ export function normalizar(bruto, baseTemplate) {
     site,
     indexar: bruto?.indexar !== false,
     paleta,
+    tons,
     ajusteNome,
     base: baseTemplate,
   };
 
-  dados.titulo = [nome, slogan || (cidade && `${cidade}${uf ? "/" + uf : ""}`)]
+  dados.tiktokLink = dados.tiktok ? `https://www.tiktok.com/@${dados.tiktok}` : "";
+  dados.facebookLink = dados.facebook ? `https://www.facebook.com/${dados.facebook}` : "";
+
+  dados.titulo = [nome, slogan || dados.ramo || (cidade && `${cidade}${uf ? "/" + uf : ""}`)]
     .filter(Boolean).join(" — ").slice(0, 70);
 
   dados.jsonLd = montarJsonLd(dados);
@@ -250,19 +421,50 @@ function montarJsonLd(d) {
     url: d.site || undefined,
     image: d.og && d.site ? `${d.site}/${d.og.replace(/^\//, "")}` : undefined,
     foundingDate: d.desde || undefined,
-    sameAs: d.instagramLink ? [d.instagramLink] : undefined,
+    sameAs: [d.instagramLink, d.tiktokLink, d.facebookLink].filter(Boolean).length
+      ? [d.instagramLink, d.tiktokLink, d.facebookLink].filter(Boolean)
+      : undefined,
     hasMap: d.mapa || undefined,
     email: d.email || undefined,
   };
-  if (d.endereco) {
+  // Sem endereço no topo, vale o da primeira unidade: um LocalBusiness sem
+  // address nenhum é um sinal fraco para busca.
+  const enderecoPrincipal = d.endereco || d.unidades?.[0]?.endereco || null;
+  if (!d.hasMap && d.unidades?.[0]?.mapa) ld.hasMap = d.unidades[0].mapa;
+  if (enderecoPrincipal) {
+    const e = enderecoPrincipal;
     ld.address = {
       "@type": "PostalAddress",
-      streetAddress: d.endereco.rua || undefined,
-      addressLocality: d.endereco.cidade || d.cidade || undefined,
-      addressRegion: d.endereco.uf || d.uf || undefined,
-      postalCode: d.endereco.cep || undefined,
+      streetAddress: e.rua || undefined,
+      addressLocality: e.cidade || d.cidade || undefined,
+      addressRegion: e.uf || d.uf || undefined,
+      postalCode: e.cep || undefined,
       addressCountry: "BR",
     };
+  }
+  // Duas lojas ou mais: cada uma vira uma filial com endereço e horário próprios.
+  if ((d.unidades?.length ?? 0) > 1) {
+    ld.department = d.unidades.map((u) => {
+      const filial = {
+        "@type": d.base.tipoSchema || "LocalBusiness",
+        name: `${d.nome} — ${u.nome}`,
+        telephone: u.telefoneFmt || u.whatsFmt || undefined,
+        hasMap: u.mapa || undefined,
+      };
+      if (u.endereco) {
+        filial.address = {
+          "@type": "PostalAddress",
+          streetAddress: u.endereco.rua || undefined,
+          addressLocality: u.endereco.cidade || d.cidade || undefined,
+          addressRegion: u.endereco.uf || d.uf || undefined,
+          postalCode: u.endereco.cep || undefined,
+          addressCountry: "BR",
+        };
+      }
+      const horas = horariosSchema(u.horarios);
+      if (horas.length) filial.openingHoursSpecification = horas;
+      return filial;
+    });
   }
   const horas = horariosSchema(d.horarios);
   if (horas.length) ld.openingHoursSpecification = horas;

@@ -41,7 +41,7 @@ export function contraste(a, b) {
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 
-function misturar(a, b, peso) {
+export function misturar(a, b, peso) {
   const ra = rgb(a);
   const rb = rgb(b);
   return paraHex(ra.map((v, i) => v + (rb[i] - v) * peso));

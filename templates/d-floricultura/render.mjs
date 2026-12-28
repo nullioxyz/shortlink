@@ -266,7 +266,7 @@ ${d.tempo || d.desde || d.cidadeUf ? `      <p class="rodape__creditos">${t(d.no
     d.tempo ? ` — ${t(d.tempo)}` : d.desde ? ` — desde ${esc(d.desde)}` : ""
   }${d.cidadeUf ? `, ${t(d.cidadeUf)}` : ""}</p>\n` : ""}    </div>
   </footer>
-${d.horarios ? `  <script src="aberto.js" defer></script>\n` : ""}</body>
+${d.horarios ? `  <script src="aberto.js${d.versao ? `?v=${d.versao}` : ""}" defer></script>\n` : ""}</body>
 </html>
 `;
 }

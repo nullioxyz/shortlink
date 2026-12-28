@@ -1,0 +1,661 @@
+/* ===========================================================
+   e-moda — "escolha sua loja"
+   Editorial de moda: off-white, tipo didone fina, fotos verticais
+   sangrando na borda. O seletor de loja é rádio puro de CSS: sem
+   uma linha de JavaScript, ele re-mira todos os botões abaixo.
+   =========================================================== */
+
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url(fontes/bodoni-moda.woff2) format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jost";
+  src: url(fontes/jost.woff2) format("woff2");
+  font-weight: 300 600;
+  font-display: swap;
+}
+
+:root {
+  --papel: #f3f3f1;
+  --papel-alto: #fbfbfa;
+  --tinta: #1a1715;
+  --tinta-calma: #5c5651;
+  --fio: #dcdad6;
+  --fio-forte: #c3c0ba;
+
+  --display: "Bodoni Moda", Didot, Georgia, serif;
+  --texto: "Jost", system-ui, sans-serif;
+
+  --margem: 1.5rem;
+  --coluna: 44rem;
+
+  /* substituídos pelo build a partir da cor do cliente */
+  --cor: #6e1e33;
+  --cor-alt: #c08a9b;
+  --cor-sobre: #ffffff;
+  --cor-texto: #6e1e33;
+  --cor-borda: #6e1e33;
+  --cor-forte: #561726;
+  --cor-veu: #d9cdd1;
+  --cor-fraca: #e9e3e4;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; background: var(--papel); }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, p, dl, dd, ul, figure, blockquote, fieldset { margin: 0; }
+ul { padding: 0; list-style: none; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+
+:focus-visible { outline: 2px solid var(--cor-borda); outline-offset: 3px; }
+
+.pular {
+  position: absolute;
+  left: -100vw;
+  background: var(--tinta);
+  color: var(--papel);
+  padding: .75rem 1rem;
+  z-index: 40;
+}
+.pular:focus { left: .5rem; top: .5rem; }
+
+.so-leitor {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.coluna {
+  width: 100%;
+  max-width: var(--coluna);
+  margin: 0 auto;
+  padding: 0 var(--margem);
+}
+
+/* marca de seção: um fio curto de vinho, nada de rótulo em caixa-alta */
+.marca-secao {
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  background: var(--cor);
+  margin-bottom: 1.5rem;
+}
+
+.titulo {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 8vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -.01em;
+}
+
+/* ---------- abertura ------------------------------------ */
+
+.abertura { padding-top: 3.5rem; }
+
+.marca { padding-bottom: 0; }
+
+/* só o monograma: o nome da marca é texto vivo, não imagem */
+.marca__monograma {
+  width: 4rem;
+  height: auto;
+  margin-bottom: 1.75rem;
+}
+
+/* quando o arquivo da logo já traz o nome, ele é o cabeçalho */
+.marca__logotipo { margin: 0; }
+/* no celular a marca fica centrada; no desktop ela volta para a coluna da
+   esquerda, ao lado da escolha da loja */
+.marca__logotipo img {
+  width: 100%;
+  max-width: 17rem;
+  height: auto;
+  margin-inline: auto;
+}
+.marca__nome {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: calc(clamp(2.5rem, 13vw, 4.25rem) * var(--nome-ajuste, 1));
+  line-height: 1.02;
+  letter-spacing: -.02em;
+  margin-left: -.02em;
+  overflow-wrap: normal;
+}
+.marca__nome--sans {
+  font-family: var(--texto);
+  font-weight: 300;
+  font-size: calc(clamp(2.25rem, 11.5vw, 3.5rem) * var(--nome-ajuste, 1));
+  line-height: 1.12;
+  letter-spacing: .012em;
+  margin-left: 0;
+}
+
+.marca__linha {
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--tinta-calma);
+  max-width: 30ch;
+  margin-inline: auto;
+  text-align: center;
+}
+.marca__slogan {
+  margin-top: 1.25rem;
+  font-family: var(--display);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  max-width: 32ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: 1.5rem;
+  font-size: .8125rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: var(--tinta-calma);
+}
+.estado::before {
+  content: "";
+  width: .375rem; height: .375rem;
+  border-radius: 50%;
+  background: var(--tinta-calma);
+}
+.estado[data-estado="aberto"] { color: var(--cor-texto); }
+.estado[data-estado="aberto"]::before { background: var(--cor); }
+
+/* ---------- seletor de loja: rádio puro de CSS ---------- */
+
+.radio-loja {
+  position: absolute;
+  width: 1px; height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.seletor__caixa {
+  border-top: 1px solid var(--tinta);
+  border-bottom: 1px solid var(--fio);
+  padding: 1.75rem 0 0;
+  margin-top: 4.5rem;
+}
+.seletor { border: 0; padding: 0; }
+.seletor__titulo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  font-size: .8125rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  color: var(--tinta-calma);
+  margin-bottom: .75rem;
+}
+.seletor__opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+}
+.seletor__opcao {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: .25rem 0 1rem;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--tinta-calma);
+  cursor: pointer;
+}
+.seletor__opcao::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: var(--cor);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .seletor__opcao::after { transition: transform .32s cubic-bezier(.4, 0, .2, 1); }
+}
+
+/* a escolha repinta o rótulo e desliza o traço */
+.lojas:has(#loja-0:checked) [for="loja-0"],
+.lojas:has(#loja-1:checked) [for="loja-1"] { color: var(--tinta); }
+.lojas:has(#loja-0:checked) [for="loja-0"]::after,
+.lojas:has(#loja-1:checked) [for="loja-1"]::after { transform: scaleX(1); }
+
+/* e esconde tudo que é da outra loja */
+.lojas:has(#loja-0:checked) [data-loja="1"],
+.lojas:has(#loja-1:checked) [data-loja="0"] { display: none; }
+
+.radio-loja:focus-visible + .seletor__opcao {
+  outline: 2px solid var(--cor-borda);
+  outline-offset: 4px;
+}
+
+/* Sem :has(), o seletor some e cada botão passa a dizer de qual loja é.
+   A página continua inteira e sem JavaScript, só mais longa. */
+@supports not selector(:has(*)) {
+  .seletor__caixa { display: none; }
+  .ocasioes .extra__nota { display: none; }
+  .acao__loja { position: static; width: auto; height: auto; margin: 0; clip-path: none; }
+}
+
+/* ---------- unidades ------------------------------------ */
+
+.unidades { padding-top: 2.75rem; }
+.unidades__lista { border-top: 1px solid var(--fio); }
+.unidade { padding: 1.75rem 0; border-bottom: 1px solid var(--fio); }
+.unidade__nome {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  margin-bottom: .25rem;
+}
+.unidade__dado {
+  font-size: .9375rem;
+  font-weight: 300;
+  color: var(--tinta-calma);
+  margin-top: .375rem;
+}
+.unidade__dado a {
+  text-underline-offset: 3px;
+  display: inline-block;
+  padding: .75rem .25rem;
+  margin: -.75rem -.25rem;
+}
+.unidade__horas { margin-top: .625rem; }
+.unidade__horas div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: .875rem;
+  font-weight: 300;
+  color: var(--tinta-calma);
+  padding: .1875rem 0;
+}
+.unidade__horas dt { font-weight: 400; }
+
+/* ---------- quem atende --------------------------------- */
+
+.equipe {
+  padding: 1.25rem 0 .25rem;
+  margin-top: 1rem;
+  border-top: 1px solid var(--fio);
+}
+.equipe__titulo {
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  color: var(--tinta-calma);
+  margin-bottom: .75rem;
+}
+.equipe__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr));
+  gap: .875rem;
+  max-width: 24rem;
+}
+
+.pessoa {
+  display: block;
+  text-decoration: none;
+  min-height: 3rem;
+}
+.pessoa__foto {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;          /* rosto não se corta */
+  border-radius: 50%;
+  background: var(--papel-alto);
+  border: 1px solid var(--fio);
+  margin-bottom: .625rem;
+}
+/* sem foto da pessoa, entra a marca da loja */
+.pessoa__foto--marca img { width: 54%; height: auto; opacity: .55; }
+.pessoa__nome {
+  display: block;
+  font-size: .9375rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.pessoa__funcao {
+  display: block;
+  font-size: .8125rem;
+  font-weight: 300;
+  color: var(--tinta-calma);
+}
+.pessoa:hover .pessoa__foto { border-color: var(--cor-borda); }
+.pessoa:hover .pessoa__nome { color: var(--cor-texto); }
+
+/* ---------- botões -------------------------------------- */
+
+.acao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.25rem;
+  margin-top: 1rem;
+  padding: .875rem 1.25rem;
+  background: var(--tinta);
+  color: var(--papel);
+  text-decoration: none;
+  font-size: .9375rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+.acao:hover { background: var(--cor); }
+.acao small { font-weight: 300; opacity: .75; }
+
+.acao--vazada {
+  background: transparent;
+  color: var(--tinta);
+  border: 1px solid var(--tinta);
+}
+.acao--vazada:hover { background: var(--tinta); color: var(--papel); }
+
+/* ---------- catálogo ------------------------------------ */
+
+.catalogo-secao { padding-top: 2.75rem; }
+
+.catalogo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem .75rem;
+  margin-top: 1.5rem;
+  padding: 0 var(--margem);
+  max-width: var(--coluna);
+  margin-inline: auto;
+}
+.peca { display: flex; flex-direction: column; }
+
+/* Célula idêntica para toda peça, em mosaico: foto de proporção diferente é
+   preenchida pelo centro para a grade não ficar irregular. */
+.peca__foto {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center;
+  background: var(--papel-alto);
+}
+
+.peca__corpo {
+  padding: .75rem 0 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+/* altura reservada: os botões de todas as peças caem na mesma linha */
+.peca__nome {
+  font-family: var(--display);
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  min-height: 2.5em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.peca__detalhe {
+  font-size: .875rem;
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--tinta-calma);
+  margin-top: .1875rem;
+  min-height: 2.8em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.peca__pedir {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 2.75rem;
+  margin-top: auto;
+  padding: .5rem .75rem;
+  border: 1px solid var(--fio-forte);
+  text-decoration: none;
+  font-size: .8125rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+.peca__corpo > .peca__pedir { margin-top: .875rem; }
+.peca__pedir:hover { background: var(--tinta); color: var(--papel); }
+
+
+/* ---------- ocasiões ------------------------------------ */
+
+.ocasioes { padding-top: .5rem; }
+.ocasiao {
+  display: block;
+  border-bottom: 1px solid var(--fio);
+}
+.ocasiao:first-child { border-top: 1px solid var(--fio); }
+
+.ocasiao__link {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: .25rem 1rem;
+  min-height: 4.5rem;
+  padding: 1.125rem 0;
+  text-decoration: none;
+}
+.ocasiao__nome {
+  grid-column: 1;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+.ocasiao__nota {
+  grid-column: 1;
+  font-size: .9375rem;
+  font-weight: 300;
+  color: var(--tinta-calma);
+  max-width: 38ch;
+}
+.ocasiao__seta {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 1.5rem;
+  height: 1px;
+  background: var(--tinta);
+  transform-origin: right center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ocasiao__seta { transition: width .25s ease; }
+}
+.ocasiao__link:hover .ocasiao__seta { width: 2.5rem; background: var(--cor); }
+.ocasiao__link:hover .ocasiao__nome { color: var(--cor-texto); }
+.acao__loja { grid-column: 1; font-weight: 300; color: var(--tinta-calma); }
+
+/* ---------- envio para fora ----------------------------- */
+
+.envio {
+  background: var(--tinta);
+  color: var(--papel);
+  padding: 3rem 0 3.25rem;
+  margin-top: 3rem;
+}
+.envio .marca-secao { background: var(--cor-alt); }
+.envio__titulo {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 8vw, 2.5rem);
+  line-height: 1.1;
+}
+.envio__texto {
+  margin-top: .875rem;
+  font-weight: 300;
+  color: #cbc6c1;
+  max-width: 40ch;
+}
+.envio .acao {
+  background: var(--papel);
+  color: var(--tinta);
+  margin-top: 1.75rem;
+}
+.envio .acao:hover { background: var(--cor-alt); color: var(--tinta); }
+
+/* ---------- atendimento e redes ------------------------- */
+
+.extra { padding-top: 3rem; }
+.extra__nota {
+  font-size: .9375rem;
+  font-weight: 300;
+  color: var(--tinta-calma);
+  margin-top: .625rem;
+  max-width: 40ch;
+}
+
+.redes { padding: 2.75rem 0 0; }
+.redes__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 2rem;
+  margin-top: 1.25rem;
+}
+.redes__lista a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--fio-forte);
+  padding-bottom: .125rem;
+}
+.redes__lista a:hover { border-bottom-color: var(--cor); color: var(--cor-texto); }
+
+/* ---------- rodapé -------------------------------------- */
+
+.rodape {
+  margin-top: auto;
+  padding: 3.5rem 0 3rem;
+}
+.rodape__interno { border-top: 1px solid var(--tinta); padding-top: 1.5rem; }
+.rodape__nome {
+  font-family: var(--display);
+  font-size: 1.375rem;
+  margin-bottom: .5rem;
+}
+.rodape__nome--sans {
+  font-family: var(--texto);
+  font-weight: 300;
+  font-size: 1.3125rem;
+  letter-spacing: .012em;
+}
+.rodape address {
+  font-style: normal;
+  font-size: .9375rem;
+  font-weight: 300;
+  color: var(--tinta-calma);
+  margin-bottom: .5rem;
+}
+.rodape__dado {
+  font-size: .875rem;
+  font-weight: 300;
+  color: var(--tinta-calma);
+  padding: .5rem 0;
+}
+.rodape__dado a {
+  text-underline-offset: 3px;
+  display: inline-block;
+  padding: .75rem .25rem;
+  margin: -.75rem -.25rem;
+}
+.rodape__creditos {
+  margin-top: 1.5rem;
+  font-size: .75rem;
+  font-weight: 300;
+  color: var(--tinta-calma);
+  letter-spacing: .02em;
+}
+
+/* ---------- desktop: espelho de revista ----------------- */
+
+@media (min-width: 60rem) {
+  :root { --margem: 3rem; --coluna: 64rem; }
+
+  .abertura { padding-top: 5.5rem; }
+  /* no desktop a marca fica à esquerda e a escolha da loja na coluna ao lado,
+     na mesma linha; no celular as duas empilham */
+  .abertura .coluna {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    gap: 0 4rem;
+    align-items: start;
+  }
+  .marca__nome { font-size: calc(4.25rem * var(--nome-ajuste, 1)); }
+  .marca__nome--sans { font-size: calc(3.5rem * var(--nome-ajuste, 1)); }
+  .marca__logotipo img { max-width: 24rem; margin-inline: 0; }
+  .marca__linha, .marca__slogan { margin-inline: 0; text-align: left; }
+  .seletor__caixa { margin-top: 0; max-width: none; }
+
+  .catalogo-secao { padding-top: 4.5rem; }
+  /* a grade acompanha a largura do texto: cabeçalho e fotos no mesmo eixo */
+  .catalogo {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.25rem 1rem;
+    max-width: var(--coluna);
+    margin: 1.75rem auto 0;
+    padding: 0 var(--margem);
+  }
+  .catalogo .peca__nome { font-size: 1.125rem; }
+
+  .unidades { padding-top: 4rem; }
+  .unidade {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+    gap: 1.5rem 3rem;
+    align-items: start;
+    padding: 2.25rem 0;
+  }
+  .unidade__acao { grid-column: 2; grid-row: 1 / span 6; }
+  .unidade .acao { margin-top: 0; }
+
+  .ocasiao__link { min-height: 5.5rem; }
+  .ocasiao__nome { font-size: 1.875rem; }
+  .envio { padding: 4.5rem 0 5rem; margin-top: 4.5rem; }
+  .extra, .redes { padding-top: 4rem; }
+}

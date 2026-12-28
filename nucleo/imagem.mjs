@@ -49,9 +49,30 @@ function webp(b) {
   return null;
 }
 
+/** SVG é texto: lê width/height ou, na falta, o viewBox. */
+function svg(b) {
+  const inicio = b.subarray(0, 2048).toString("utf8");
+  if (!/<svg[\s>]/i.test(inicio)) return null;
+  const num = (v) => {
+    const n = parseFloat(String(v).replace(/[^0-9.+-].*$/, ""));
+    return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+  };
+  const w = num((inicio.match(/\swidth\s*=\s*["']([^"']+)/i) || [])[1]);
+  const h = num((inicio.match(/\sheight\s*=\s*["']([^"']+)/i) || [])[1]);
+  if (w && h) return { largura: w, altura: h };
+  const vb = (inicio.match(/viewBox\s*=\s*["']([^"']+)/i) || [])[1];
+  if (vb) {
+    const p = vb.trim().split(/[\s,]+/).map(Number);
+    if (p.length === 4 && p[2] > 0 && p[3] > 0) {
+      return { largura: Math.round(p[2]), altura: Math.round(p[3]) };
+    }
+  }
+  return null;
+}
+
 /** Devolve { largura, altura } ou null se o formato não for reconhecido. */
 export function dimensoesDe(buffer) {
-  for (const leitor of [png, gif, jpeg, webp]) {
+  for (const leitor of [png, gif, jpeg, webp, svg]) {
     try {
       const r = leitor(buffer);
       if (r && r.largura > 0 && r.altura > 0) return r;

@@ -148,7 +148,7 @@ ${d.endereco ? `        <address>${t(d.endereco.linha1)}<br>${t(d.endereco.linha
       </div>
     </div>
   </footer>
-${d.horarios ? `  <script src="aberto.js" defer></script>\n` : ""}</body>
+${d.horarios ? `  <script src="aberto.js${d.versao ? `?v=${d.versao}` : ""}" defer></script>\n` : ""}</body>
 </html>
 `;
 }

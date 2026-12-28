@@ -1,12 +1,8 @@
 /* Selo "Aberto agora / Fechado" calculado no fuso de Campo Grande.
    Progressive enhancement: sem JS o selo simplesmente não aparece. */
 (function () {
-  var selo = document.querySelector("[data-horarios]");
-  if (!selo) return;
-
-  var horarios;
-  try { horarios = JSON.parse(selo.getAttribute("data-horarios")); } catch (e) { return; }
-  if (!horarios) return;
+  var selos = document.querySelectorAll("[data-horarios]");
+  if (!selos.length) return;
 
   var DIAS = ["dom", "seg", "ter", "qua", "qui", "sex", "sab"];
   var CURTO = { dom: "dom", seg: "seg", ter: "ter", qua: "qua", qui: "qui", sex: "sex", sab: "sáb" };
@@ -32,26 +28,26 @@
     return parseInt(p[0], 10) * 60 + parseInt(p[1], 10);
   };
 
-  function faixasDe(indice) {
+  function faixasDe(horarios, indice) {
     return horarios[DIAS[((indice % 7) + 7) % 7]] || [];
   }
 
-  function estado(t) {
+  function estado(t, horarios) {
     // Faixas do dia, mais as de ontem que atravessam a meia-noite.
-    var hoje = faixasDe(t.dia);
+    var hoje = faixasDe(horarios, t.dia);
     for (var i = 0; i < hoje.length; i++) {
       var a = min(hoje[i][0]), f = min(hoje[i][1]);
       if (f <= a) f += 1440; // vira o dia
       if (t.min >= a && t.min < f) return { aberto: true, fecha: hoje[i][1] };
     }
-    var ontem = faixasDe(t.dia - 1);
+    var ontem = faixasDe(horarios, t.dia - 1);
     for (var j = 0; j < ontem.length; j++) {
       var a2 = min(ontem[j][0]), f2 = min(ontem[j][1]);
       if (f2 <= a2 && t.min < f2) return { aberto: true, fecha: ontem[j][1] };
     }
     // Próxima abertura, olhando até 7 dias à frente.
     for (var d = 0; d < 8; d++) {
-      var faixas = faixasDe(t.dia + d);
+      var faixas = faixasDe(horarios, t.dia + d);
       for (var k = 0; k < faixas.length; k++) {
         var abre = min(faixas[k][0]);
         if (d > 0 || abre > t.min) {
@@ -62,10 +58,10 @@
     return { aberto: false };
   }
 
-  function pintar() {
+  function pintar(selo, horarios) {
     var t = agora();
     if (!t) return;
-    var e = estado(t);
+    var e = estado(t, horarios);
     var rotulo = selo.querySelector("[data-selo-texto]") || selo;
     if (e.aberto) {
       selo.dataset.estado = "aberto";
@@ -95,6 +91,14 @@
     }
   }
 
-  pintar();
-  setInterval(pintar, 60000);
+  function pintarTodos() {
+    for (var i = 0; i < selos.length; i++) {
+      var h;
+      try { h = JSON.parse(selos[i].getAttribute("data-horarios")); } catch (e) { continue; }
+      if (h) pintar(selos[i], h);
+    }
+  }
+
+  pintarTodos();
+  setInterval(pintarTodos, 60000);
 })();

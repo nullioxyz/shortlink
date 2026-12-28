@@ -1,0 +1,487 @@
+/* ===========================================================
+   f-meialuz — moda feminina, catálogo e WhatsApp.
+
+   Editorial de creme morno. A assinatura da loja no alto, e daí
+   para baixo tudo alinhado à esquerda. Cada título puxa uma
+   régua fina que corre dele até a borda direita da coluna — é a
+   marca de seção desta página, no lugar do rótulo em caixa-alta.
+
+   No catálogo a peça entra INTEIRA no quadro (contain). Grade
+   regular sem cortar roupa: o quadro é claro e a sobra some
+   nele. Cortar a barra de uma saia para alinhar a grade não é
+   opção numa página de moda.
+
+   Nenhuma cor de apoio está cravada aqui. Os três tons vêm do
+   JSON e o build deriva o resto conferindo contraste, então a
+   mesma folha serve a página clara e a escura.
+   =========================================================== */
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url(fontes/cormorant-garamond.woff2) format("woff2");
+  font-weight: 300 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url(fontes/archivo.woff2) format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+:root {
+  --display: "Cormorant Garamond", Garamond, Georgia, serif;
+  --texto: "Archivo", system-ui, -apple-system, sans-serif;
+
+  --margem: 1.5rem;
+  --coluna: 40rem;
+  --lento: .42s;
+
+  /* Trocados pelo build a partir do JSON (campos "cor" e "tons"). */
+  --fundo: #faf6f0;
+  --claro: #ffffff;
+  --tinta: #2a2118;
+  --tinta-clara: #2a2118;
+  --calma: #6f675f;
+  --calma-clara: #6f675f;
+  --fio: #dcd6cd;
+  --fio-claro: #e4e0d9;
+
+  --cor: #c89a5b;
+  --cor-alt: #88693e;
+  --cor-sobre: #2a2118;
+  --cor-texto: #8c6b3f;
+  --cor-borda: #ad8550;
+  --cor-forte: #9c7847;
+  --cor-veu: #efe2d0;
+  --cor-fraca: #f6f0e6;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--fundo);
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, p, dl, dd, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+address { font-style: normal; }
+img { display: block; max-width: 100%; height: auto; }
+
+:focus-visible {
+  outline: 2px solid var(--cor-borda);
+  outline-offset: 3px;
+}
+
+.pular {
+  position: absolute;
+  left: -100vw;
+  z-index: 40;
+  padding: .875rem 1.25rem;
+  background: var(--cor);
+  color: var(--cor-sobre);
+  font-weight: 500;
+}
+.pular:focus { left: .5rem; top: .5rem; }
+
+.so-leitor {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.coluna {
+  width: 100%;
+  max-width: var(--coluna);
+  margin: 0 auto;
+  padding: 0 var(--margem);
+}
+
+/* ---------- título com a régua -------------------------- */
+
+section { padding-bottom: 2.75rem; }
+section > .coluna { padding-top: 2.75rem; }
+
+/* A régua corre do fim do título até a borda da coluna. É o que marca seção
+   nesta página — nada de rótulo tracejado em caixa-alta acima do texto. */
+.titulo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(2rem, 9vw, 2.875rem);
+  line-height: 1.1;
+}
+.titulo::after {
+  content: "";
+  flex: 1 0 1.5rem;
+  height: 1px;
+  background: var(--cor-borda);
+}
+
+/* ---------- abertura ------------------------------------ */
+
+.capa__foto { width: 100%; background: var(--claro); }
+
+.capa__texto {
+  padding-top: 2.5rem;
+  padding-bottom: 1.75rem;
+  text-align: center;
+}
+.capa--so-marca .capa__texto { padding-top: 3rem; }
+
+/* a única letra manuscrita da página */
+.marca {
+  width: min(66%, 14rem);
+  height: auto;
+  margin-inline: auto;
+}
+.marca--texto {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: calc(clamp(2.25rem, 12vw, 3.5rem) * var(--nome-ajuste, 1));
+  line-height: 1.05;
+  color: var(--cor-texto);
+}
+
+.capa__frase {
+  margin-top: 1.25rem;
+  margin-inline: auto;
+  font-family: var(--display);
+  font-size: clamp(1.375rem, 5.8vw, 1.75rem);
+  line-height: 1.35;
+  max-width: 24ch;
+}
+.capa__linha {
+  margin-top: .875rem;
+  margin-inline: auto;
+  font-size: .9375rem;
+  color: var(--calma);
+  max-width: 34ch;
+}
+
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: 1rem;
+  font-size: .8125rem;
+  color: var(--calma);
+}
+.estado::before {
+  content: "";
+  width: .375rem; height: .375rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.estado[data-estado="aberto"] { color: var(--cor-texto); }
+
+/* um só momento de movimento na página inteira, lento, na carga */
+@media (prefers-reduced-motion: no-preference) {
+  .capa__texto > * { animation: acender .8s cubic-bezier(.22, .61, .36, 1) backwards; }
+  .capa__frase { animation-delay: .22s; }
+  .capa__linha, .capa__texto .estado { animation-delay: .34s; }
+}
+@keyframes acender {
+  from { opacity: 0; transform: translateY(.625rem); }
+}
+
+/* ---------- botões -------------------------------------- */
+
+.acao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  min-height: 3.5rem;
+  padding: 1rem 1.25rem;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .acao { transition: background-color var(--lento) ease, color var(--lento) ease, border-color var(--lento) ease; }
+}
+.acao__apoio { font-weight: 400; font-size: .875rem; opacity: .75; }
+
+.acao--ouro { background: var(--cor); color: var(--cor-sobre); }
+.acao--ouro:hover { background: var(--cor-sobre); color: var(--cor); }
+
+.acao--contorno { border: 1px solid var(--cor-borda); }
+.acao--contorno:hover { background: var(--cor); color: var(--cor-sobre); border-color: var(--cor); }
+
+.chamada { padding-top: 0; padding-bottom: 2.25rem; }
+.chamada > .coluna { padding-top: 0; }
+.chamada .acao { justify-content: center; }
+
+/* ---------- notas e texto corrido ----------------------- */
+
+.nota {
+  margin-top: .75rem;
+  font-size: .875rem;
+  line-height: 1.55;
+  color: var(--calma);
+  max-width: 44ch;
+}
+.corpo {
+  margin-top: 1rem;
+  max-width: 42ch;
+  line-height: 1.7;
+}
+
+/* ---------- faixa clara --------------------------------- */
+
+.faixa-clara {
+  background: var(--claro);
+  color: var(--tinta-clara);
+}
+.faixa-clara .nota { color: var(--calma-clara); }
+
+/* ---------- por momento --------------------------------- */
+
+.momentos__lista { margin-top: 1.25rem; }
+.momento { border-bottom: 1px solid var(--fio); }
+.momento:first-child { border-top: 1px solid var(--fio); }
+
+.momento__link {
+  position: relative;
+  display: grid;
+  gap: .125rem;
+  align-content: center;
+  min-height: 4.25rem;
+  padding: 1.125rem 0;
+  text-decoration: none;
+}
+.momento__nome {
+  font-family: var(--display);
+  font-size: 1.625rem;
+  line-height: 1.15;
+}
+.momento__nota {
+  font-size: .875rem;
+  line-height: 1.5;
+  color: var(--calma);
+  max-width: 38ch;
+}
+.momento__fio {
+  position: absolute;
+  left: 0; bottom: -1px;
+  width: 0; height: 1px;
+  background: var(--cor-borda);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .momento__fio { transition: width .55s cubic-bezier(.22, .61, .36, 1); }
+}
+.momento__link:hover .momento__fio,
+.momento__link:focus-visible .momento__fio { width: 100%; }
+
+/* ---------- catálogo ------------------------------------ */
+
+.pecas {
+  width: 100%;
+  max-width: var(--coluna);
+  margin: 1.5rem auto 0;
+  padding: 0 var(--margem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem .875rem;
+}
+
+.peca { display: flex; }
+.peca__link {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-decoration: none;
+}
+
+/* Quadro de proporção fixa com a foto inteira dentro. O claro do quadro
+   preenche a sobra, então a grade alinha sem cortar a peça. */
+.peca__quadro {
+  display: block;
+  aspect-ratio: 4 / 5;
+  padding: .5rem;
+  background: var(--claro);
+}
+.peca__quadro img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.peca__texto {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: .875rem;
+  padding-top: .75rem;
+}
+.peca__dados { display: block; }
+/* spans dentro de um <a>: sem isso eles correm na mesma linha */
+.peca__nome, .peca__detalhe { display: block; }
+
+.peca__nome {
+  font-family: var(--display);
+  font-size: 1.1875rem;
+  line-height: 1.25;
+  color: var(--cor-texto);
+}
+.peca__detalhe {
+  margin-top: .1875rem;
+  font-size: .8125rem;
+  line-height: 1.45;
+  color: var(--calma);
+}
+/* empurrado para o pé: os botões de todas as peças caem na mesma linha */
+.peca__acao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-top: auto;
+  padding: .625rem .75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--cor-borda);
+  font-size: .8125rem;
+  font-weight: 500;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .peca__acao { transition: background-color var(--lento) ease, color var(--lento) ease; }
+}
+.peca__link:hover .peca__acao,
+.peca__link:focus-visible .peca__acao {
+  background: var(--cor);
+  color: var(--cor-sobre);
+}
+
+/* ---------- lojas --------------------------------------- */
+
+.loja { padding: 1.5rem 0; border-bottom: 1px solid var(--fio); }
+.loja:first-of-type { border-top: 1px solid var(--fio); margin-top: 1.25rem; }
+
+.loja__nome {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.625rem;
+  line-height: 1.15;
+  margin-bottom: .25rem;
+}
+.loja__dado { margin-top: .3125rem; font-size: .9375rem; color: var(--calma); }
+.loja__dado a {
+  display: inline-block;
+  padding: .625rem .25rem;
+  margin: -.625rem -.25rem;
+  text-underline-offset: 3px;
+}
+.loja__horas { margin-top: .75rem; }
+.loja__horas div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .1875rem 0;
+  font-size: .875rem;
+  color: var(--calma);
+}
+.loja__horas [data-hoje] { color: var(--tinta); }
+.loja .acao { margin-top: 1rem; }
+
+/* ---------- envio, loja virtual e redes ----------------- */
+
+.envio .acao, .virtual .acao { margin-top: 1.25rem; }
+
+.redes__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  margin-top: 1rem;
+}
+.redes__lista a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding-bottom: .125rem;
+  border-bottom: 1px solid var(--fio);
+  font-family: var(--display);
+  font-size: 1.3125rem;
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .redes__lista a { transition: border-color var(--lento) ease, color var(--lento) ease; }
+}
+.redes__lista a:hover { border-bottom-color: var(--cor-borda); color: var(--cor-texto); }
+
+/* ---------- rodapé -------------------------------------- */
+
+.rodape { margin-top: auto; padding-bottom: 3rem; }
+.rodape__interno { border-top: 1px solid var(--fio); padding-top: 1.5rem; }
+.rodape__nome {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  color: var(--cor-texto);
+}
+.rodape__dado { margin-top: .4375rem; font-size: .875rem; color: var(--calma); }
+.rodape__dado a {
+  display: inline-block;
+  padding: .625rem .25rem;
+  margin: -.625rem -.25rem;
+  text-underline-offset: 3px;
+}
+.rodape__creditos {
+  margin-top: 1.25rem;
+  font-size: .75rem;
+  letter-spacing: .01em;
+  color: var(--calma);
+}
+
+/* ---------- telas largas -------------------------------- */
+
+@media (min-width: 46rem) {
+  :root { --margem: 2.5rem; --coluna: 48rem; }
+
+  section { padding-bottom: 3.5rem; }
+  section > .coluna { padding-top: 3.5rem; }
+  .chamada { padding-top: 0; }
+  .chamada > .coluna { padding-top: 0; }
+
+  .capa__foto {
+    width: auto;
+    max-width: 100%;
+    max-height: 70svh;
+    margin-inline: auto;
+  }
+  .capa__texto { padding-top: 3.5rem; padding-bottom: 2.25rem; }
+  .marca { width: 15rem; }
+
+  .chamada .acao { width: auto; min-width: 22rem; margin-inline: auto; }
+
+  .pecas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem 1.5rem;
+    margin-top: 2rem;
+  }
+  .peca__nome { font-size: 1.25rem; }
+
+  .loja { padding: 1.875rem 0; }
+}

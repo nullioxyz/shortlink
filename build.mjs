@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 import { normalizar } from "./nucleo/dados.mjs";
 import { limpar } from "./nucleo/html.mjs";
 import { dimensoesDe } from "./nucleo/imagem.mjs";
+import { createHash } from "node:crypto";
 
 const RAIZ = path.dirname(fileURLToPath(import.meta.url));
 const TEMPLATES = path.join(RAIZ, "templates");
@@ -34,6 +35,8 @@ templates disponíveis:
   b-vitrine    calor e apetite — comida, beleza, comércio de bairro
   c-cartao     sóbrio e confiável — profissionais e clínicas
   d-floricultura  flores e plantas — pedido por ocasião, com vitrine
+  e-moda          moda feminina — editorial, com seletor de loja
+  f-meialuz       moda feminina — café escuro e dourado, com catálogo de peças
 
 exemplo:
   node build.mjs exemplos/a-alinhamento.json a-oficina`);
@@ -105,8 +108,13 @@ async function main() {
 
   // Checagens úteis antes de gerar.
   if (!bruto?.nome) avise("sem “nome” no JSON — usei um texto provisório");
-  if (!dados.whats) avise("sem WhatsApp válido — o botão principal não foi gerado");
-  if (!dados.horarios) avise("sem horários — a seção e o selo “Aberto agora” não aparecem");
+  if (!dados.whats && !dados.whatsDireto) {
+    avise("sem WhatsApp válido — o botão principal não foi gerado");
+  } else if (!dados.mensagemPronta) {
+    avise("o WhatsApp veio como link pronto, sem número — a mensagem vai anexada, mas o atalho pode ignorá-la: TESTE no celular antes de entregar, ou peça o número com DDD para a mensagem ser garantida");
+  }
+  const temHorario = dados.horarios || (dados.unidades ?? []).some((u) => u.horarios);
+  if (!temHorario) avise("sem horários — a seção e o selo “Aberto agora” não aparecem");
   if (!bruto?.og) {
     avise("sem imagem de compartilhamento (campo “og”) — o link no WhatsApp e no Instagram sai sem foto");
   }
@@ -134,8 +142,23 @@ async function main() {
   for (const produto of dados.vitrine ?? []) {
     produto.foto = await copiarImagem(produto.foto, baseJson, saida, `produto “${produto.nome}”`);
   }
+  for (const unidade of dados.unidades ?? []) {
+    for (const v of unidade.vendedoras ?? []) {
+      v.foto = await copiarImagem(v.foto, baseJson, saida, `foto de ${v.nome}`);
+    }
+  }
+  for (const [i, item] of (dados.galeria ?? []).entries()) {
+    item.src = await copiarImagem(item.src, baseJson, saida, `galeria (foto ${i + 1})`);
+  }
+  if (dados.galeria) dados.galeria = dados.galeria.filter((g) => g.src);
 
   dados.medidas = medidas;
+  // Marca de versão derivada do próprio CSS: o navegador do cliente não fica
+  // servindo a folha antiga depois de um novo deploy.
+  dados.versao = createHash("sha1")
+    .update(await readFile(path.join(pastaTemplate, "estilo.css")))
+    .digest("hex")
+    .slice(0, 8);
 
   const html = limpar(template.render(dados));
   await writeFile(path.join(saida, "index.html"), html, "utf8");
