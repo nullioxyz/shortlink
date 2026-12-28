@@ -1,0 +1,116 @@
+{
+  "indexar": true,
+  "site": "https://alecrimflores.example.com",
+  "nome": "Alecrim Flores",
+  "ramo": "Floricultura e garden",
+  "slogan": "Flor cortada de manhã e planta que aguenta o sol de Campo Grande.",
+  "desde": 2006,
+  "cidade": "Campo Grande",
+  "uf": "MS",
+
+  "endereco": {
+    "rua": "Rua Dom Aquino, 1455",
+    "complemento": "ao lado da banca de revistas",
+    "bairro": "Vila Planalto",
+    "cidade": "Campo Grande",
+    "uf": "MS",
+    "cep": "79009-000"
+  },
+
+  "cnpj": "00.000.000/0001-00",
+  "telefone": "(67) 3000-0000",
+  "whatsapp": "(67) 99000-0000",
+  "mensagem": "Oi! Vim pela página da Alecrim Flores e queria falar sobre um pedido.",
+  "instagram": "alecrimflores.exemplo",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Rua+Dom+Aquino+1455+Campo+Grande+MS",
+
+  "cor": "#6f4e9c",
+  "aviso": "Pedido para o mesmo dia a gente fecha até as 15h. Depois disso, a entrega sai no dia seguinte, logo cedo.",
+
+  "horarios": {
+    "seg": [["08:00", "18:30"]],
+    "ter": [["08:00", "18:30"]],
+    "qua": [["08:00", "18:30"]],
+    "qui": [["08:00", "18:30"]],
+    "sex": [["08:00", "18:30"]],
+    "sab": [["08:00", "16:00"]],
+    "dom": [["08:00", "11:30"]]
+  },
+
+  "dataEspecial": {
+    "ativa": true,
+    "titulo": "Dia das Mães",
+    "texto": "A semana enche e a flor acaba. Quem encomenda antes escolhe o que quer; quem deixa para sábado leva o que sobrou.",
+    "prazo": "Encomendas até quinta-feira",
+    "botao": "Encomendar para o Dia das Mães",
+    "mensagem": "Oi! Vim pela página da Alecrim Flores e queria encomendar para o Dia das Mães. Penso em ______ e quero entregar no dia ______, em ______."
+  },
+
+  "ocasioes": [
+    {
+      "rotulo": "Quero um buquê",
+      "destaque": true,
+      "nota": "Você diz a ocasião e o valor; a gente manda foto do arranjo antes de fechar.",
+      "mensagem": "Oi! Queria um buquê da Alecrim Flores. A ocasião é ______, quero gastar em torno de R$ ______ e entregar em ______."
+    },
+    {
+      "rotulo": "Cesta de presente",
+      "nota": "Flores com café, chocolate ou fruta, montadas na hora.",
+      "mensagem": "Oi! Queria uma cesta de presente da Alecrim Flores. É para ______, penso em gastar R$ ______ e entregar em ______."
+    },
+    {
+      "rotulo": "Coroa de flores",
+      "tom": "sobrio",
+      "nota": "Entrega em velório e capela em Campo Grande. Diga o local, o horário e o nome da faixa.",
+      "mensagem": "Olá. Preciso de uma coroa de flores. O velório é em ______, no horário de ______. O nome na faixa é ______."
+    },
+    {
+      "rotulo": "Plantas e jardim",
+      "nota": "Muda, vaso, terra e a dica de onde aquilo vive bem.",
+      "mensagem": "Oi! Vim pela página da Alecrim Flores e queria falar sobre plantas. Procuro ______ para ______."
+    }
+  ],
+
+  "vitrineNota": "Montamos com o que chegou fresco na semana. A foto é referência: a flor do dia pode mudar e a gente avisa antes.",
+  "vitrine": [
+    { "nome": "Buquê do dia", "preco": "R$ 95", "detalhe": "o que veio melhor na semana, embrulhado em papel kraft", "foto": "imagens/alecrim/buque.webp", "fotoAlt": "Ilustração de um buquê de flores rosas embrulhado em papel" },
+    { "nome": "Orquídea phalaenopsis", "preco": "R$ 180", "detalhe": "em cachepô de cerâmica, com a rega explicada no bilhete", "foto": "imagens/alecrim/orquidea.webp", "fotoAlt": "Ilustração de uma orquídea branca e lilás em vaso" },
+    { "nome": "Zamioculca em vaso", "preco": "R$ 140", "detalhe": "aguenta sala escura e esquecimento", "foto": "imagens/alecrim/vaso.webp", "fotoAlt": "Ilustração de uma planta verde em vaso de barro" },
+    { "nome": "Buquê de rosas colombianas", "preco": "R$ 190", "detalhe": "12 hastes, com folhagem" },
+    { "nome": "Girassóis", "preco": "R$ 110", "detalhe": "6 hastes; chega às terças e às sextas" },
+    { "nome": "Cesta café da manhã", "preco": "a partir de R$ 220", "detalhe": "pão, queijo, suco, fruta e um arranjo pequeno" },
+    { "nome": "Arranjo para mesa de jantar", "preco": "a partir de R$ 160", "detalhe": "baixo, para não atrapalhar a conversa" },
+    { "nome": "Suculentas em cerâmica", "preco": "R$ 45", "detalhe": "trio pequeno, bom para lembrancinha" },
+    { "nome": "Antúrio", "preco": "R$ 120", "detalhe": "gosta de sombra e de umidade" },
+    { "nome": "Jardineira para varanda", "preco": "sob orçamento", "detalhe": "a gente vai até sua casa medir antes" }
+  ],
+
+  "servicos": [
+    {
+      "grupo": "Garden e paisagismo",
+      "itens": [
+        { "nome": "Projeto de canteiro", "preco": "a partir de R$ 400", "detalhe": "visita, desenho e lista de mudas" },
+        { "nome": "Manutenção de jardim", "preco": "R$ 180 por visita", "detalhe": "poda, adubação e troca do que morreu" },
+        { "nome": "Terra, adubo e vaso", "detalhe": "venda avulsa, com orientação de uso" }
+      ]
+    },
+    {
+      "grupo": "Empresas e eventos",
+      "itens": [
+        { "nome": "Assinatura semanal para recepção", "preco": "a partir de R$ 260 por mês", "detalhe": "arranjo novo toda segunda, com troca do vaso" },
+        { "nome": "Decoração de casamento e formatura", "preco": "sob orçamento" },
+        { "nome": "Lembrancinhas em vaso", "preco": "a partir de R$ 18 a unidade", "detalhe": "mínimo de 20 peças" }
+      ]
+    }
+  ],
+
+  "entrega": {
+    "resumo": "Entregamos em Campo Grande todos os dias em que a loja abre. Combine o endereço e o horário pelo WhatsApp — a gente confirma antes de sair.",
+    "itens": [
+      "Centro, Vila Planalto e Jardim dos Estados — R$ 12",
+      "Demais bairros da região central — R$ 18",
+      "Acima de R$ 200 em pedido, a entrega no centro sai sem taxa",
+      "Velório e capela: avise o horário da cerimônia que a gente ajusta a saída"
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "indexar": true,
+  "site": "https://chapaquente.example.com",
+  "nome": "Chapa Quente",
+  "ramo": "Hamburgueria de bairro",
+  "slogan": "Carne moída de manhã, pão da padaria da esquina, chapa quente até a última ficha.",
+  "desde": 2017,
+  "cidade": "Campo Grande",
+  "uf": "MS",
+  "endereco": {
+    "rua": "Rua Bahia, 870",
+    "complemento": "esquina com a Rua Dom Aquino",
+    "bairro": "Amambaí",
+    "cidade": "Campo Grande",
+    "uf": "MS",
+    "cep": "79005-000"
+  },
+  "cnpj": "00.000.000/0001-00",
+  "telefone": "(67) 3000-0000",
+  "whatsapp": "(67) 99000-0000",
+  "mensagem": "Oi! Vi a página da Chapa Quente e queria pedir: ______. Meu endereço é ______.",
+  "instagram": "chapaquente.exemplo",
+  "email": "",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Rua+Bahia+870+Amambai+Campo+Grande+MS",
+  "cor": "#e8552b",
+  "aviso": "A cozinha para 20 minutos antes de fechar. Em dia de jogo a casa enche cedo: chama no WhatsApp que a gente segura a mesa.",
+  "horarios": {
+    "seg": [],
+    "ter": [["18:00", "23:00"]],
+    "qua": [["18:00", "23:00"]],
+    "qui": [["18:00", "23:00"]],
+    "sex": [["18:00", "00:30"]],
+    "sab": [["18:00", "00:30"]],
+    "dom": [["18:00", "23:00"]]
+  },
+  "servicos": [
+    {
+      "grupo": "Os hambúrgueres",
+      "itens": [
+        { "nome": "Clássico da casa", "preco": "R$ 28", "detalhe": "180 g de blend, queijo prato, alface, tomate e a maionese que a gente bate aqui", "destaque": "mais pedido" },
+        { "nome": "Duplo na chapa", "preco": "R$ 36", "detalhe": "dois smash de 90 g, cheddar derretido e cebola caramelizada" },
+        { "nome": "Costela desfiada", "preco": "R$ 38", "detalhe": "costela de 12 horas no forno, queijo coalho e geleia de pimenta" },
+        { "nome": "Frango crocante", "preco": "R$ 30", "detalhe": "coxa desossada empanada na hora, molho de limão e coentro" },
+        { "nome": "Grão-de-bico na brasa", "preco": "R$ 29", "detalhe": "hambúrguer vegetariano feito aqui, com abobrinha grelhada" }
+      ]
+    },
+    {
+      "grupo": "Para dividir",
+      "itens": [
+        { "nome": "Mandioca frita", "preco": "R$ 20", "detalhe": "cozida no dia, com maionese de alho", "destaque": "pede uma, vai" },
+        { "nome": "Batata rústica", "preco": "R$ 22", "detalhe": "com alecrim e sal grosso" },
+        { "nome": "Anéis de cebola", "preco": "R$ 21", "detalhe": "empanados na cerveja" }
+      ]
+    },
+    {
+      "grupo": "Para beber",
+      "itens": [
+        { "nome": "Suco de maracujá da casa", "preco": "R$ 12" },
+        { "nome": "Cerveja long neck", "preco": "R$ 12" },
+        { "nome": "Refrigerante lata", "preco": "R$ 7" },
+        { "nome": "Água com ou sem gás", "preco": "R$ 5" }
+      ]
+    }
+  ],
+  "diferenciais": [
+    { "titulo": "Carne moída de manhã", "texto": "Blend de peito e acém moído aqui, todo dia. Nada chega congelado na chapa." },
+    { "titulo": "Pão da esquina", "texto": "Brioche assado no fim da tarde, numa padaria a duas quadras daqui." },
+    { "titulo": "Entrega no bairro", "texto": "Amambaí, Monte Castelo e Santa Fé em até 35 minutos. Combina pelo WhatsApp." },
+    { "titulo": "Doze lugares na calçada", "texto": "Sombra de ipê, ventilador no verão e nenhuma reserva: é chegar e sentar." }
+  ],
+  "avaliacoes": [
+    { "iniciais": "L. F.", "nota": 5, "quando": "há 1 mês", "texto": "Pedi o duplo mal passado e veio mal passado de verdade. O pão aguentou até a última mordida, que é o que nunca acontece." },
+    { "iniciais": "P. R.", "nota": 5, "quando": "há 2 meses", "texto": "A mandioca frita já valeria a visita sozinha. Mesmo na sexta lotada, saiu rápido." },
+    { "iniciais": "A. C.", "nota": 4, "quando": "há 3 semanas", "texto": "Lanche muito bom. A entrega atrasou uns dez minutos numa sexta, mas avisaram antes." }
+  ],
+  "logo": "",
+  "foto": "",
+  "og": ""
+}

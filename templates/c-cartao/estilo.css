@@ -1,0 +1,497 @@
+/* ===========================================================
+   c-cartao — "o cartão gravado"
+   Chapa com filete duplo, selo-monograma e rótulos pendurados
+   na margem. Pouca cor, muito ar, nenhum ruído.
+   =========================================================== */
+
+@font-face {
+  font-family: "Spectral";
+  src: url(fontes/spectral-400.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Spectral";
+  src: url(fontes/spectral-600.woff2) format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url(fontes/public-sans.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --papel: #faf9f7;
+  --papel-fundo: #eceae5;
+  --papel-calmo: #f3f1ec;
+  --tinta: #18211f;
+  --tinta-calma: #545f5c;
+  --filete: #ddd8ce;
+  --latao: #b49a6a;
+  --latao-texto: #7d6336;
+
+  --serifa: "Spectral", Georgia, serif;
+  --sans: "Public Sans", system-ui, sans-serif;
+
+  --margem: 1.5rem;
+  --rail: 9rem;
+
+  --cor: #0e4c47;
+  --cor-alt: #0e4c47;
+  --cor-sobre: #faf9f7;
+  --cor-texto: #0e4c47;
+  --cor-borda: #0e4c47;
+  --cor-forte: #0b3b37;
+  --cor-fraca: #d9e1de;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* o selo "Aberto agora" só existe com JS: sem ele, não ocupa lugar nenhum */
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; background: var(--papel-fundo); }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--papel-fundo);
+  color: var(--tinta);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, p, dl, dd, ul, figure, blockquote { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; }
+
+:focus-visible { outline: 2px solid var(--cor-borda); outline-offset: 3px; }
+
+.pular {
+  position: absolute;
+  left: -100vw;
+  background: var(--cor);
+  color: var(--cor-sobre);
+  padding: .75rem 1rem;
+  z-index: 30;
+}
+.pular:focus { left: .75rem; top: .75rem; }
+
+/* ---------- a chapa e o filete duplo -------------------- */
+
+.cartao {
+  background: var(--papel);
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--tinta);
+  margin: .5rem;
+  padding: 0;
+  position: relative;
+}
+.cartao::before {
+  content: "";
+  position: absolute;
+  inset: .3125rem;
+  border: 1px solid var(--latao);
+  pointer-events: none;
+}
+
+/* ---------- registro: rótulos pendurados na margem ------ */
+
+.registro { padding: 0 calc(var(--margem) + .3125rem); }
+
+.bloco { padding-top: 2.5rem; }
+.bloco--abertura { padding-top: 2.25rem; }
+.bloco--acoes { padding-top: 2rem; }
+.bloco--servicos { padding-top: 3.25rem; }
+.bloco--trabalho { padding-top: 3rem; }
+.bloco--vozes { padding-top: 3.25rem; }
+.bloco--horas { padding-top: 2.75rem; padding-bottom: 3rem; }
+
+.rotulo {
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--latao-texto);
+  padding-bottom: .5rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--filete);
+}
+
+/* ---------- abertura ------------------------------------ */
+
+.abertura { position: relative; }
+
+.abertura__nome {
+  font-family: var(--serifa);
+  font-weight: 600;
+  font-size: calc(clamp(2.25rem, 11vw, 3.5rem) * var(--nome-ajuste, 1));
+  line-height: 1.02;
+  overflow-wrap: normal;
+  letter-spacing: -.015em;
+  margin-left: -.045em;
+  margin-bottom: .75rem;
+  text-wrap: balance;
+}
+
+.abertura__ramo {
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--tinta-calma);
+  margin-bottom: 1.25rem;
+}
+
+.abertura__slogan {
+  font-family: var(--serifa);
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  color: var(--tinta);
+  max-width: 30ch;
+  padding-left: 1.125rem;
+  border-left: 1px solid var(--latao);
+}
+
+.abertura__logo { display: block; width: 3.5rem; height: auto; margin-bottom: 1.25rem; }
+
+/* selo-monograma */
+.selo-marca {
+  width: 5.5rem;
+  height: 5.5rem;
+  margin: 0 0 1.5rem auto;
+  display: block;
+}
+.selo-marca text { font-family: var(--serifa); fill: var(--tinta); }
+.selo-marca .anel { fill: none; stroke: var(--latao); stroke-width: 1.5; }
+.selo-marca .anel-fino { stroke-width: .75; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .selo-marca .anel {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: gravar 1.1s cubic-bezier(.4, 0, .2, 1) .15s forwards;
+  }
+  .selo-marca .anel-fino { animation-delay: .35s; }
+  .selo-marca text { opacity: 0; animation: surgir .5s ease .8s forwards; }
+  @keyframes gravar { to { stroke-dashoffset: 0; } }
+  @keyframes surgir { to { opacity: 1; } }
+}
+
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: 1.5rem;
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--tinta-calma);
+  border: 1px solid var(--filete);
+  padding: .375rem .75rem;
+  border-radius: 999px;
+}
+.estado::before {
+  content: "";
+  width: .4375rem;
+  height: .4375rem;
+  border-radius: 50%;
+  background: var(--tinta-calma);
+}
+.estado[data-estado="aberto"] { color: var(--cor-texto); border-color: var(--cor-fraca); }
+.estado[data-estado="aberto"]::before { background: var(--cor); }
+
+/* ---------- ações --------------------------------------- */
+
+.acoes { display: grid; gap: .625rem; }
+
+.acao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: .125rem;
+  min-height: 3.25rem;
+  padding: .875rem 1.125rem;
+  border: 1px solid var(--tinta);
+  border-radius: 2px;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  background: var(--papel);
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.acao small {
+  font-weight: 400;
+  font-size: .8125rem;
+  color: var(--tinta-calma);
+}
+
+@media (min-width: 30rem) {
+  .acao {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .acao small { text-align: right; }
+}
+.acao:hover { background: var(--papel-calmo); }
+
+.acao--principal {
+  background: var(--cor);
+  border-color: var(--cor);
+  color: var(--cor-sobre);
+  min-height: 3.5rem;
+  font-size: 1.0625rem;
+}
+.acao--principal small { color: inherit; opacity: .8; }
+.acao--principal:hover { background: var(--cor-forte); border-color: var(--cor-forte); }
+
+@media (prefers-reduced-motion: reduce) { .acao { transition: none; } }
+
+/* ---------- serviços ------------------------------------ */
+
+.grupo + .grupo { margin-top: 2rem; }
+.grupo__nome {
+  font-family: var(--serifa);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: -.01em;
+  margin-bottom: .25rem;
+}
+
+.servico {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .125rem .875rem;
+  align-items: baseline;
+  padding: .75rem 0;
+  border-top: 1px solid var(--filete);
+}
+.servico__nome { font-weight: 600; font-size: .9375rem; }
+.servico__preco {
+  font-family: var(--serifa);
+  font-size: .9375rem;
+  color: var(--cor-texto);
+  text-align: right;
+  max-width: 10rem;
+}
+.servico__detalhe {
+  grid-column: 1 / -1;
+  font-size: .875rem;
+  line-height: 1.5;
+  color: var(--tinta-calma);
+  max-width: 46ch;
+}
+
+/* ---------- como trabalhamos ---------------------------- */
+
+.ponto { padding: .875rem 0 .9375rem 1.375rem; position: relative; max-width: 48ch; }
+.ponto + .ponto { border-top: 1px solid var(--filete); }
+.ponto::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.4375rem;
+  width: .375rem;
+  height: .375rem;
+  background: var(--latao);
+  transform: rotate(45deg);
+}
+.ponto h3 {
+  font-family: var(--serifa);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  margin-bottom: .125rem;
+}
+.ponto p { font-size: .9375rem; color: var(--tinta-calma); }
+
+/* ---------- vozes --------------------------------------- */
+
+.voz { padding: 1.25rem 0; max-width: 42ch; }
+.voz + .voz { border-top: 1px solid var(--filete); }
+.voz blockquote {
+  font-family: var(--serifa);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-style: italic;
+}
+.voz figcaption {
+  margin-top: .625rem;
+  font-size: .8125rem;
+  color: var(--tinta-calma);
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.voz__nota { display: inline-flex; gap: .1875rem; }
+.voz__nota i {
+  width: .3125rem;
+  height: .3125rem;
+  border-radius: 50%;
+  border: 1px solid var(--latao);
+}
+.voz__nota i[data-cheia] { background: var(--latao); }
+
+/* ---------- horários ------------------------------------ */
+
+.hora {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .75rem;
+  align-items: baseline;
+  padding: .5rem 0;
+  border-top: 1px solid var(--filete);
+}
+.hora:last-child { border-bottom: 1px solid var(--filete); }
+.hora dt { font-size: .9375rem; font-weight: 600; }
+.hora dd {
+  font-family: var(--serifa);
+  font-size: .9375rem;
+  text-align: right;
+  white-space: nowrap;
+}
+.hora--fechado dt, .hora--fechado dd { color: var(--tinta-calma); font-weight: 400; }
+.hora[data-hoje] dt::after {
+  content: "hoje";
+  font-family: var(--sans);
+  font-size: .6875rem;
+  font-weight: 600;
+  color: var(--latao-texto);
+  border: 1px solid var(--latao);
+  padding: .0625rem .3125rem;
+  margin-left: .5rem;
+  border-radius: 2px;
+}
+
+.nota-pe {
+  margin-top: 1.25rem;
+  font-size: .875rem;
+  color: var(--tinta-calma);
+  max-width: 48ch;
+  padding-left: 1.125rem;
+  border-left: 1px solid var(--latao);
+}
+
+.foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1.75rem;
+  border: 1px solid var(--filete);
+}
+
+/* ---------- rodapé -------------------------------------- */
+
+.rodape {
+  margin-top: auto;
+  background: var(--papel-calmo);
+  border-top: 1px solid var(--filete);
+  padding: 2.25rem calc(var(--margem) + .3125rem) 2.5rem;
+  margin: .3125rem;
+}
+.rodape__nome {
+  font-family: var(--serifa);
+  font-weight: 600;
+  font-size: 1.375rem;
+  margin-bottom: .625rem;
+}
+.rodape address {
+  font-style: normal;
+  font-size: .9375rem;
+  color: var(--tinta-calma);
+  margin-bottom: 1rem;
+  max-width: 34ch;
+}
+.rodape__dado {
+  font-size: .875rem;
+  color: var(--tinta-calma);
+  padding: .75rem 0;
+}
+.rodape__dado a {
+  color: var(--tinta);
+  text-underline-offset: 3px;
+  display: inline-block;
+  padding: .75rem .25rem;
+  margin: -.75rem -.25rem;
+}
+.rodape .acao { margin-top: 1.5rem; }
+.rodape__creditos {
+  margin-top: 1.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--filete);
+  font-size: .75rem;
+  color: var(--tinta-calma);
+}
+
+/* ---------- desktop: chapa estreita, rótulos na margem -- */
+
+@media (min-width: 60rem) {
+  :root { --margem: 3.5rem; }
+
+  body { padding: 2.5rem 1.5rem; }
+  .cartao {
+    max-width: 58rem;
+    margin: 0 auto;
+    box-shadow: 0 1px 0 rgba(24, 33, 31, .06);
+  }
+  .registro { padding: 0 var(--margem); }
+
+  .bloco {
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    gap: 0 2.5rem;
+    align-items: start;
+  }
+  .rotulo {
+    grid-column: 1;
+    border-bottom: 0;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    padding-top: .3125rem;
+    text-align: right;
+    border-right: 1px solid var(--filete);
+    padding-right: 1rem;
+    margin-right: -1.5rem;
+  }
+  .bloco > :not(.rotulo) { grid-column: 2; }
+
+  .bloco--abertura {
+    display: block;
+    position: relative;
+    padding-top: 3.5rem;
+    padding-right: 9rem;
+  }
+  .bloco--abertura .selo-marca {
+    position: absolute;
+    top: 3.5rem;
+    right: 0;
+    width: 6.5rem;
+    height: 6.5rem;
+    margin: 0;
+  }
+  .abertura__nome { font-size: calc(3.5rem * var(--nome-ajuste, 1)); max-width: 16ch; }
+  .abertura__slogan { max-width: 36ch; }
+
+  .acoes { grid-template-columns: 1fr 1fr; }
+  .acao--principal { grid-column: 1 / -1; }
+
+  .rodape {
+    padding-left: var(--margem);
+    padding-right: var(--margem);
+    margin: .3125rem;
+  }
+  .rodape__interno {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .rodape .acao { margin-top: 0; }
+}

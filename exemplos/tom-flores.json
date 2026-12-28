@@ -1,0 +1,96 @@
+{
+  "indexar": false,
+  "nome": "Tom Flores",
+  "ramo": "Floricultura, garden e presentes",
+  "tempo": "Há mais de 15 anos",
+  "cidade": "Campo Grande",
+  "uf": "MS",
+  "endereco": {
+    "rua": "Av. Ceará, 2318",
+    "cidade": "Campo Grande",
+    "uf": "MS"
+  },
+  "telefone": "(67) 3026-6870",
+  "whatsapp": "(67) 99979-1900",
+  "mensagem": "Olá! Vim pela página da Tom Flores e queria falar sobre um pedido.",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Av.+Ceara+2318+Campo+Grande+MS",
+  "ocasioes": [
+    {
+      "rotulo": "Quero um buquê",
+      "destaque": true,
+      "nota": "Para aniversário, parabéns ou só porque sim.",
+      "mensagem": "Olá! Vim pela página da Tom Flores e queria um buquê. A ocasião é ______ e eu gostaria de gastar em torno de R$ ______."
+    },
+    {
+      "rotulo": "Cesta de presente",
+      "nota": "Flores com um presente para entregar junto.",
+      "mensagem": "Olá! Vim pela página da Tom Flores e queria uma cesta de presente. É para ______ e eu gostaria de gastar em torno de R$ ______."
+    },
+    {
+      "rotulo": "Coroa de flores",
+      "tom": "sobrio",
+      "nota": "Diga o nome do local e o horário pelo WhatsApp.",
+      "mensagem": "Olá. Preciso de uma coroa de flores. O velório é em ______, no horário de ______. O nome na faixa é ______."
+    },
+    {
+      "rotulo": "Plantas e jardim",
+      "nota": "Mudas, vasos e o que plantar em cada canto.",
+      "mensagem": "Olá! Vim pela página da Tom Flores e queria falar sobre plantas. Procuro ______ para ______."
+    }
+  ],
+  "vitrineNota": "As fotos e os preços ainda não foram enviados. Os itens abaixo são exemplos do que a loja monta — o pedido é combinado no WhatsApp.",
+  "vitrine": [
+    {
+      "nome": "Buquê de rosas",
+      "etiqueta": "exemplo"
+    },
+    {
+      "nome": "Arranjo em vaso de vidro",
+      "etiqueta": "exemplo"
+    },
+    {
+      "nome": "Cesta com flores e presente",
+      "etiqueta": "exemplo"
+    },
+    {
+      "nome": "Orquídea em vaso",
+      "etiqueta": "exemplo"
+    },
+    {
+      "nome": "Buquê de girassóis",
+      "etiqueta": "exemplo"
+    },
+    {
+      "nome": "Suculentas em cerâmica",
+      "etiqueta": "exemplo"
+    },
+    {
+      "nome": "Planta para escritório",
+      "etiqueta": "exemplo"
+    },
+    {
+      "nome": "Jardineira para varanda",
+      "etiqueta": "exemplo"
+    }
+  ],
+  "servicos": [
+    {
+      "grupo": "Na loja",
+      "itens": [
+        {
+          "nome": "Garden e plantas"
+        },
+        {
+          "nome": "Presentes"
+        },
+        {
+          "nome": "Decoração"
+        },
+        {
+          "nome": "Espaço pet"
+        }
+      ]
+    }
+  ],
+  "logo": "imagens/tom-flores/logo.webp"
+}

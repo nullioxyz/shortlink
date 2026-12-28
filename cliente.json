@@ -1,0 +1,64 @@
+{
+  "indexar": true,
+  "site": "",
+
+  "nome": "",
+  "ramo": "",
+  "slogan": "",
+  "desde": null,
+  "cidade": "Campo Grande",
+  "uf": "MS",
+
+  "endereco": {
+    "rua": "",
+    "complemento": "",
+    "bairro": "",
+    "cidade": "Campo Grande",
+    "uf": "MS",
+    "cep": ""
+  },
+
+  "cnpj": "",
+  "registro": "",
+  "telefone": "",
+  "whatsapp": "",
+  "mensagem": "Olá! Vi a página de vocês e queria um orçamento de ______.",
+  "instagram": "",
+  "email": "",
+  "mapa": "",
+
+  "cor": "",
+  "aviso": "",
+
+  "horarios": {
+    "seg": [["08:00", "18:00"]],
+    "ter": [["08:00", "18:00"]],
+    "qua": [["08:00", "18:00"]],
+    "qui": [["08:00", "18:00"]],
+    "sex": [["08:00", "18:00"]],
+    "sab": [["08:00", "12:00"]],
+    "dom": []
+  },
+
+  "servicos": [
+    {
+      "grupo": "",
+      "itens": [
+        { "nome": "", "detalhe": "", "preco": "", "destaque": "" }
+      ]
+    }
+  ],
+
+  "diferenciais": [
+    { "titulo": "", "texto": "" }
+  ],
+
+  "avaliacoes": [
+    { "iniciais": "", "nota": 5, "quando": "", "texto": "" }
+  ],
+
+  "logo": "",
+  "foto": "",
+  "fotoAlt": "",
+  "og": ""
+}

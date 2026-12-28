@@ -1,0 +1,86 @@
+{
+  "indexar": true,
+  "site": "https://odontologiapaiaguas.example.com",
+  "nome": "Odontologia Paiaguás",
+  "ramo": "Clínica odontológica",
+  "slogan": "Plano de tratamento com preço fechado, entregue por escrito antes de a gente começar.",
+  "desde": 2012,
+  "cidade": "Campo Grande",
+  "uf": "MS",
+  "endereco": {
+    "rua": "Av. Mato Grosso, 1560",
+    "complemento": "sala 12",
+    "bairro": "Jardim dos Estados",
+    "cidade": "Campo Grande",
+    "uf": "MS",
+    "cep": "79020-000"
+  },
+  "cnpj": "00.000.000/0001-00",
+  "registro": "Responsável técnica — CRO-MS 0000",
+  "telefone": "(67) 3000-0000",
+  "whatsapp": "(67) 99000-0000",
+  "mensagem": "Olá! Vi a página da Odontologia Paiaguás e gostaria de marcar uma avaliação. Meu nome é ______ e prefiro atendimento de ______ (manhã ou tarde).",
+  "instagram": "odontologia.paiaguas",
+  "email": "contato@odontologiapaiaguas.example.com",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Av.+Mato+Grosso+1560+Campo+Grande+MS",
+  "cor": "#0e4c47",
+  "aviso": "Atendemos com hora marcada. Para dor aguda há encaixe diário às 8h e às 13h30 — avise pelo WhatsApp antes de vir.",
+  "horarios": {
+    "seg": [["08:00", "12:00"], ["13:30", "18:30"]],
+    "ter": [["08:00", "12:00"], ["13:30", "18:30"]],
+    "qua": [["08:00", "12:00"], ["13:30", "18:30"]],
+    "qui": [["08:00", "12:00"], ["13:30", "18:30"]],
+    "sex": [["08:00", "12:00"], ["13:30", "18:30"]],
+    "sab": [["08:00", "12:00"]],
+    "dom": []
+  },
+  "servicos": [
+    {
+      "grupo": "Consulta e prevenção",
+      "itens": [
+        { "nome": "Avaliação com plano de tratamento", "preco": "R$ 120", "detalhe": "radiografia, fotos e orçamento fechado na mesma consulta" },
+        { "nome": "Limpeza e profilaxia", "preco": "R$ 180", "detalhe": "remoção de tártaro, polimento e orientação de escovação" },
+        { "nome": "Aplicação de flúor", "preco": "R$ 60" }
+      ]
+    },
+    {
+      "grupo": "Restauração e canal",
+      "itens": [
+        { "nome": "Restauração em resina", "preco": "a partir de R$ 230", "detalhe": "por dente, com a cor conferida na luz natural da janela" },
+        { "nome": "Tratamento de canal", "preco": "a partir de R$ 650", "detalhe": "com microscópio, em uma ou duas sessões conforme o dente" },
+        { "nome": "Extração simples", "preco": "R$ 280" }
+      ]
+    },
+    {
+      "grupo": "Estética e prótese",
+      "itens": [
+        { "nome": "Clareamento no consultório", "preco": "R$ 900", "detalhe": "duas sessões e moldeira de manutenção para levar para casa" },
+        { "nome": "Faceta em resina", "preco": "a partir de R$ 650", "detalhe": "por dente, com prova em boca antes de fixar" },
+        { "nome": "Coroa de porcelana", "preco": "sob orçamento" },
+        { "nome": "Prótese total e parcial", "preco": "sob orçamento" }
+      ]
+    },
+    {
+      "grupo": "Ortodontia",
+      "itens": [
+        { "nome": "Aparelho fixo metálico", "preco": "R$ 450 + R$ 180/mês", "detalhe": "instalação e manutenção mensal, com documentação inclusa" },
+        { "nome": "Alinhador transparente", "preco": "sob avaliação" }
+      ]
+    }
+  ],
+  "diferenciais": [
+    { "titulo": "Preço fechado antes de começar", "texto": "O plano de tratamento sai impresso na primeira consulta, com valor total e prazo. Não muda no meio do caminho." },
+    { "titulo": "Horário que respeita o seu", "texto": "A agenda tem intervalo real entre pacientes. Quem marca às 15h entra às 15h." },
+    { "titulo": "Urgência no mesmo dia", "texto": "Dor aguda tem encaixe diário às 8h e às 13h30. Avise pelo WhatsApp e a gente segura o horário." },
+    { "titulo": "Parcelamento combinado na mesa", "texto": "Até dez vezes no cartão ou no boleto, com o valor da parcela acertado antes de iniciar." },
+    { "titulo": "Esterilização documentada", "texto": "Cada ciclo de autoclave fica registrado. Você pode pedir para ver o controle." }
+  ],
+  "avaliacoes": [
+    { "iniciais": "M. A.", "nota": 5, "quando": "há 2 meses", "texto": "Fiz canal com medo de tudo e não senti nada. Explicaram cada etapa antes e o valor foi exatamente o do orçamento." },
+    { "iniciais": "F. S.", "nota": 5, "quando": "há 4 meses", "texto": "Marquei às 9h e entrei às 9h. Parece pouco, mas nenhuma clínica tinha feito isso comigo." },
+    { "iniciais": "D. R.", "nota": 5, "quando": "há 1 mês", "texto": "Levei minha mãe para fazer a prótese. Tiveram uma paciência com ela que eu não esperava." }
+  ],
+  "logo": "",
+  "foto": "",
+  "og": ""
+}

@@ -1,0 +1,199 @@
+{
+  "indexar": true,
+  "site": "https://rodafirme.example.com",
+  "nome": "Roda Firme",
+  "slogan": "Alinhamento, suspensão e freio com diagnóstico na sua frente.",
+  "ramo": "Oficina de suspensão e freios",
+  "desde": 2009,
+  "cidade": "Campo Grande",
+  "uf": "MS",
+  "endereco": {
+    "rua": "Av. Ceará, 2140",
+    "complemento": "ao lado do depósito de materiais",
+    "bairro": "Monte Castelo",
+    "cidade": "Campo Grande",
+    "uf": "MS",
+    "cep": "79010-000"
+  },
+  "cnpj": "00.000.000/0001-00",
+  "telefone": "(67) 3000-0000",
+  "whatsapp": "(67) 99000-0000",
+  "mensagem": "Olá! Vi a página da Roda Firme e queria um orçamento. Meu carro é um ______ e o problema é ______.",
+  "instagram": "rodafirme.exemplo",
+  "email": "",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Av.+Ceara+2140+Campo+Grande+MS",
+  "cor": "#f2c200",
+  "aviso": "Alinhamento e balanceamento por ordem de chegada. Serviço de suspensão a gente agenda pelo WhatsApp para você não esperar.",
+  "horarios": {
+    "seg": [
+      [
+        "07:30",
+        "12:00"
+      ],
+      [
+        "13:30",
+        "18:00"
+      ]
+    ],
+    "ter": [
+      [
+        "07:30",
+        "12:00"
+      ],
+      [
+        "13:30",
+        "18:00"
+      ]
+    ],
+    "qua": [
+      [
+        "07:30",
+        "12:00"
+      ],
+      [
+        "13:30",
+        "18:00"
+      ]
+    ],
+    "qui": [
+      [
+        "07:30",
+        "12:00"
+      ],
+      [
+        "13:30",
+        "18:00"
+      ]
+    ],
+    "sex": [
+      [
+        "07:30",
+        "12:00"
+      ],
+      [
+        "13:30",
+        "18:00"
+      ]
+    ],
+    "sab": [
+      [
+        "07:30",
+        "12:00"
+      ]
+    ],
+    "dom": []
+  },
+  "servicos": [
+    {
+      "grupo": "Suspensão e direção",
+      "itens": [
+        {
+          "nome": "Alinhamento 3D",
+          "detalhe": "com laudo impresso do antes e do depois",
+          "preco": "a partir de R$ 90"
+        },
+        {
+          "nome": "Balanceamento",
+          "detalhe": "roda a roda, com contrapeso novo",
+          "preco": "R$ 25 por roda"
+        },
+        {
+          "nome": "Troca de amortecedor",
+          "detalhe": "mão de obra do par dianteiro ou traseiro",
+          "preco": "a partir de R$ 140"
+        },
+        {
+          "nome": "Bieleta, batente e coxim",
+          "detalhe": "aquele barulho de tampa batendo no buraco",
+          "preco": "orçamento na hora"
+        },
+        {
+          "nome": "Caixa de direção",
+          "detalhe": "revisão, troca de terminal e axial",
+          "preco": "sob orçamento"
+        }
+      ]
+    },
+    {
+      "grupo": "Freios",
+      "itens": [
+        {
+          "nome": "Pastilha e lona",
+          "detalhe": "medimos a espessura antes de vender",
+          "preco": "a partir de R$ 110"
+        },
+        {
+          "nome": "Disco de freio",
+          "detalhe": "retífica quando ainda dá, troca quando não dá",
+          "preco": "sob orçamento"
+        },
+        {
+          "nome": "Sangria do sistema",
+          "detalhe": "quando o pedal está baixo ou esponjoso",
+          "preco": "R$ 80"
+        }
+      ]
+    },
+    {
+      "grupo": "Revisão",
+      "itens": [
+        {
+          "nome": "Troca de óleo e filtros",
+          "detalhe": "mão de obra; você traz o óleo ou compra aqui",
+          "preco": "R$ 60"
+        },
+        {
+          "nome": "Revisão de viagem",
+          "detalhe": "freio, suspensão, pneu, fluido e luzes",
+          "preco": "R$ 120"
+        },
+        {
+          "nome": "Diagnóstico de barulho",
+          "detalhe": "no elevador, com você olhando junto — grátis se aprovar o serviço",
+          "preco": "sem custo"
+        }
+      ]
+    }
+  ],
+  "diferenciais": [
+    {
+      "titulo": "A peça ruim você vê antes",
+      "texto": "Subimos o carro no elevador e mostramos a folga com a mão. Só depois a gente fala em preço."
+    },
+    {
+      "titulo": "Dois preços, sempre",
+      "texto": "Original e paralela, com a diferença de garantia explicada. Ninguém aqui empurra o mais caro."
+    },
+    {
+      "titulo": "Garantia por escrito",
+      "texto": "Três meses de mão de obra registrados na ordem de serviço que você leva para casa."
+    },
+    {
+      "titulo": "Pronto no mesmo dia",
+      "texto": "Alinhamento, balanceamento e freio saem no dia se o carro chegar até as 14h."
+    }
+  ],
+  "avaliacoes": [
+    {
+      "iniciais": "R. M.",
+      "nota": 5,
+      "quando": "há 2 meses",
+      "texto": "Levei por causa de um barulho na frente. Acharam a bieleta em dez minutos, me mostraram a folga e cobraram exatamente o que tinham falado."
+    },
+    {
+      "iniciais": "C. A.",
+      "nota": 5,
+      "quando": "há 3 semanas",
+      "texto": "O volante vivia puxando para a direita. Entreguei às 9h e peguei 11h30, alinhado e com o laudo na mão."
+    },
+    {
+      "iniciais": "J. P.",
+      "nota": 4,
+      "quando": "há 5 meses",
+      "texto": "Preço justo e sem enrolação: falaram que a pastilha ainda dava uns dois meses em vez de vender na hora."
+    }
+  ],
+  "logo": "",
+  "foto": "",
+  "og": "imagens/og.webp"
+}

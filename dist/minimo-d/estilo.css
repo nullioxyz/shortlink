@@ -1,0 +1,628 @@
+/* ===========================================================
+   d-floricultura — "o buquê com a etiqueta de barbante"
+   Fundo verde-folha pálido, serifa rústica grande, etiqueta de
+   papel amarrada por barbante e vitrine de alturas irregulares.
+   A faixa da coroa de flores perde a cor e o movimento de propósito.
+   =========================================================== */
+
+@font-face {
+  font-family: "Young Serif";
+  src: url(fontes/young-serif.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Karla";
+  src: url(fontes/karla.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --folha-palida: #e9eee4;
+  --folha-clara: #f3f6ef;
+  --folha-funda: #e1e8da;
+  --tinta: #1c2a22;
+  --tinta-calma: #46574d;
+  --folha: #3e6b4a;
+  --fio: #c6d1c0;
+  --barbante: #a89a7e;
+  --kraft: #e6e1d4;
+  --luto: #4a5a51;
+
+  --display: "Young Serif", Georgia, serif;
+  --texto: "Karla", system-ui, sans-serif;
+
+  --margem: 1.25rem;
+  --largura: 64rem;
+
+  /* substituídos pelo build a partir da cor do cliente */
+  --cor: #c8456f;
+  --cor-alt: #d57292;
+  --cor-sobre: #ffffff;
+  --cor-texto: #b83f66;
+  --cor-borda: #c8456f;
+  --cor-forte: #9c3657;
+  --cor-fraca: #e4d6d4;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* o selo "Aberto agora" só existe com JS: sem ele, não ocupa lugar nenhum */
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; background: var(--folha-palida); }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--folha-palida);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, p, dl, dd, ul, figure, blockquote { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; }
+
+:focus-visible { outline: 3px solid var(--folha); outline-offset: 3px; }
+
+.pular {
+  position: absolute;
+  left: -100vw;
+  background: var(--tinta);
+  color: var(--folha-palida);
+  padding: .75rem 1rem;
+  z-index: 40;
+}
+.pular:focus { left: .5rem; top: .5rem; }
+
+.faixa {
+  width: 100%;
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: 0 var(--margem);
+}
+
+/* ---------- topo ---------------------------------------- */
+
+.topo {
+  position: relative;
+  padding: 2.25rem 0 2rem;
+}
+
+.topo__ramo {
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--folha);
+  max-width: 30ch;
+  padding-right: 6.5rem;
+  margin-bottom: .875rem;
+}
+
+.topo__nome {
+  font-family: var(--display);
+  font-size: calc(clamp(2.5rem, 13.5vw, 4.5rem) * var(--nome-ajuste, 1));
+  line-height: .98;
+  letter-spacing: -.02em;
+  margin-left: -.03em;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+
+.topo__slogan {
+  margin-top: .875rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--tinta-calma);
+  max-width: 28ch;
+}
+
+.topo__logo { display: block; width: 4rem; height: auto; margin-bottom: 1rem; }
+
+.selo {
+  display: inline-flex;
+  justify-self: start;
+  align-self: start;
+  align-items: center;
+  gap: .5rem;
+  margin-top: 1.25rem;
+  font-size: .875rem;
+  font-weight: 700;
+  padding: .375rem .75rem;
+  border-radius: 999px;
+  background: var(--folha-clara);
+  border: 1px solid var(--fio);
+  color: var(--tinta-calma);
+}
+.selo::before {
+  content: "";
+  width: .4375rem;
+  height: .4375rem;
+  border-radius: 50%;
+  background: var(--tinta-calma);
+}
+.selo[data-estado="aberto"] { color: var(--folha); border-color: var(--folha); }
+.selo[data-estado="aberto"]::before { background: var(--folha); }
+
+/* etiqueta de barbante — o elemento gráfico autoral */
+.etiqueta {
+  position: absolute;
+  top: 0;
+  right: var(--margem);
+  width: 5.25rem;
+  text-align: center;
+  transform-origin: 50% 0;
+  transform: rotate(-4deg);
+  z-index: 2;
+}
+.etiqueta--texto { width: 6.75rem; }
+.etiqueta--texto .etiqueta__cartao b { font-size: .9375rem; line-height: 1.2; text-wrap: balance; }
+.etiqueta__barbante { display: block; width: 100%; height: 2.25rem; }
+.etiqueta__cartao {
+  position: relative;
+  background: var(--kraft);
+  border: 1px solid var(--barbante);
+  border-radius: .1875rem .1875rem .5rem .5rem;
+  padding: .875rem .375rem .5rem;
+  line-height: 1.1;
+}
+.etiqueta__cartao::before {
+  content: "";
+  position: absolute;
+  top: .3125rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: .4375rem;
+  height: .4375rem;
+  border-radius: 50%;
+  background: var(--folha-palida);
+  border: 1px solid var(--barbante);
+}
+.etiqueta__cartao span {
+  display: block;
+  font-size: .625rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--tinta-calma);
+}
+.etiqueta__cartao b {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  margin-top: .125rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .etiqueta { animation: balancar .9s cubic-bezier(.3, .8, .4, 1) both; }
+  @keyframes balancar {
+    0%   { transform: rotate(-13deg); opacity: 0; }
+    35%  { transform: rotate(1deg); opacity: 1; }
+    65%  { transform: rotate(-6deg); }
+    100% { transform: rotate(-4deg); }
+  }
+}
+
+/* ---------- ocasiões ------------------------------------ */
+
+.ocasioes { padding-top: .75rem; padding-bottom: .5rem; display: grid; gap: .625rem; }
+
+.ocasiao {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: .25rem .5rem;
+  min-height: 4rem;
+  padding: 1rem 1.125rem;
+  background: var(--folha-clara);
+  border: 1px solid var(--fio);
+  border-left: .375rem solid var(--cor);
+  border-radius: 0 .375rem .375rem 0;
+  text-decoration: none;
+}
+.ocasiao__rotulo {
+  grid-column: 1;
+  grid-row: 1;
+  font-family: var(--display);
+  font-size: 1.3125rem;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+}
+.ocasiao__nota {
+  grid-column: 1 / -1;
+  font-size: .9375rem;
+  line-height: 1.4;
+  color: var(--tinta-calma);
+  max-width: 40ch;
+}
+.ocasiao__marca { width: 2.25rem; height: 2.25rem; grid-column: 2; grid-row: 1; justify-self: start; align-self: center; }
+.ocasiao:hover { background: #fff; border-color: var(--cor-borda); }
+
+.ocasiao--destaque {
+  background: var(--cor);
+  border-color: var(--cor);
+  color: var(--cor-sobre);
+  min-height: 4.75rem;
+}
+.ocasiao--destaque .ocasiao__rotulo { font-size: 1.625rem; }
+.ocasiao--destaque .ocasiao__nota { color: inherit; opacity: .88; }
+.ocasiao--destaque:hover { background: var(--cor-forte); border-color: var(--cor-forte); }
+
+/* coroa de flores: sem cor de destaque, sem brilho, sem promessa */
+.ocasiao--sobrio {
+  background: transparent;
+  border: 1px solid var(--fio);
+  border-left: .375rem solid var(--luto);
+  border-radius: 0 .375rem .375rem 0;
+}
+.ocasiao--sobrio .ocasiao__rotulo { font-size: 1.1875rem; }
+.ocasiao--sobrio:hover { background: var(--folha-funda); border-color: var(--fio); border-left-color: var(--luto); }
+
+/* ---------- faixa de data comemorativa ------------------ */
+
+.data-especial {
+  background: var(--cor);
+  color: var(--cor-sobre);
+  margin-top: 1.75rem;
+  padding: 1.75rem 0 1.875rem;
+}
+.data-especial__titulo {
+  font-family: var(--display);
+  font-size: clamp(1.625rem, 8vw, 2.25rem);
+  line-height: 1.05;
+  letter-spacing: -.015em;
+  margin-bottom: .5rem;
+}
+.data-especial__texto { max-width: 42ch; opacity: .92; }
+.data-especial__prazo {
+  display: inline-block;
+  margin-top: .875rem;
+  font-size: .875rem;
+  font-weight: 700;
+  padding: .25rem .625rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+.data-especial__botao {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  margin-top: 1.25rem;
+  padding: .75rem 1.25rem;
+  background: var(--cor-sobre);
+  color: var(--cor-forte);
+  border-radius: .375rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.data-especial__botao:hover { background: var(--folha-clara); }
+
+/* ---------- seções -------------------------------------- */
+
+.secao { padding-top: 3rem; }
+.secao--vitrine { padding-top: 2.75rem; }
+.secao--servicos { padding-top: 3.5rem; }
+.secao--entrega { padding-top: 3rem; }
+.secao--horas { padding-top: 2.75rem; padding-bottom: 3.5rem; }
+
+.secao__titulo {
+  font-family: var(--display);
+  font-size: clamp(1.625rem, 7.5vw, 2.125rem);
+  line-height: 1.05;
+  letter-spacing: -.015em;
+  margin-left: -.02em;
+}
+.secao__linha {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  margin-bottom: 1.25rem;
+}
+.secao__apoio {
+  font-size: .9375rem;
+  color: var(--tinta-calma);
+  margin-top: -.75rem;
+  margin-bottom: 1.25rem;
+  max-width: 44ch;
+}
+
+/* ---------- vitrine ------------------------------------- */
+
+.vitrine {
+  columns: 2;
+  column-gap: .75rem;
+}
+
+.produto {
+  break-inside: avoid;
+  margin-bottom: .75rem;
+}
+
+.produto__link {
+  display: block;
+  text-decoration: none;
+  background: var(--folha-clara);
+  border: 1px solid var(--fio);
+  border-radius: .375rem;
+  overflow: hidden;
+}
+.produto__link:hover { border-color: var(--cor-borda); }
+
+.produto__quadro { position: relative; display: block; }
+.produto__quadro img { display: block; width: 100%; height: auto; }
+
+/* estado sem foto: papel de embrulho com uma marca botânica desenhada */
+.produto__papel {
+  display: grid;
+  place-items: center;
+}
+.produto__papel svg { width: 58%; height: auto; opacity: .55; }
+.produto__papel[data-papel="0"] { background: var(--cor-veu); color: var(--cor-forte); }
+.produto__papel[data-papel="1"] { background: #dae5d4; color: #2f5a3c; }
+.produto__papel[data-papel="2"] { background: var(--kraft); color: #8a7656; }
+.produto__papel[data-forma="0"] { aspect-ratio: 4 / 5; }
+.produto__papel[data-forma="1"] { aspect-ratio: 1 / 1; }
+.produto__papel[data-forma="2"] { aspect-ratio: 3 / 4; }
+.produto__papel[data-forma="3"] { aspect-ratio: 7 / 8; }
+/* leve variação de inclinação para a marca não repetir idêntica */
+.produto__papel[data-forma="0"] svg { transform: rotate(-3deg); }
+.produto__papel[data-forma="1"] svg { transform: rotate(4deg); }
+.produto__papel[data-forma="3"] svg { transform: rotate(-6deg); }
+
+.produto__exemplo {
+  position: absolute;
+  z-index: 1;
+  top: .5rem;
+  left: .5rem;
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  padding: .1875rem .4375rem;
+  border-radius: .1875rem;
+  background: var(--folha-palida);
+  border: 1px solid var(--fio);
+  color: var(--tinta-calma);
+}
+
+.produto__corpo { display: block; padding: .75rem .75rem .875rem; }
+.produto__nome {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.produto__detalhe {
+  display: block;
+  font-size: .875rem;
+  line-height: 1.4;
+  color: var(--tinta-calma);
+  margin-top: .1875rem;
+}
+.produto__preco {
+  display: inline-block;
+  margin-top: .625rem;
+  font-size: .875rem;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--tinta);
+  background: var(--kraft);
+  border: 1px solid var(--barbante);
+  border-radius: .1875rem;
+  padding: .25rem .5rem;
+  transform: rotate(-1.5deg);
+  text-wrap: balance;
+}
+.produto__pedir {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  margin-top: .75rem;
+  border: 1.5px solid var(--cor-borda);
+  border-radius: .25rem;
+  color: var(--cor-texto);
+  font-weight: 700;
+  font-size: .9375rem;
+}
+.produto__link:hover .produto__pedir { background: var(--cor); border-color: var(--cor); color: var(--cor-sobre); }
+
+/* ---------- outros serviços ----------------------------- */
+
+.grupo + .grupo { margin-top: 1.75rem; }
+.grupo__nome {
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--folha);
+  padding-bottom: .375rem;
+  border-bottom: 1px solid var(--fio);
+  margin-bottom: .25rem;
+}
+.servico {
+  display: grid;
+  grid-template-columns: 1.125rem 1fr auto;
+  gap: .125rem .625rem;
+  align-items: baseline;
+  padding: .625rem 0;
+  border-bottom: 1px solid var(--fio);
+}
+.servico__marca { width: 1.125rem; height: 1.125rem; grid-row: 1; transform: translateY(.1875rem); }
+.servico__nome { font-weight: 600; }
+.servico__preco { font-size: .9375rem; font-weight: 700; color: var(--cor-texto); text-align: right; max-width: 9rem; }
+.servico__detalhe {
+  grid-column: 2 / -1;
+  font-size: .875rem;
+  line-height: 1.45;
+  color: var(--tinta-calma);
+  max-width: 46ch;
+}
+
+/* ---------- entrega ------------------------------------- */
+
+.entrega {
+  background: var(--folha-clara);
+  border: 1px solid var(--fio);
+  border-radius: .375rem;
+  padding: 1.125rem 1.25rem 1.25rem;
+}
+.entrega__resumo { max-width: 44ch; }
+.entrega__itens { margin-top: .875rem; }
+.entrega__itens li {
+  padding: .5rem 0 .5rem 1.125rem;
+  position: relative;
+  font-size: .9375rem;
+  border-top: 1px solid var(--fio);
+}
+.entrega__itens li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.0625rem;
+  width: .375rem;
+  height: .375rem;
+  border-radius: 50%;
+  background: var(--folha);
+}
+
+/* ---------- horários ------------------------------------ */
+
+.hora {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .75rem;
+  align-items: baseline;
+  padding: .5625rem 0;
+  border-bottom: 1px solid var(--fio);
+}
+.hora:first-child { border-top: 1px solid var(--fio); }
+.hora dt { font-weight: 600; }
+.hora dd { text-align: right; white-space: nowrap; }
+.hora--fechado dt, .hora--fechado dd { color: var(--tinta-calma); font-weight: 400; }
+.hora[data-hoje] dt::after {
+  content: "hoje";
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  color: var(--folha-clara);
+  background: var(--folha);
+  padding: .125rem .375rem;
+  margin-left: .5rem;
+  border-radius: .1875rem;
+}
+
+.recado {
+  margin-top: 1.25rem;
+  font-size: .9375rem;
+  color: var(--tinta-calma);
+  border-left: 2px solid var(--folha);
+  padding-left: .875rem;
+  max-width: 48ch;
+}
+
+.foto-casa {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1.5rem;
+  border-radius: .375rem;
+}
+
+/* ---------- rodapé -------------------------------------- */
+
+.rodape {
+  margin-top: auto;
+  background: var(--tinta);
+  color: var(--folha-palida);
+  padding: 2.5rem 0 2.75rem;
+}
+.rodape__nome {
+  font-family: var(--display);
+  font-size: 1.625rem;
+  line-height: 1.1;
+  margin-bottom: .75rem;
+}
+.rodape address {
+  font-style: normal;
+  color: #a9b8ab;
+  margin-bottom: .75rem;
+  max-width: 34ch;
+}
+.rodape__dado {
+  font-size: .9375rem;
+  color: #a9b8ab;
+  padding: .75rem 0;
+  border-top: 1px solid #2f4136;
+}
+.rodape__dado a {
+  color: var(--cor-alt);
+  text-underline-offset: 3px;
+  display: inline-block;
+  padding: .75rem .25rem;
+  margin: -.75rem -.25rem;
+}
+.rodape__botao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: .125rem;
+  min-height: 3.5rem;
+  margin-top: 1.5rem;
+  padding: .875rem 1.25rem;
+  background: var(--cor);
+  color: var(--cor-sobre);
+  border-radius: .375rem;
+  text-decoration: none;
+}
+.rodape__botao b { font-family: var(--display); font-size: 1.25rem; font-weight: 400; }
+.rodape__botao span { font-size: .875rem; opacity: .85; }
+.rodape__botao:hover { background: var(--cor-forte); }
+
+@media (min-width: 30rem) {
+  .rodape__botao {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+}
+.rodape__creditos { margin-top: 1.75rem; font-size: .8125rem; color: #8ea292; }
+
+/* ---------- desktop: a vitrine abre em três colunas ----- */
+
+@media (min-width: 46rem) {
+  :root { --margem: 2.5rem; }
+
+  .topo { padding: 3.5rem 0 2.5rem; }
+  .topo__ramo { max-width: none; padding-right: 0; }
+  .ocasioes { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .ocasiao--destaque { grid-column: 1 / -1; }
+  .vitrine { columns: 3; column-gap: 1rem; }
+  .produto { margin-bottom: 1rem; }
+  .data-especial { padding: 2.5rem 0 2.75rem; }
+  .data-especial__botao { margin-top: 1.5rem; }
+  .rodape__interno {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .rodape__botao { margin-top: 0; }
+}
+
+@media (min-width: 64rem) {
+  .topo { padding-right: 9.5rem; }
+  .topo__nome { font-size: calc(4.5rem * var(--nome-ajuste, 1)); }
+  .topo__slogan { font-size: 1.25rem; max-width: 34ch; }
+  .etiqueta { top: 1.5rem; right: 0; }
+  .secao__apoio { margin-top: -.5rem; }
+}

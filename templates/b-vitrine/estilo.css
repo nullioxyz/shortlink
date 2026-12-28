@@ -1,0 +1,506 @@
+/* ===========================================================
+   b-vitrine — "o cardápio de parede, à noite"
+   Toldo listrado com bainha recortada, tipo gigante sangrando
+   na borda, cardápio com fio-guia e etiquetas de preço tortas.
+   =========================================================== */
+
+@font-face {
+  font-family: "Anton";
+  src: url(fontes/anton.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url(fontes/newsreader.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --cafe: #20140f;
+  --cafe-alto: #2e1d15;
+  --creme: #f3e6ce;
+  --creme-fraco: #c6b291;
+  --mostarda: #f0b429;
+  --fio: #4a3328;
+
+  --display: "Anton", "Arial Narrow", system-ui, sans-serif;
+  --texto: "Newsreader", Georgia, serif;
+
+  --margem: 1.125rem;
+  --raio-bainha: .75rem;
+
+  --cor: #e8552b;
+  --cor-alt: #e8552b;
+  --cor-sobre: #20140f;
+  --cor-texto: #e8552b;
+  --cor-borda: #e8552b;
+  --cor-forte: #b54222;
+  --cor-fraca: #3c1d13;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* o selo "Aberto agora" só existe com JS: sem ele, não ocupa lugar nenhum */
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--cafe);
+  color: var(--creme);
+  font-family: var(--texto);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, p, dl, dd, ul, figure, blockquote { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; }
+
+:focus-visible { outline: 3px solid var(--mostarda); outline-offset: 3px; }
+
+.pular {
+  position: absolute;
+  left: -100vw;
+  background: var(--mostarda);
+  color: var(--cafe);
+  padding: .75rem 1rem;
+  z-index: 30;
+  font-family: var(--display);
+}
+.pular:focus { left: 0; }
+
+/* ---------- toldo: a bainha recortada ------------------- */
+
+.toldo {
+  --listra: 1.75rem;
+  height: 2.75rem;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--cor) 0 var(--listra),
+    var(--creme) var(--listra) calc(var(--listra) * 2)
+  );
+  -webkit-mask:
+    radial-gradient(var(--raio-bainha) at 50% 0, #000 98%, #0000) 0 100% / calc(var(--raio-bainha) * 2) var(--raio-bainha) repeat-x,
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--raio-bainha)) no-repeat;
+  mask:
+    radial-gradient(var(--raio-bainha) at 50% 0, #000 98%, #0000) 0 100% / calc(var(--raio-bainha) * 2) var(--raio-bainha) repeat-x,
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--raio-bainha)) no-repeat;
+}
+
+.vitrine { position: relative; flex: 1 0 auto; }
+
+/* etiqueta adesiva de vitrine — o elemento gráfico autoral */
+.etiqueta {
+  position: absolute;
+  top: -2.25rem;
+  right: var(--margem);
+  width: 4.75rem;
+  height: 4.75rem;
+  border-radius: 50%;
+  background: var(--mostarda);
+  color: var(--cafe);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  line-height: .95;
+  transform: rotate(-9deg);
+  box-shadow: 0 .25rem 0 rgba(0, 0, 0, .35);
+  z-index: 5;
+}
+.etiqueta span {
+  display: block;
+  font-family: var(--texto);
+  font-size: .6875rem;
+  font-style: italic;
+  font-weight: 600;
+}
+.etiqueta b {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  letter-spacing: .01em;
+}
+
+/* ---------- marca --------------------------------------- */
+
+.marca { padding: 2rem var(--margem) 0; }
+
+.marca__ramo {
+  font-size: .9375rem;
+  font-style: italic;
+  color: var(--creme-fraco);
+  margin-bottom: .5rem;
+  max-width: 26ch;
+  padding-right: 5.5rem;
+}
+
+.marca__nome {
+  font-family: var(--display);
+  font-size: calc(clamp(3rem, 18vw, 5.5rem) * var(--nome-ajuste, 1));
+  line-height: .82;
+  overflow-wrap: normal;
+  letter-spacing: .005em;
+  text-transform: uppercase;
+  margin-left: -.06em;
+  margin-bottom: 1rem;
+  text-wrap: balance;
+}
+
+.marca__slogan {
+  font-size: 1.1875rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--creme);
+  max-width: 26ch;
+  border-left: .1875rem solid var(--cor);
+  padding-left: .875rem;
+}
+
+.marca__logo { display: block; width: 4rem; height: auto; margin-bottom: 1rem; }
+
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: 1.25rem;
+  font-family: var(--display);
+  font-size: .9375rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--cafe);
+  background: var(--creme-fraco);
+  padding: .3rem .7rem;
+}
+.selo[data-estado="aberto"] { background: var(--mostarda); }
+.selo[data-estado="fechado"] { background: var(--creme-fraco); }
+
+/* ---------- ações --------------------------------------- */
+
+.acoes { padding: 1.75rem var(--margem) 0; }
+
+.chamada {
+  display: block;
+  background: var(--cor);
+  color: var(--cor-sobre);
+  text-decoration: none;
+  padding: 1.125rem 1.25rem 1.25rem;
+  min-height: 4rem;
+}
+.chamada b {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.875rem;
+  line-height: .95;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+.chamada span {
+  display: block;
+  font-size: .9375rem;
+  font-style: italic;
+  margin-top: .25rem;
+  opacity: .85;
+}
+.chamada:hover { background: var(--cor-forte); }
+
+.atalhos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .5rem;
+  margin-top: .5rem;
+}
+.atalho {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: .75rem .875rem;
+  border: 1px solid var(--fio);
+  background: var(--cafe-alto);
+  text-decoration: none;
+  font-family: var(--display);
+  font-size: 1.0625rem;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.atalho small {
+  font-family: var(--texto);
+  font-size: .8125rem;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--creme-fraco);
+  margin-top: .125rem;
+}
+.atalho:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.atalho:hover { border-color: var(--mostarda); color: var(--mostarda); }
+.atalho:hover small { color: inherit; }
+
+/* ---------- seções -------------------------------------- */
+
+.secao { padding: 3rem var(--margem) 0; }
+.secao--cardapio { padding-top: 3.75rem; }
+.secao--porque { padding-top: 3.25rem; }
+.secao--vozes { padding-top: 4rem; }
+.secao--horas { padding-top: 3rem; padding-bottom: 3.5rem; }
+
+.secao__titulo {
+  font-family: var(--display);
+  font-size: clamp(2rem, 9.5vw, 3rem);
+  line-height: .9;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  color: var(--mostarda);
+  margin-bottom: 1.5rem;
+  margin-left: -.03em;
+}
+
+/* cardápio */
+.grupo + .grupo { margin-top: 2.25rem; }
+.grupo__nome {
+  font-family: var(--display);
+  font-size: 1.1875rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--cor-texto);
+  padding-bottom: .5rem;
+  border-bottom: 1px solid var(--fio);
+  margin-bottom: .75rem;
+}
+
+.prato { padding: .625rem 0 .75rem; }
+.prato + .prato { border-top: 1px dotted var(--fio); }
+.prato__linha {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+}
+.prato__nome { font-weight: 600; font-size: 1.0625rem; }
+.prato__guia {
+  flex: 1 1 1.5rem;
+  min-width: 1rem;
+  border-bottom: 1px solid var(--fio);
+  transform: translateY(-.25rem);
+}
+.prato__preco {
+  font-family: var(--display);
+  font-size: 1.125rem;
+  letter-spacing: .01em;
+  color: var(--creme);
+  white-space: nowrap;
+}
+.prato__detalhe {
+  display: block;
+  font-size: .9375rem;
+  line-height: 1.45;
+  color: var(--creme-fraco);
+  margin-top: .125rem;
+  max-width: 44ch;
+}
+.prato__destaque {
+  display: inline-block;
+  margin-top: .5rem;
+  background: var(--mostarda);
+  color: var(--cafe);
+  font-family: var(--display);
+  font-size: .75rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: .2rem .5rem;
+  transform: rotate(-2deg);
+}
+
+/* por que nós — entradas corridas, sem cards */
+.motivo { padding: 1rem 0; max-width: 46ch; }
+.motivo + .motivo { border-top: 1px solid var(--fio); }
+.motivo b {
+  font-family: var(--display);
+  font-size: 1.125rem;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--creme);
+}
+.motivo b::after {
+  content: " — ";
+  color: var(--cor-texto);
+  letter-spacing: 0;
+}
+.motivo span { color: var(--creme-fraco); }
+
+/* avaliações */
+.voz { padding: 1.5rem 0 1.25rem; position: relative; }
+.voz + .voz { border-top: 1px solid var(--fio); }
+.voz blockquote {
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.4;
+  text-indent: -.4em;
+  max-width: 32ch;
+}
+.voz__assina {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  margin-top: .875rem;
+  font-size: .875rem;
+  color: var(--creme-fraco);
+  font-style: normal;
+}
+.nota {
+  display: inline-flex;
+  gap: .1875rem;
+  margin-left: .375rem;
+  transform: translateY(-.0625rem);
+}
+.nota i {
+  width: .4375rem;
+  height: .4375rem;
+  border-radius: 50%;
+  border: 1px solid var(--mostarda);
+}
+.nota i[data-cheia] { background: var(--mostarda); }
+
+.voz__iniciais {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 1px solid var(--mostarda);
+  color: var(--mostarda);
+  display: grid;
+  place-content: center;
+  font-family: var(--display);
+  font-size: .8125rem;
+  letter-spacing: .02em;
+  flex: none;
+}
+
+/* horários */
+.hora {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  padding: .5rem 0;
+  border-bottom: 1px dotted var(--fio);
+}
+.hora dt { font-weight: 600; }
+.hora__guia { flex: 1 1 1rem; }
+.hora dd { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hora--fechado { color: var(--creme-fraco); }
+.hora[data-hoje] dt { color: var(--mostarda); }
+.hora[data-hoje] dd { color: var(--mostarda); }
+.hora[data-hoje] dt::after {
+  content: " hoje";
+  font-family: var(--display);
+  font-size: .6875rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  background: var(--mostarda);
+  color: var(--cafe);
+  padding: .1rem .35rem;
+  margin-left: .375rem;
+}
+
+.recado {
+  margin-top: 1.25rem;
+  font-style: italic;
+  color: var(--creme-fraco);
+  border-left: .1875rem solid var(--mostarda);
+  padding-left: .875rem;
+  max-width: 44ch;
+}
+
+.foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1.5rem;
+}
+
+/* ---------- rodapé: vira papel -------------------------- */
+
+.rodape {
+  background: var(--creme);
+  color: var(--cafe);
+  padding: 2.5rem var(--margem) 2.75rem;
+  margin-top: 2rem;
+}
+.rodape__nome {
+  font-family: var(--display);
+  font-size: 2rem;
+  line-height: .9;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  margin-bottom: .75rem;
+}
+.rodape address {
+  font-style: normal;
+  margin-bottom: 1rem;
+  max-width: 34ch;
+}
+.rodape__dado { font-size: .9375rem; color: #5c4a3b; padding: .75rem 0; }
+.rodape__dado a {
+  color: var(--cafe);
+  text-underline-offset: 3px;
+  display: inline-block;
+  padding: .75rem .25rem;
+  margin: -.75rem -.25rem;
+}
+.rodape .chamada { margin-top: 1.5rem; }
+.rodape__creditos { margin-top: 1.5rem; font-size: .8125rem; color: #6b5a47; font-style: italic; }
+
+/* ---------- desktop: duas colunas, nada esticado -------- */
+
+@media (min-width: 64rem) {
+  :root { --margem: 0rem; }
+
+  .vitrine {
+    max-width: 74rem;
+    margin: 0 auto;
+    padding: 0 3rem;
+    display: grid;
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    gap: 0 4.5rem;
+    align-items: start;
+  }
+  .etiqueta { right: 3rem; }
+  .coluna { position: sticky; top: 2.5rem; padding-bottom: 3rem; }
+  .marca { padding-top: 3rem; }
+  .marca__nome { font-size: calc(4.25rem * var(--nome-ajuste, 1)); }
+  .marca__slogan { max-width: none; }
+  .acoes { padding-top: 1.75rem; }
+  .atalhos { grid-template-columns: 1fr 1fr; }
+  .conteudo { padding: 3rem 0 4rem; }
+  .secao { padding-left: 0; padding-right: 0; }
+  .secao--cardapio { padding-top: 0; }
+  .grupo, .motivo, .voz, .secao--horas dl, .recado { max-width: 42rem; }
+  .secao__titulo { font-size: 3rem; }
+  .rodape {
+    padding: 3rem 3rem 3.5rem;
+    margin-top: 0;
+  }
+  .rodape__interno {
+    max-width: 74rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    gap: 0 4.5rem;
+    align-items: start;
+  }
+  .rodape .chamada { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toldo { animation: abrirToldo .7s cubic-bezier(.33, 1, .68, 1) both; transform-origin: left center; }
+  @keyframes abrirToldo {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}

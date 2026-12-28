@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alecrimflores.example.com/sitemap.xml
