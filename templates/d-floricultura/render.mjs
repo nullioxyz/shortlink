@@ -172,18 +172,28 @@ ${d.entrega.itens.map((i) => `            <li>${t(i)}</li>`).join("\n")}
 
 function horas(d) {
   if (!d.horariosGrupos.length && !d.aviso && !d.foto) return "";
+  const foto = d.foto
+    ? `        <img class="foto-casa" src="${esc(d.foto)}"${
+        d.medidas?.[d.foto] ? ` width="${d.medidas[d.foto].largura}" height="${d.medidas[d.foto].altura}"` : ""
+      } loading="lazy" decoding="async" alt="${esc(d.fotoAlt || `Loja da ${d.nome}`)}">\n`
+    : "";
+  const recado = d.aviso ? `        <p class="recado">${t(d.aviso)}</p>\n` : "";
+
+  // Sem horário no JSON não existe seção de horário: o recado e a foto da loja
+  // saem num bloco sem título, em vez de ficarem sob um "Horário da loja" vazio.
+  if (!d.horariosGrupos.length) {
+    return `      <section class="faixa secao secao--horas">
+${recado}${foto}      </section>`;
+  }
+
   return `      <section class="faixa secao secao--horas" id="horarios" aria-labelledby="t-horas">
         <div class="secao__linha"><h2 class="secao__titulo" id="t-horas">Horário da loja</h2></div>
-${d.horariosGrupos.length ? `        <dl>
+${`        <dl>
 ${d.horariosGrupos.map((g) => `          <div class="hora${g.fechado ? " hora--fechado" : ""}" data-dias="${g.dias.join(" ")}">
             <dt>${esc(g.rotulo)}</dt>
             <dd>${g.textos.map(esc).join("<br>")}</dd>
           </div>`).join("\n")}
-        </dl>\n` : ""}${d.aviso ? `        <p class="recado">${t(d.aviso)}</p>\n` : ""}${
-    d.foto ? `        <img class="foto-casa" src="${esc(d.foto)}"${
-      d.medidas?.[d.foto] ? ` width="${d.medidas[d.foto].largura}" height="${d.medidas[d.foto].altura}"` : ""
-    } loading="lazy" decoding="async" alt="${esc(d.fotoAlt || `Loja da ${d.nome}`)}">\n` : ""
-  }      </section>`;
+        </dl>\n`}${recado}${foto}      </section>`;
 }
 
 /* --- página ------------------------------------------------------------ */

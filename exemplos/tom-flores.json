@@ -38,39 +38,55 @@
       "mensagem": "Olá! Vim pela página da Tom Flores e queria falar sobre plantas. Procuro ______ para ______."
     }
   ],
-  "vitrineNota": "As fotos e os preços ainda não foram enviados. Os itens abaixo são exemplos do que a loja monta — o pedido é combinado no WhatsApp.",
+  "vitrineNota": "Fotos do que já saiu da loja. Os preços mudam com a flor da semana, então o valor a gente combina na hora pelo WhatsApp.",
   "vitrine": [
     {
       "nome": "Buquê de rosas",
-      "etiqueta": "exemplo"
+      "foto": "imagens/tom-flores/rosas-vermelhas.webp",
+      "fotoAlt": "Buquê de rosas vermelhas com folhagem, ainda molhado, no balcão da loja",
+      "mensagem": "Olá! Vim pela página da Tom Flores e queria pedir: um buquê de rosas vermelhas."
     },
     {
-      "nome": "Arranjo em vaso de vidro",
-      "etiqueta": "exemplo"
+      "nome": "Buquê de astromélias",
+      "foto": "imagens/tom-flores/astromelias.webp",
+      "fotoAlt": "Buquê de astromélias amarelas e laranja",
+      "mensagem": "Olá! Vim pela página da Tom Flores e queria pedir: um buquê de astromélias."
     },
     {
-      "nome": "Cesta com flores e presente",
-      "etiqueta": "exemplo"
+      "nome": "Lírios para presente",
+      "foto": "imagens/tom-flores/lirios-presente.webp",
+      "fotoAlt": "Vasos de lírios brancos e rosa embrulhados em papel, com laço verde e com laço vinho",
+      "mensagem": "Olá! Vim pela página da Tom Flores e queria pedir: um vaso de lírios embrulhado para presente."
     },
     {
-      "nome": "Orquídea em vaso",
-      "etiqueta": "exemplo"
+      "nome": "Arranjo de orquídeas",
+      "foto": "imagens/tom-flores/orquideas-arranjo.webp",
+      "fotoAlt": "Arranjo de orquídeas roxas e lilás em vaso de vidro e cachepô preto, sobre mesa de centro",
+      "mensagem": "Olá! Vim pela página da Tom Flores e queria pedir: um arranjo de orquídeas."
     },
     {
-      "nome": "Buquê de girassóis",
-      "etiqueta": "exemplo"
+      "nome": "Comigo-ninguém-pode",
+      "foto": "imagens/tom-flores/comigo-ninguem-pode.webp",
+      "fotoAlt": "Comigo-ninguém-pode plantada em vaso-ânfora azul-petróleo, num hall de entrada",
+      "mensagem": "Olá! Vim pela página da Tom Flores e queria pedir: uma comigo-ninguém-pode em vaso alto."
     },
     {
-      "nome": "Suculentas em cerâmica",
-      "etiqueta": "exemplo"
+      "nome": "Dracenas em vaso alto",
+      "foto": "imagens/tom-flores/dracenas-vaso-alto.webp",
+      "fotoAlt": "Par de dracenas em vasos altos azul-petróleo, com pedras cobrindo a terra",
+      "mensagem": "Olá! Vim pela página da Tom Flores e queria pedir: dracenas em vaso alto."
     },
     {
-      "nome": "Planta para escritório",
-      "etiqueta": "exemplo"
+      "nome": "Pendente florido",
+      "foto": "imagens/tom-flores/pendente-flor-de-noiva.webp",
+      "fotoAlt": "Vaso pendente coberto de florzinhas brancas, pendurado no viveiro da loja",
+      "mensagem": "Olá! Vim pela página da Tom Flores e queria pedir: um vaso pendente florido."
     },
     {
-      "nome": "Jardineira para varanda",
-      "etiqueta": "exemplo"
+      "nome": "Aspargo em vaso",
+      "foto": "imagens/tom-flores/aspargo-garden.webp",
+      "fotoAlt": "Dois aspargos de folhagem verde-clara em vasos pretos, no corredor do garden",
+      "mensagem": "Olá! Vim pela página da Tom Flores e queria pedir: um aspargo em vaso."
     }
   ],
   "servicos": [
@@ -92,5 +108,6 @@
       ]
     }
   ],
-  "logo": "imagens/tom-flores/logo.webp"
+  "logo": "imagens/tom-flores/logo.webp",
+  "og": "imagens/tom-flores/og.webp"
 }

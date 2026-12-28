@@ -125,7 +125,7 @@ a { color: inherit; }
   max-width: 28ch;
 }
 
-.topo__logo { display: block; width: 4rem; height: auto; margin-bottom: 1rem; }
+.topo__logo { display: block; width: 4.5rem; height: auto; margin-bottom: 1rem; }
 
 .selo {
   display: inline-flex;
