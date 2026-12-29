@@ -2,7 +2,7 @@
 // precisam já derivado (links, endereço montado, SEO, JSON-LD).
 
 import { lerHex, tokensDeCor } from "./cor.mjs";
-import { normalizarHorarios, agruparHorarios, horariosSchema } from "./horarios.mjs";
+import { normalizarHorarios, agruparHorarios, horariosSchema, DIAS, NOME, CURTO } from "./horarios.mjs";
 
 const texto = (v) => (typeof v === "string" && v.trim() ? v.trim() : "");
 const lista = (v) => (Array.isArray(v) ? v : []);
@@ -293,6 +293,95 @@ function normalizarVitrine(bruto, nome, whats) {
   }).filter(Boolean);
 }
 
+/**
+ * Planos de mensalidade. Cada um abre o WhatsApp citando o próprio nome —
+ * é a diferença entre "quero saber dos planos" e uma conversa que já começa
+ * sabendo qual.
+ *
+ * `preco` e `periodo` são texto livre: "149,90" e "por mês", ou
+ * "a partir de R$ 99" sozinho. `inclui` é a lista do que entra no plano.
+ * `destaque` é rótulo visível ("Mais procurado"); `favorito` é só a flag que
+ * puxa o cartão para a frente — a mesma divisão do cardápio do g-forno.
+ */
+function normalizarPlanos(bruto, nome, whats, direto) {
+  return lista(bruto).map((p) => {
+    if (typeof p === "string") p = { nome: p };
+    const titulo = texto(p?.nome);
+    if (!titulo) return null;
+    const mensagem = texto(p?.mensagem)
+      || `Olá! Vim pela página da ${nome} e queria saber do plano ${titulo}.`;
+    return {
+      nome: titulo,
+      preco: texto(p?.preco),
+      periodo: texto(p?.periodo),
+      detalhe: texto(p?.detalhe),
+      destaque: texto(p?.destaque),
+      favorito: p?.favorito === true,
+      inclui: lista(p?.inclui).map((i) => texto(i)).filter(Boolean),
+      botao: texto(p?.botao),
+      mensagem,
+      link: linkWhats(whats, mensagem, direto),
+    };
+  }).filter(Boolean);
+}
+
+/**
+ * Grade de aulas: as mesmas chaves de dia dos horários (`seg`…`dom`), cada uma
+ * com a lista de aulas daquele dia. Aceita o objeto solto ou embrulhado em
+ * `dias`, e cada aula como string ("19:00 Funcional" não — a hora é campo) ou
+ * como `{ hora, aula, detalhe, nivel }`.
+ *
+ * Dia sem aula some da grade: uma coluna vazia na parede é só ruído. A ordem
+ * dentro do dia é a do relógio, não a do arquivo — o cliente manda a grade na
+ * ordem que lembrar.
+ */
+function normalizarGrade(bruto) {
+  if (!bruto || typeof bruto !== "object") return null;
+  const fonte = bruto.dias && typeof bruto.dias === "object" ? bruto.dias : bruto;
+  const dias = [];
+  for (const dia of DIAS) {
+    const aulas = lista(fonte[dia]).map((a) => {
+      if (typeof a === "string") a = { aula: a };
+      const aula = texto(a?.aula) || texto(a?.nome);
+      if (!aula) return null;
+      return {
+        hora: texto(a?.hora),
+        aula,
+        detalhe: texto(a?.detalhe),
+        nivel: texto(a?.nivel),
+      };
+    }).filter(Boolean);
+    aulas.sort((x, y) => x.hora.localeCompare(y.hora));
+    if (aulas.length) dias.push({ dia, rotulo: NOME[dia], curto: CURTO[dia], aulas });
+  }
+  if (!dias.length) return null;
+  return { titulo: texto(bruto.titulo), nota: texto(bruto.nota), dias };
+}
+
+/**
+ * Aula experimental. Existe só quando a academia disse que oferece: sem este
+ * campo o botão principal da página volta a ser "Falar no WhatsApp", porque
+ * prometer aula grátis que ninguém confirmou é problema no balcão.
+ *
+ * `true` basta; objeto troca o rótulo, a nota e a mensagem.
+ */
+function normalizarExperimental(bruto, nome, whats, direto) {
+  if (!bruto) return null;
+  if (bruto === true) bruto = {};
+  if (typeof bruto === "string") bruto = { nota: bruto };
+  if (typeof bruto !== "object" || Array.isArray(bruto)) return null;
+  const mensagem = texto(bruto.mensagem)
+    || `Olá! Vim pela página da ${nome} e queria agendar uma aula experimental.`;
+  const link = linkWhats(whats, mensagem, direto);
+  if (!link) return null;
+  return {
+    rotulo: texto(bruto.rotulo) || "Agendar aula experimental",
+    nota: texto(bruto.nota),
+    mensagem,
+    link,
+  };
+}
+
 /** Faixa de data comemorativa: liga e desliga pelo JSON. */
 function normalizarDataEspecial(bruto, nome, whats) {
   if (!bruto || typeof bruto !== "object") return null;
@@ -311,17 +400,19 @@ function normalizarDataEspecial(bruto, nome, whats) {
 }
 
 /**
- * Andaime de layout da seção de avaliações (usado pelo g-forno).
+ * Andaime de layout: a marcação de onde um conteúdo que ainda não chegou vai
+ * cair. Usado pelo g-forno nas avaliações e pelo h-academia nas fotos da
+ * estrutura.
  *
- * `true` liga a seção com a lista de aspectos padrão do template; um array de
- * strings troca essa lista. Devolve `null` (desligado) ou um array — vazio
- * quer dizer "o template escolhe os aspectos".
+ * `true` liga a seção com a lista padrão do template; um array de strings
+ * troca essa lista. Devolve `null` (desligado) ou um array — vazio quer dizer
+ * "o template escolhe".
  *
- * Isto **não é avaliação**: é a marcação de onde as de verdade vão entrar,
- * para mostrar o layout à loja antes de os prints chegarem. Quem desenha o
- * andaime é obrigado a anunciá-lo como exemplo na própria página.
+ * Isto **não é o conteúdo**: é o lugar dele. Quem desenha o andaime é
+ * obrigado a anunciá-lo como exemplo na própria página, com a palavra escrita
+ * no render e nunca vinda do JSON.
  */
-function normalizarAvaliacoesDemo(bruto) {
+function normalizarAndaime(bruto) {
   if (bruto === true) return [];
   if (!Array.isArray(bruto)) return null;
   const itens = bruto.map((i) => texto(i)).filter(Boolean);
@@ -442,12 +533,22 @@ export function normalizar(bruto, baseTemplate) {
     servicos: normalizarServicos(bruto?.servicos),
     diferenciais: normalizarDiferenciais(bruto?.diferenciais),
     avaliacoes: normalizarAvaliacoes(bruto?.avaliacoes),
-    avaliacoesDemo: normalizarAvaliacoesDemo(bruto?.avaliacoes_demo ?? bruto?.avaliacoesDemo),
+    avaliacoesDemo: normalizarAndaime(bruto?.avaliacoes_demo ?? bruto?.avaliacoesDemo),
     ocasioes: normalizarOcasioes(bruto?.ocasioes, nome, whats),
     vitrine: normalizarVitrine(bruto?.vitrine, nome, whats),
     vitrineNota: texto(bruto?.vitrineNota),
     catalogoNota: texto(bruto?.catalogoNota),
     dataEspecial: normalizarDataEspecial(bruto?.dataEspecial, nome, whats),
+    // Academia: planos, grade de aulas e aula experimental. Template que não
+    // conhece os campos ignora, como todo o resto desta lista.
+    planos: normalizarPlanos(bruto?.planos, nome, whats, whatsDireto),
+    grade: normalizarGrade(bruto?.grade),
+    experimental: normalizarExperimental(bruto?.experimental, nome, whats, whatsDireto),
+    estruturaDemo: normalizarAndaime(bruto?.estrutura_demo ?? bruto?.estruturaDemo),
+    modalidadesTitulo: texto(bruto?.modalidadesTitulo),
+    planosTitulo: texto(bruto?.planosTitulo),
+    gradeTitulo: texto(bruto?.gradeTitulo),
+    estruturaTitulo: texto(bruto?.estruturaTitulo),
     entrega: normalizarEntrega(bruto?.entrega),
     // Troca, pagamento, reserva: o que a loja repete todo dia no WhatsApp.
     // Template que não conhece o campo ignora.
@@ -582,6 +683,10 @@ function montarJsonLd(d) {
     ...(d.vitrine ?? []).map((p) => ({
       "@type": "Offer",
       itemOffered: { "@type": "Product", name: p.nome, description: p.detalhe || undefined },
+    })),
+    ...(d.planos ?? []).map((p) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: p.nome, description: p.detalhe || undefined },
     })),
   ];
   if (ofertas.length) {

@@ -1,0 +1,203 @@
+{
+  "indexar": true,
+  "site": "https://academiahorizonte.example.com",
+  "nome": "Horizonte",
+  "ramo": "Academia de bairro",
+  "slogan": "Musculação, funcional e aulas coletivas com professor na sala o tempo todo.",
+  "desde": 2014,
+  "cidade": "Campo Grande",
+  "uf": "MS",
+
+  "endereco": {
+    "rua": "Rua das Garças, 418",
+    "complemento": "entrada pela lateral, estacionamento próprio",
+    "bairro": "Vila Progresso",
+    "cidade": "Campo Grande",
+    "uf": "MS",
+    "cep": "79050-000"
+  },
+
+  "cnpj": "00.000.000/0001-00",
+  "registro": "Responsável técnico: CREF 000000-G/MS",
+  "telefone": "(67) 3000-0000",
+  "whatsapp": "(67) 99000-0000",
+  "mensagem": "Olá! Vim pela página da Horizonte e queria saber sobre os planos.",
+  "instagram": "horizonte.exemplo",
+  "email": "contato@academiahorizonte.example.com",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=Rua+das+Garcas+418+Campo+Grande+MS",
+
+  "cor": "#00b2a9",
+
+  "experimental": {
+    "nota": "Uma aula de experiência, sem compromisso. Leve roupa de treino e uma garrafa de água."
+  },
+
+  "aviso": "As aulas coletivas têm número de vagas por turma. A reserva é feita na recepção ou pelo WhatsApp, até uma hora antes.",
+
+  "horarios": {
+    "seg": [["05:30", "22:00"]],
+    "ter": [["05:30", "22:00"]],
+    "qua": [["05:30", "22:00"]],
+    "qui": [["05:30", "22:00"]],
+    "sex": [["05:30", "22:00"]],
+    "sab": [["08:00", "13:00"]],
+    "dom": []
+  },
+
+  "modalidadesTitulo": "O que tem para treinar",
+  "servicos": [
+    {
+      "grupo": "Treino livre",
+      "nota": "Entra na hora que quiser, dentro do horário de funcionamento.",
+      "itens": [
+        {
+          "nome": "Musculação",
+          "detalhe": "Ficha montada na avaliação e revisada a cada seis semanas. Tem professor na sala em todos os horários."
+        },
+        {
+          "nome": "Cardio",
+          "detalhe": "Esteiras, bicicletas e elípticos, com ficha de progressão para quem está começando."
+        }
+      ]
+    },
+    {
+      "grupo": "Aulas coletivas",
+      "nota": "Todas abertas a quem nunca fez: o professor monta a versão mais leve do exercício na hora.",
+      "itens": [
+        {
+          "nome": "Funcional",
+          "detalhe": "Circuito de 45 minutos com peso do corpo, kettlebell e corda."
+        },
+        {
+          "nome": "Ritmos",
+          "detalhe": "Aula de dança em grupo, sem coreografia decorada."
+        },
+        {
+          "nome": "Pilates solo",
+          "detalhe": "Turmas de até 12 pessoas, no tatame."
+        },
+        {
+          "nome": "Alongamento e mobilidade",
+          "detalhe": "Meia hora, bom para quem passa o dia sentado."
+        },
+        {
+          "nome": "Boxe",
+          "detalhe": "Técnica e condicionamento. Luva emprestada nas primeiras aulas."
+        }
+      ]
+    },
+    {
+      "grupo": "Acompanhamento",
+      "itens": [
+        {
+          "nome": "Avaliação física",
+          "detalhe": "Medidas, histórico e objetivo, antes de montar a ficha.",
+          "destaque": "incluída em todos os planos"
+        },
+        {
+          "nome": "Treino personalizado",
+          "detalhe": "Professor só para você, em horário combinado.",
+          "preco": "a partir de R$ 180 por mês"
+        }
+      ]
+    }
+  ],
+
+  "planosTitulo": "Planos",
+  "planos": [
+    {
+      "nome": "Mensal",
+      "preco": "139,90",
+      "periodo": "por mês",
+      "detalhe": "Sem fidelidade e sem taxa de matrícula. Cancela quando quiser.",
+      "inclui": [
+        "Musculação e cardio, horário livre",
+        "Todas as aulas coletivas",
+        "Avaliação física na entrada"
+      ]
+    },
+    {
+      "nome": "Trimestral",
+      "preco": "119,90",
+      "periodo": "por mês",
+      "destaque": "Mais escolhido",
+      "favorito": true,
+      "detalhe": "Três meses, pagos por mês. É o tempo em que a maioria começa a ver diferença.",
+      "inclui": [
+        "Tudo o que tem no mensal",
+        "Reavaliação a cada 45 dias",
+        "Ficha revisada junto com a reavaliação"
+      ]
+    },
+    {
+      "nome": "Anual",
+      "preco": "99,90",
+      "periodo": "por mês",
+      "detalhe": "Doze meses. O menor valor por mês da casa.",
+      "inclui": [
+        "Tudo o que tem no trimestral",
+        "Um mês de treino personalizado",
+        "Convite para levar alguém, uma vez por mês"
+      ]
+    },
+    {
+      "nome": "Diária",
+      "preco": "25,00",
+      "periodo": "por dia",
+      "detalhe": "Para quem está de passagem pela cidade.",
+      "botao": "Quero treinar hoje"
+    }
+  ],
+
+  "gradeTitulo": "Aulas e horários",
+  "grade": {
+    "nota": "A grade vale a semana inteira. Feriado a gente avisa no Instagram.",
+    "dias": {
+      "seg": [
+        { "hora": "06:00", "aula": "Funcional", "detalhe": "Sala 2" },
+        { "hora": "09:00", "aula": "Pilates solo", "detalhe": "Tatame" },
+        { "hora": "18:00", "aula": "Ritmos", "detalhe": "Sala 2" },
+        { "hora": "19:00", "aula": "Funcional", "detalhe": "Sala 2" },
+        { "hora": "20:00", "aula": "Boxe", "detalhe": "Sala 1" }
+      ],
+      "ter": [
+        { "hora": "06:00", "aula": "Boxe", "detalhe": "Sala 1" },
+        { "hora": "09:00", "aula": "Alongamento e mobilidade", "detalhe": "Tatame" },
+        { "hora": "18:00", "aula": "Funcional", "detalhe": "Sala 2" },
+        { "hora": "19:00", "aula": "Pilates solo", "detalhe": "Tatame" }
+      ],
+      "qua": [
+        { "hora": "06:00", "aula": "Funcional", "detalhe": "Sala 2" },
+        { "hora": "09:00", "aula": "Pilates solo", "detalhe": "Tatame" },
+        { "hora": "18:00", "aula": "Ritmos", "detalhe": "Sala 2" },
+        { "hora": "19:00", "aula": "Funcional", "detalhe": "Sala 2" },
+        { "hora": "20:00", "aula": "Boxe", "detalhe": "Sala 1" }
+      ],
+      "qui": [
+        { "hora": "06:00", "aula": "Boxe", "detalhe": "Sala 1" },
+        { "hora": "09:00", "aula": "Alongamento e mobilidade", "detalhe": "Tatame" },
+        { "hora": "18:00", "aula": "Funcional", "detalhe": "Sala 2" },
+        { "hora": "19:00", "aula": "Pilates solo", "detalhe": "Tatame" }
+      ],
+      "sex": [
+        { "hora": "06:00", "aula": "Funcional", "detalhe": "Sala 2" },
+        { "hora": "18:00", "aula": "Ritmos", "detalhe": "Sala 2" },
+        { "hora": "19:00", "aula": "Funcional", "detalhe": "Sala 2" }
+      ],
+      "sab": [
+        { "hora": "09:00", "aula": "Funcional", "detalhe": "Sala 2" },
+        { "hora": "10:00", "aula": "Alongamento e mobilidade", "detalhe": "Tatame" }
+      ]
+    }
+  },
+
+  "estruturaTitulo": "A academia por dentro",
+  "estrutura_demo": [
+    "Sala de musculação",
+    "Sala de aulas coletivas",
+    "Vestiário"
+  ],
+
+  "enderecosTitulo": "Onde treinar",
+  "botaoMapa": "Como chegar"
+}

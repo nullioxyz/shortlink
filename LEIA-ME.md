@@ -1,6 +1,6 @@
-# Páginas de link na bio — 7 templates
+# Páginas de link na bio — 8 templates
 
-Sete conceitos visuais distintos, um único arquivo de dados por cliente,
+Oito conceitos visuais distintos, um único arquivo de dados por cliente,
 HTML estático de verdade. Sem framework, sem CDN, sem backend.
 
 | Template | Para quem | A ideia |
@@ -12,6 +12,7 @@ HTML estático de verdade. Sem framework, sem CDN, sem backend.
 | `e-moda` | moda feminina, boutique, alfaiataria | **"escolha sua loja"**: editorial off-white com didone fina, fotos verticais sangrando e um seletor de unidade em CSS puro que re-mira todos os botões |
 | `f-meialuz` | moda feminina, loja de bairro, catálogo curto | **a régua partida pelo medalhão**: papel morno e bronze, tudo composto no eixo, e cada seção aberta por um fio fino cortado ao meio por um ornamento pequeno — o mesmo sinal fecha o rodapé. Onde há lista, a linha é calha de ícone, fio vertical e texto. O catálogo é grade alinhada, mas o quadro não é desenhado nem cravado: a proporção é a mediana das fotos da própria loja |
 | `g-forno` | padaria, doceria, lanchonete, cafeteria | **a placa esmaltada e o endereçário**: creme, marinho e um fio dourado que desenha tudo o que não é texto; a voluta do ornamento vira a própria régua do topo, e cada unidade é um cartão de borda fina com o marcador cravado nela |
+| `h-academia` | academia, estúdio de pilates, box de crossfit, studio de dança | **a marcação do piso**: galpão escuro de borracha e a cor da marca entrando sempre como tinta chapada — a fita que abre cada seção, o cartão do plano escolhido, o botão. Letreiro condensado de vinil, fotos do espaço sangrando de borda a borda e a grade de aulas virando o quadro da parede no desktop |
 
 ---
 
@@ -37,6 +38,7 @@ node build.mjs exemplos/b-hamburgueria.json       b-vitrine      --saida dist/b-
 node build.mjs exemplos/c-odontologia.json        c-cartao       --saida dist/c-cartao
 node build.mjs exemplos/floricultura-ficticia.json d-floricultura --saida dist/d-alecrim
 node build.mjs exemplos/moda-ficticia.json           e-moda         --saida dist/e-velame
+node build.mjs exemplos/academia-ficticia.json      h-academia     --saida dist/h-horizonte
 ```
 
 E a demonstração da Tom Flores, montada só com o que eles já publicam
@@ -382,6 +384,75 @@ como letra. Todo texto da página é a tinta ou a tinta apagada, as duas
 conferidas em 4,5:1 a cada build. Se trocar os `tons`, a regra continua valendo
 — é derivação, não valor cravado.
 
+### Campos extras do `h-academia`
+
+Todos opcionais; os outros templates ignoram. O exemplo completo está em
+`exemplos/academia-ficticia.json`.
+
+| Campo | O que é |
+|---|---|
+| `tons` | os três tons da página, como no `f-meialuz` e no `g-forno`: `fundo`, `alt` (os cartões de plano e o rodapé) e `tinta`. O padrão é borracha quase preta com giz. **O build deriva o resto** — texto apagado, fios — conferindo contraste a cada build, inclusive se a academia quiser a página clara |
+| `cor` | a cor forte da marca. Padrão `#f5b700`, amarelo de sinalização. É ela que pinta a fita de cada seção, o cartão do plano em destaque e o botão principal |
+| `experimental` | a aula experimental. `true` já basta; objeto troca `rotulo`, `nota` e `mensagem`. **Sem este campo o botão principal vira "Falar no WhatsApp"** — veja o aviso abaixo |
+| `planos` | as mensalidades: `nome`, `preco`, `periodo` ("por mês"), `detalhe`, `inclui` (lista), `botao` e `mensagem`. `destaque` é rótulo visível ("Mais procurado"); `favorito: true` é a flag que pinta o cartão inteiro na cor da marca |
+| `grade` | a grade de aulas: `titulo`, `nota` e `dias`, com as mesmas chaves dos horários (`seg`…`dom`). Cada aula é `{ hora, aula, detalhe, nivel }`. Dia sem aula some da grade |
+| `galeria` | as fotos do espaço: `src`, `alt` e, se quiser, `nome` e `detalhe` de legenda. É a seção "A academia por dentro" |
+| `estrutura_demo` | liga o **andaime de layout** da seção de fotos enquanto as fotos não chegam. `true` usa a lista padrão (musculação, aulas coletivas, vestiário); um array de strings troca a lista. **Não é foto** — veja abaixo |
+| `modalidadesTitulo`, `planosTitulo`, `gradeTitulo`, `estruturaTitulo`, `enderecosTitulo`, `botaoMapa` | trocam os títulos padrão das seções |
+
+O `h-academia` usa `servicos` como **modalidades** (grupo, nome e `detalhe`),
+mais `endereco`, `horarios`, `mapa`, `aviso`, `telefone` e as redes do mesmo
+jeito que os outros. Ele **não desenha** `avaliacoes`, `diferenciais`,
+`vitrine`, `ocasioes`, `dataEspecial`, `envio`, `entrega`, `condicoes`,
+`atendimento` nem `unidades` — se vierem, o build avisa.
+
+**Sem `experimental` no JSON, a página não oferece aula experimental.** O botão
+principal volta a ser "Falar no WhatsApp" e nenhuma outra parte da página
+promete aula grátis. Isso é de propósito: aula de experiência prometida pelo
+site e negada no balcão custa mais caro que um botão menos animado. Só preencha
+o campo depois de a academia confirmar.
+
+**A cor nunca desenha caixa.** Ela pinta uma área — a fita de 6 px que abre
+cada seção, o cartão do plano escolhido, o botão — ou escreve uma linha curta:
+o bairro, a hora da aula, o selo "Aberto agora". Nunca contorna um cartão
+inteiro nem vira textura de fundo. É o que separa energia de poluição, e é
+também o que faz o conceito continuar de pé com amarelo, verde-água ou azul.
+
+**A grade de aulas é o quadro da parede.** No celular cada dia é um bloco, lido
+de cima para baixo. A partir de 48rem os blocos viram colunas lado a lado, com
+um fio vertical entre elas — e o dia de hoje aparece marcado na cor da marca,
+de graça: cada bloco leva o mesmo `data-dias` das linhas de horário, que é o
+atributo que o `aberto.js` já procura. **Sem JavaScript a grade continua
+inteira**, só sem o destaque de hoje.
+
+**As fotos do espaço sangram de borda a borda.** Quem procura academia quer ver
+a sala, não um cartão com a sala dentro: não há moldura, borda nem sombra. A
+primeira foto ocupa a largura cheia e as outras entram em par. A proporção do
+quadro é a **mediana** das fotos que a academia mandou, limitada entre 1,2 e 2
+(foto de espaço é quase sempre deitada), com teto de altura em tela grande —
+passando do teto a foto é aparada, que é o corte de sempre em foto de ambiente.
+
+**`estrutura_demo` é andaime, não foto.** Serve para mostrar à academia onde as
+fotos do espaço vão cair enquanto elas não chegam: moldura tracejada, o nome do
+ambiente e, em cima, a palavra **"Exemplo de layout"** — escrita no
+`render.mjs` e **nunca vinda do JSON**. Com `galeria` de verdade o andaime some
+inteiro: os dois na mesma página seriam convite a confundir moldura vazia com
+sala que não existe. Não tire esse rótulo sem as fotos na mão.
+
+**O preço é o maior corpo da seção de planos** — maior que o nome do plano. É o
+que a pessoa abriu a página para ver. E cada plano abre o WhatsApp citando o
+próprio nome, então a academia recebe "queria saber do plano Trimestral" em vez
+de "queria saber dos planos", e responde o valor certo de primeira.
+
+**Uma família só, em dois registros.** Anton para o letreiro condensado — nome,
+títulos, dias da semana e preços — e Archivo para todo o resto. São 53 KB de
+fonte. A Archivo sozinha, com o eixo de largura (62–125), daria os dois
+registros na mesma família, mas o Google serve o arquivo inteiro sempre que
+esse eixo é pedido: 88 KB. Numa página que inteira cabe em 140 KB, a conta
+decide (está anotado em `_fontes/baixar-h.mjs`).
+
+---
+
 Só `nome` e `whatsapp` são realmente obrigatórios. Testado: com esses dois a
 página gera e fica apresentável.
 
@@ -445,7 +516,7 @@ Entre 100 e 140 KB por cliente, com fonte e tudo.
   a página não pula enquanto as fotos carregam.
 - **JSON-LD `LocalBusiness`** com endereço, horários, avaliações e catálogo
   de serviços. O `@type` muda por template (`AutoRepair`, `LocalBusiness`,
-  `ProfessionalService`, `Florist`, `ClothingStore`, `Bakery`). Os produtos da vitrine entram no catálogo
+  `ProfessionalService`, `Florist`, `ClothingStore`, `Bakery`, `ExerciseGym`). Os produtos da vitrine entram no catálogo
   como `Product` — sem preço numérico, porque o campo é texto livre.
 - **Favicon** é gerado em SVG embutido, com as iniciais sobre a cor de
   destaque. Nenhum arquivo extra.
@@ -459,7 +530,7 @@ build.mjs            o gerador
 cliente.json         esqueleto em branco, para copiar por cliente
 nucleo/              dados, cor, horários, imagem, <head>, aberto.js, licença das fontes
 templates/           a-oficina, b-vitrine, c-cartao, d-floricultura,
-                     e-moda, f-meialuz, g-forno
+                     e-moda, f-meialuz, g-forno, h-academia
                      (render.mjs + estilo.css + fontes)
 exemplos/            os três negócios fictícios de demonstração
 _fontes/             de onde as woff2 vieram, com o script de download

@@ -1,0 +1,682 @@
+/* ===========================================================
+   h-academia — academia de bairro.
+
+   O conceito é a MARCAÇÃO DO PISO. Galpão escuro de borracha,
+   e a cor da marca entra sempre como TINTA CHAPADA: a fita
+   pintada que abre cada seção, o cartão do plano escolhido, o
+   botão. Fio de um pixel é papelaria; o que esta folha imita é
+   piso pintado e letreiro de vinil recortado.
+
+   REGRA DA CASA: a cor nunca desenha caixa. Ela pinta uma área
+   ou escreve uma linha curta — nunca contorna um cartão inteiro
+   nem vira textura de fundo. É o que separa energia de poluição.
+
+   As fotos do espaço sangram de borda a borda, sem moldura:
+   quem procura academia quer ver a sala, não um cartão com a
+   sala dentro.
+
+   Nenhuma cor de apoio está cravada aqui. Os três tons vêm do
+   JSON e o render deriva o resto conferindo contraste a cada
+   build, então a mesma folha serve ao preto com amarelo e a
+   qualquer outra dupla que a academia mandar.
+   =========================================================== */
+
+@font-face {
+  font-family: "Anton";
+  src: url(fontes/anton.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url(fontes/archivo.woff2) format("woff2");
+  font-weight: 100 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+:root {
+  --display: "Anton", "Arial Narrow", system-ui, sans-serif;
+  --texto: "Archivo", system-ui, -apple-system, sans-serif;
+
+  --margem: 1.25rem;
+  --coluna: 30rem;
+  --fita: .375rem;        /* a espessura da tinta no piso */
+  --rapido: .15s;
+
+  /* Trocados pelo build a partir do JSON (campos "cor" e "tons"). */
+  --fundo: #0d0e0f;
+  --alto: #15181b;
+  --tinta: #f2f3f1;
+  --calma: #a9aca8;
+  --calma-alta: #a6aaa6;
+  --fio: #2a2c2d;
+  --fio-alto: #313538;
+  --foto-proporcao: 1.5;
+
+  --cor: #f5b700;
+  --cor-sobre: #0d0e0f;
+  --cor-texto: #f5b700;
+  --cor-borda: #f5b700;
+
+  --nome-ajuste: 1;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* o selo "Aberto agora" só existe com JS: sem ele, não ocupa lugar nenhum */
+[hidden] { display: none !important; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--fundo);
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, p, dl, dd, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+address { font-style: normal; }
+img { display: block; max-width: 100%; height: auto; }
+
+:focus-visible {
+  outline: 3px solid var(--cor);
+  outline-offset: 2px;
+}
+
+.pular {
+  position: absolute;
+  left: -100vw;
+  z-index: 40;
+  padding: .875rem 1.25rem;
+  background: var(--cor);
+  color: var(--cor-sobre);
+  font-weight: 600;
+}
+.pular:focus { left: .5rem; top: .5rem; }
+
+.so-leitor {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.coluna {
+  width: 100%;
+  max-width: var(--coluna);
+  margin: 0 auto;
+  padding: 0 var(--margem);
+}
+
+/* ---------- a fita pintada e os títulos ------------------ */
+
+/* O bloco de tinta sobre o título. Não é régua nem fio: é a faixa do piso
+   que diz onde começa a próxima área. Por isso tem corpo — .375rem — e
+   largura curta e fixa, como fita aplicada à mão. */
+.titulo {
+  font-family: var(--display);
+  font-size: clamp(1.875rem, 9vw, 2.625rem);
+  font-weight: 400;
+  line-height: .95;
+  text-transform: uppercase;
+  letter-spacing: .005em;
+}
+.titulo__barra {
+  display: block;
+  width: 2.75rem;
+  height: var(--fita);
+  margin-bottom: .875rem;
+  background: var(--cor);
+}
+
+/* Subtítulo de bloco: o mesmo letreiro, um degrau abaixo. */
+.grupo {
+  font-family: var(--display);
+  font-size: 1.625rem;
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+}
+
+.nota {
+  margin-top: .625rem;
+  max-width: 36ch;
+  font-size: .9375rem;
+  color: var(--calma);
+}
+
+.secao > .coluna { padding-top: 2.75rem; }
+.secao { padding-bottom: .5rem; }
+
+/* ---------- botões --------------------------------------- */
+
+/* Alvo de toque de 44px em qualquer estado, rótulo à esquerda e o dado de
+   apoio (o número, "no mapa") à direita, na mesma linha de base. */
+.acao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: .0625rem;
+  min-height: 3.25rem;
+  margin-top: .625rem;
+  padding: .875rem 1.125rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.acao__apoio {
+  flex: none;
+  font-size: .875rem;
+  font-weight: 400;
+  opacity: .78;
+}
+
+.acao--cheia {
+  background: var(--cor);
+  color: var(--cor-sobre);
+}
+.acao--contorno {
+  border: 1.5px solid var(--fio);
+  color: var(--tinta);
+}
+/* Dentro do cartão pintado, o botão inverte: a tinta do texto vira o fundo. */
+.acao--sobre {
+  background: var(--cor-sobre);
+  color: var(--cor);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .acao { transition: border-color var(--rapido), background-color var(--rapido); }
+}
+@media (hover: hover) {
+  .acao--contorno:hover { border-color: var(--cor-borda); }
+}
+
+/* ---------- o selo "Aberto agora" ------------------------ */
+
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: 1rem;
+  font-size: .9375rem;
+  font-weight: 600;
+  color: var(--calma);
+}
+.estado::before {
+  content: "";
+  width: .5rem; height: .5rem;
+  background: currentColor;
+}
+.estado[data-estado="aberto"] { color: var(--cor-texto); }
+
+/* ---------- capa ----------------------------------------- */
+
+.capa__foto img {
+  width: 100%;
+  height: clamp(13rem, 46svh, 24rem);
+  object-fit: cover;
+}
+
+/* A fita que fecha o pé da foto — e, sem foto, a que abre a página. */
+.capa__faixa {
+  height: var(--fita);
+  background: var(--cor);
+}
+
+.capa > .coluna {
+  padding-top: 1.75rem;
+  padding-bottom: 1.25rem;
+}
+
+.capa__logo {
+  max-height: 4rem;
+  width: auto;
+  margin-bottom: .875rem;
+}
+.capa__logo--marca { max-height: 5.5rem; margin-bottom: 0; }
+
+.capa__nome,
+.capa__marca {
+  font-family: var(--display);
+  font-size: calc(clamp(2.75rem, 15vw, 6rem) * var(--nome-ajuste));
+  font-weight: 400;
+  line-height: .86;
+  text-transform: uppercase;
+  letter-spacing: .005em;
+}
+.capa__marca { font-size: inherit; }
+
+.capa__local {
+  margin-top: .75rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+.capa__ramo {
+  margin-top: .125rem;
+  font-size: .9375rem;
+  color: var(--calma);
+}
+.capa__slogan {
+  margin-top: .875rem;
+  max-width: 34ch;
+  font-size: 1.0625rem;
+}
+.capa__nota {
+  margin-top: .5rem;
+  font-size: .875rem;
+  color: var(--calma);
+}
+.capa .acao { margin-top: 1.25rem; }
+
+/* ---------- modalidades ---------------------------------- */
+
+.modalidades__grupo { margin-top: 1.75rem; }
+.modalidades__grupo .nota { margin-bottom: .25rem; }
+
+/* O fio aqui separa linha de linha e não desenha caixa: ele é borda de
+   cima de cada item, então itens encostados somam uma régua contínua. */
+.modalidade {
+  padding: .875rem 0;
+  border-top: 1px solid var(--fio);
+}
+.modalidade__nome {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+}
+.modalidade__detalhe {
+  margin-top: .25rem;
+  max-width: 44ch;
+  font-size: .9375rem;
+  color: var(--calma);
+}
+.modalidade__preco {
+  margin-top: .25rem;
+  font-size: .9375rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+.modalidade__selo {
+  display: inline-block;
+  margin-top: .5rem;
+  padding: .125rem .5rem;
+  border: 1px solid var(--cor-borda);
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+/* ---------- planos --------------------------------------- */
+
+.planos {
+  display: grid;
+  gap: .75rem;
+  margin-top: 1.75rem;
+}
+
+.plano {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  background: var(--alto);
+}
+
+/* O plano em destaque não ganha borda mais grossa: ganha TINTA. A hierarquia
+   é área pintada, que é como a parede da academia marca o que importa. */
+.plano--favorito {
+  background: var(--cor);
+  color: var(--cor-sobre);
+}
+
+.plano__selo {
+  align-self: flex-start;
+  margin-bottom: .75rem;
+  padding: .1875rem .5rem;
+  background: var(--cor);
+  color: var(--cor-sobre);
+  font-size: .75rem;
+  font-weight: 600;
+}
+.plano--favorito .plano__selo {
+  background: var(--cor-sobre);
+  color: var(--cor);
+}
+
+.plano__nome {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+}
+
+/* O preço é o que a pessoa abriu a página para ver, então é a maior
+   tipografia da seção — maior que o nome do plano. */
+.plano__preco {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .375rem;
+}
+.plano__valor {
+  font-family: var(--display);
+  font-size: clamp(2.25rem, 11vw, 2.875rem);
+  line-height: .9;
+}
+.plano__periodo {
+  font-size: .9375rem;
+  color: var(--calma-alta);
+}
+.plano--favorito .plano__periodo {
+  color: var(--cor-sobre);
+  color: color-mix(in srgb, var(--cor-sobre) 76%, var(--cor));
+}
+
+.plano__detalhe {
+  margin-top: .625rem;
+  font-size: .9375rem;
+  color: var(--calma-alta);
+}
+.plano--favorito .plano__detalhe {
+  color: var(--cor-sobre);
+  color: color-mix(in srgb, var(--cor-sobre) 82%, var(--cor));
+}
+
+.plano__inclui {
+  margin-top: .75rem;
+  display: grid;
+  gap: .375rem;
+  font-size: .9375rem;
+}
+.plano__inclui li {
+  display: grid;
+  grid-template-columns: .9375rem 1fr;
+  align-items: baseline;
+}
+.plano__inclui li::before {
+  content: "";
+  width: .375rem; height: .375rem;
+  background: var(--cor);
+  translate: 0 -.1875rem;
+}
+.plano--favorito .plano__inclui li::before { background: var(--cor-sobre); }
+
+/* O botão desce para o pé do cartão, para que uma fileira de planos com
+   listas de tamanhos diferentes termine toda na mesma linha. O respiro
+   mínimo vem do elemento de cima — se :has() faltar, perde-se o respiro,
+   não o alinhamento. */
+.plano__preco:has(+ .acao),
+.plano__detalhe:has(+ .acao),
+.plano__inclui:has(+ .acao) { margin-bottom: 1.25rem; }
+.plano .acao { margin-top: auto; }
+.plano .acao--contorno { border-color: var(--fio-alto); }
+
+/* ---------- grade de aulas e funcionamento --------------- */
+
+.grade { margin-top: 1.75rem; }
+
+.grade__dia {
+  padding: .875rem 0;
+  border-top: 2px solid var(--fio);
+}
+.grade__rotulo {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+/* O aberto.js marca o dia corrente em toda linha com data-dias — a coluna
+   de hoje vem de graça junto com o selo. Sem JS, a grade fica inteira. */
+.grade__dia[data-hoje] { border-top-color: var(--cor); }
+.grade__dia[data-hoje] .grade__rotulo { color: var(--cor-texto); }
+
+.aula {
+  display: grid;
+  grid-template-columns: 3.75rem 1fr;
+  column-gap: .75rem;
+  padding: .3125rem 0;
+}
+.aula__hora {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  font-family: var(--display);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--cor-texto);
+}
+.aula__nome { grid-column: 2; font-weight: 600; }
+.aula__detalhe {
+  grid-column: 2;
+  font-size: .875rem;
+  color: var(--calma);
+}
+
+.funcionamento { margin-top: 2.25rem; }
+.funcionamento .estado { margin-top: .75rem; }
+
+.horas { margin-top: .75rem; }
+.horas > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .5rem 0;
+  border-top: 1px solid var(--fio);
+}
+.horas dt { font-weight: 600; }
+.horas dd { text-align: right; color: var(--calma); }
+.horas--fechado dt, .horas--fechado dd { color: var(--calma); }
+.horas > div[data-hoje] { border-top-color: var(--cor); }
+.horas > div[data-hoje] dt { color: var(--cor-texto); }
+
+/* ---------- estrutura, em fotos -------------------------- */
+
+/* Sangra de borda a borda: a grade de fotos mora fora da .coluna. */
+.quadros {
+  display: grid;
+  gap: .25rem;
+  margin-top: 1.75rem;
+}
+/* A proporção vem das fotos da própria academia, mas com teto: numa tela de
+   1440 uma foto sangrada chegaria a 600 px de altura e empurraria a seção
+   seguinte para fora da vista. Passando do teto o quadro achata e a foto é
+   aparada — que é o corte de sempre em foto de espaço. */
+.quadro img {
+  width: 100%;
+  aspect-ratio: var(--foto-proporcao);
+  max-height: 26rem;
+  object-fit: cover;
+}
+.quadro__texto {
+  display: block;
+  padding: .625rem var(--margem) .25rem;
+}
+.quadro__nome {
+  display: block;
+  font-weight: 600;
+}
+.quadro__detalhe {
+  display: block;
+  font-size: .875rem;
+  color: var(--calma);
+}
+
+/* O andaime: moldura tracejada, nunca foto. A palavra "Exemplo" vem escrita
+   no render.mjs e jamais do JSON — é ela que impede a seção de passar por
+   um espaço que ninguém fotografou. */
+.quadro--vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .125rem;
+  aspect-ratio: var(--foto-proporcao);
+  padding: 1rem;
+  border: 1.5px dashed var(--fio-alto);
+  background: var(--alto);
+  text-align: center;
+}
+.quadros--vazios { padding: 0 var(--margem); gap: .5rem; }
+.quadro__aviso {
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+.quadro__rotulo {
+  font-family: var(--display);
+  font-size: 1.375rem;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+}
+.quadro--vazio .quadro__texto {
+  padding: 0;
+  font-size: .875rem;
+  color: var(--calma-alta);
+}
+
+/* ---------- onde treinar --------------------------------- */
+
+.onde {
+  margin-top: 1.75rem;
+  display: grid;
+  gap: .125rem;
+}
+/* O bairro é o que a pessoa reconhece antes do número da rua, e numa
+   academia de bairro é metade da decisão. Por isso é ele que recebe o
+   letreiro, e não o logradouro. */
+.onde__bairro {
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 8vw, 2.25rem);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  color: var(--cor-texto);
+}
+.onde__rua {
+  margin-top: .375rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.onde__cidade {
+  font-size: .9375rem;
+  color: var(--calma);
+}
+.secao--onde .acao:first-of-type { margin-top: 1.25rem; }
+
+/* ---------- rodapé --------------------------------------- */
+
+/* A página abre e fecha na mesma tinta. */
+.rodape {
+  margin-top: 3rem;
+  padding: 2rem 0 2.5rem;
+  border-top: var(--fita) solid var(--cor);
+  background: var(--alto);
+}
+.rodape__nome {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+}
+.rodape__dado,
+.rodape__creditos {
+  margin-top: .375rem;
+  font-size: .875rem;
+  color: var(--calma-alta);
+}
+.rodape__creditos { margin-top: .875rem; }
+
+/* ===========================================================
+   telas maiores
+   =========================================================== */
+
+@media (min-width: 48rem) {
+  :root { --margem: 2rem; --coluna: 60rem; }
+
+  /* O texto da capa não acompanha a largura inteira da coluna — manchete de
+     60rem deixa de ser manchete —, mas a MARGEM ESQUERDA é a mesma das
+     seções: duas larguras de recuo na mesma página o olho acusa na hora. */
+  .capa__nome, .capa__marca { max-width: 18ch; }
+  .capa__slogan { max-width: 40ch; }
+  .capa__nota { max-width: 52ch; }
+  .capa__foto img { height: clamp(20rem, 58svh, 34rem); }
+
+  .secao > .coluna { padding-top: 4rem; }
+
+  .modalidades {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2.5rem;
+  }
+
+  .planos { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+
+  /* O quadro da parede: um dia por coluna, com o fio vertical separando. */
+  .grade {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+  }
+  .grade__dia {
+    padding: .875rem 1rem;
+    border-left: 1px solid var(--fio);
+  }
+  .grade__dia:first-child { border-left: 0; padding-left: 0; }
+  /* Na coluna estreita cada dado ganha a própria linha: hora, aula, sala.
+     Deixar a sala correr ao lado do nome faz umas entradas ocuparem uma
+     linha e outras duas, e a coluna deixa de ser lida de relance. */
+  .aula { display: block; padding: .4375rem 0; }
+  .aula__hora,
+  .aula__nome,
+  .aula__detalhe { display: block; }
+  .aula__hora { font-size: 1rem; line-height: 1.3; }
+
+  .funcionamento { margin-top: 3rem; max-width: 34rem; }
+
+  .quadros { grid-template-columns: 1fr 1fr; }
+  .quadro:first-child { grid-column: 1 / -1; }
+  .quadro:first-child img,
+  .quadro--vazio:first-child { aspect-ratio: calc(var(--foto-proporcao) * 1.55); }
+  .quadro:first-child img { max-height: 32rem; }
+  /* A legenda se ancora na borda da PRÓPRIA foto, não na coluna de texto:
+     a faixa de fotos é outra camada, sangrando além da coluna. */
+  .quadro__texto { padding-inline: 1.25rem; }
+  .quadros--vazios { padding-inline: var(--margem); }
+
+  .secao--onde .acao,
+  .capa .acao { max-width: 26rem; }
+  .rodape__nome { font-size: 1.75rem; }
+}
+
+@media (min-width: 64rem) {
+  .secao--modalidades .nota,
+  .secao--aulas .nota { max-width: 48ch; }
+}
