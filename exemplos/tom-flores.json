@@ -38,7 +38,7 @@
       "mensagem": "Olá! Vim pela página da Tom Flores e queria falar sobre plantas. Procuro ______ para ______."
     }
   ],
-  "vitrineNota": "Fotos do que já saiu da loja. Os preços mudam com a flor da semana, então o valor a gente combina na hora pelo WhatsApp.",
+  "vitrineNota": "Dá uma olhada no que já saiu daqui. Gostou de um? É só tocar: a gente monta igual pra você e manda o preço do dia na hora, pelo WhatsApp.",
   "vitrine": [
     {
       "nome": "Buquê de rosas",
@@ -108,6 +108,7 @@
       ]
     }
   ],
-  "logo": "imagens/tom-flores/logo.webp",
+  "logo": "imagens/tom-flores/tom-flores-logo.svg",
+  "logoCompleto": true,
   "og": "imagens/tom-flores/og.webp"
 }

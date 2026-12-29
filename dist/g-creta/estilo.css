@@ -1,0 +1,731 @@
+/* ===========================================================
+   g-forno — padaria, doceria, lanche de bairro.
+
+   A placa esmaltada da fachada: creme de fundo, marinho na
+   tinta, e um fio dourado ocre desenhando tudo o que não é
+   texto — a régua sob a marca, a borda dos cartões, os
+   divisores de seção.
+
+   REGRA DA CASA: o dourado nunca vira texto. Sobre o creme ele
+   dá 2,8:1 — passa como traço (3:1 basta para elemento
+   gráfico, e o build o firma nesse mínimo), nunca como letra.
+   Todo texto desta folha é --tinta ou --calma, as duas
+   conferidas em 4.5:1 a cada build.
+
+   Nenhuma cor de apoio está cravada aqui. Os três tons vêm do
+   JSON e o render deriva o resto conferindo contraste, então a
+   mesma folha serve ao creme com marinho e a qualquer outra
+   dupla que a loja mandar.
+   =========================================================== */
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url(fontes/playfair-display.woff2) format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jost";
+  src: url(fontes/jost.woff2) format("woff2");
+  font-weight: 300 500;
+  font-display: swap;
+}
+
+:root {
+  --display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --texto: "Jost", system-ui, -apple-system, sans-serif;
+
+  --margem: 1.5rem;
+  --coluna: 30rem;
+  --curva: .625rem;      /* a placa: só o cartão de endereço */
+  --curva-menor: .3125rem;
+  --lento: .4s;
+
+  /* Trocados pelo build a partir do JSON (campos "cor" e "tons"). */
+  --fundo: #fcf5e4;
+  --claro: #f6ebd4;
+  --tinta: #0a2a5e;
+  --tinta-clara: #0a2a5e;
+  --calma: #495f81;
+  --calma-clara: #495f81;
+  --ouro: #be811e;
+  --ouro-claro: #b87d1d;
+  --fio: #d8dbd7;
+  --fio-claro: #d6d1c5;
+
+  --cor: #c6861f;
+  --cor-sobre: #0a2a5e;
+  --cor-borda: #be811e;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--fundo);
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, p, dl, dd, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+address { font-style: normal; }
+img { display: block; max-width: 100%; height: auto; }
+svg.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+.pular {
+  position: absolute;
+  left: -100vw;
+  z-index: 40;
+  padding: .875rem 1.25rem;
+  background: var(--tinta);
+  color: var(--fundo);
+  font-weight: 500;
+}
+.pular:focus { left: .5rem; top: .5rem; }
+
+.so-leitor {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.coluna {
+  width: 100%;
+  max-width: var(--coluna);
+  margin: 0 auto;
+  padding: 0 var(--margem);
+}
+
+section { padding-bottom: 2.25rem; }
+section > .coluna { padding-top: 2.5rem; }
+
+/* ---------- a régua dourada ----------------------------- */
+
+/* A assinatura da casa. Com texto no vão, ela abre a página sob a marca;
+   sem texto, vira o divisor que marca cada seção. O ornamento das pontas
+   (ou do centro) vem do JSON — espiral grega, trigo, losango ou nenhum. */
+.regua {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  margin-top: 1.125rem;
+  color: var(--ouro);
+}
+.regua__fio {
+  flex: 1 0 .75rem;
+  height: 1px;
+  background: currentColor;
+}
+.regua__ponto {
+  flex: none;
+  width: 5px; height: 5px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.orn { flex: none; display: block; }
+.faixa .orn, .faixa .assinatura__orn { color: var(--ouro-claro); }
+
+/* Divisor de seção: mais curto que a largura inteira, para não virar grade. */
+.titulo + .regua {
+  max-width: 17rem;
+  margin: 1rem auto 0;
+}
+
+/* ---------- abertura ------------------------------------ */
+
+.capa > .coluna {
+  padding-top: 2.75rem;
+  padding-bottom: .5rem;
+  text-align: center;
+}
+
+/* O <h1> é a marca. Com logo ele só embrulha a imagem (o alt é o nome); sem
+   logo ele mesmo recebe .marca--texto e vira o logotipo composto. */
+.capa__marca { font: inherit; }
+
+.marca {
+  width: min(68%, 16rem);
+  height: auto;
+  margin-inline: auto;
+}
+/* O nome composto como logotipo não herda a largura travada da imagem: ele
+   usa a coluna inteira, senão uma palavra comprida quebra no meio. */
+.marca--texto {
+  width: auto;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: calc(clamp(2.25rem, 12vw, 3.25rem) * var(--nome-ajuste, 1));
+  line-height: 1.02;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+
+/* A assinatura do topo, como no conceito: o fio dourado logo abaixo da marca,
+   a frase e o ano pendurados nele, e um ornamento espelhado em cada ponta
+   segurando o conjunto. Sem ornamento no JSON sobra o fio, e está certo. */
+.assinatura {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  margin-top: 1.125rem;
+}
+.assinatura__orn {
+  flex: none;
+  display: block;
+  color: var(--ouro);
+}
+.assinatura__orn--dir { transform: scaleX(-1); }
+
+.assinatura__miolo { flex: 1 1 auto; min-width: 0; }
+.assinatura__fio {
+  display: block;
+  height: 1px;
+  background: var(--ouro);
+}
+
+/* Quando o ornamento tem cauda, ela É o começo da régua: o desenho sobe pelo
+   topo da linha e o fio do CSS emenda onde ele acabou. O --orn-fio vem do
+   render — é a altura, dentro do desenho, em que a cauda corre. */
+.assinatura--emendada {
+  align-items: flex-start;
+  gap: 0;
+}
+.assinatura--emendada .assinatura__orn { margin-top: calc(var(--orn-fio, 0px) * -1); }
+
+.capa__frase {
+  margin-top: .75rem;
+  font-size: .6875rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.capa__desde {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  margin-top: .375rem;
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.capa__losango {
+  width: 5px; height: 5px;
+  background: var(--ouro);
+  transform: rotate(45deg);
+}
+
+/* um só momento de movimento na página inteira, lento, na carga */
+@media (prefers-reduced-motion: no-preference) {
+  .capa > .coluna > * { animation: acender .7s cubic-bezier(.22, .61, .36, 1) backwards; }
+  .assinatura { animation-delay: .22s; }
+}
+@keyframes acender {
+  from { opacity: 0; transform: translateY(.5rem); }
+}
+
+/* ---------- títulos de seção ---------------------------- */
+
+.titulo {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(2rem, 9.5vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: .005em;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* ---------- botões -------------------------------------- */
+
+.acao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: .125rem .75rem;
+  min-height: 3.25rem;
+  padding: .875rem 1.25rem;
+  border-radius: var(--curva-menor);
+  font-size: .9375rem;
+  font-weight: 500;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .acao { transition: background-color var(--lento) ease, color var(--lento) ease, border-color var(--lento) ease; }
+}
+.acao__apoio {
+  font-weight: 400;
+  font-size: .75rem;
+  letter-spacing: .06em;
+  text-transform: none;
+  opacity: .78;
+}
+
+.acao--tinta { background: var(--tinta); color: var(--fundo); }
+.acao--tinta:hover { background: var(--calma); }
+
+.acao--contorno {
+  border: 1px solid var(--ouro);
+  color: var(--tinta);
+}
+.acao--contorno:hover { background: var(--tinta); border-color: var(--tinta); color: var(--fundo); }
+
+/* Botão de dentro do cartão: cabe no texto, não corre a largura toda. */
+.acao--curta {
+  display: inline-flex;
+  width: auto;
+  min-height: 2.75rem;
+  margin-top: 1.125rem;
+  padding: .6875rem 1.125rem;
+  font-size: .75rem;
+}
+
+.chamada { padding-bottom: 2.25rem; }
+.chamada > .coluna { padding-top: 1.75rem; }
+
+/* ---------- notas e texto corrido ----------------------- */
+
+.nota {
+  margin-top: .875rem;
+  font-size: .875rem;
+  line-height: 1.55;
+  color: var(--calma);
+}
+.nota--centro { text-align: center; }
+.corpo {
+  margin-top: 1.25rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* ---------- faixa de creme fundo ------------------------ */
+
+.faixa, .rodape {
+  background: var(--claro);
+  color: var(--tinta-clara);
+}
+.faixa .regua, .rodape .regua { color: var(--ouro-claro); }
+.faixa .regua__texto { color: var(--tinta-clara); }
+.faixa .capa__losango { background: var(--ouro-claro); }
+.faixa .nota, .faixa .item__detalhe { color: var(--calma-clara); }
+
+/* ---------- fotos dos produtos -------------------------- */
+
+.fotos__grade {
+  width: 100%;
+  max-width: var(--coluna);
+  margin: 1.75rem auto 0;
+  padding: 0 var(--margem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem .875rem;
+}
+.foto img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--curva-menor);
+  background: var(--claro);
+}
+.foto__texto { display: block; padding-top: .5rem; text-align: center; }
+.foto__nome, .foto__detalhe { display: block; }
+.foto__nome {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+.foto__detalhe {
+  margin-top: .125rem;
+  font-size: .75rem;
+  line-height: 1.4;
+  color: var(--calma);
+}
+
+/* ---------- avaliações (andaime de layout) -------------- */
+
+/* Cartões empilhados no celular e três em linha na tela larga. Grade de CSS,
+   sem rolagem lateral e sem carrossel: nada aqui depende de JavaScript. */
+.opinioes {
+  width: 100%;
+  max-width: var(--coluna);
+  margin: 1.5rem auto 0;
+  padding: 0 var(--margem);
+  display: grid;
+  gap: 1.125rem;
+}
+
+.opiniao {
+  display: flex;
+  flex-direction: column;
+  padding: 1.375rem 1.25rem;
+  border: 1px solid var(--ouro);
+  border-radius: var(--curva);
+  text-align: center;
+}
+
+/* Estrelas só em contorno: sem nota de verdade não há o que preencher. */
+.estrelas {
+  display: flex;
+  justify-content: center;
+  gap: .1875rem;
+  color: var(--ouro);
+}
+
+/* No andaime o texto é um <p> solto; na avaliação de verdade ele é um
+   <blockquote> dentro de <figure>, que é como os outros templates da casa
+   citam cliente. Os dois caem no mesmo desenho. */
+/* Avaliação curta e avaliação longa dividem a mesma linha de cartões, e a
+   grade estica os três na altura do maior. Centrar o miolo evita o cartão
+   curto com um bloco de vazio embaixo. */
+.opiniao__bloco {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  margin: 0;
+}
+.opiniao__texto {
+  margin-top: .875rem;
+  font-family: var(--display);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+blockquote.opiniao__texto p { margin: 0; }
+
+/* Estrela cheia é a mesma do contorno, com o miolo preenchido. */
+.estrela { display: block; }
+.estrela--cheia { fill: currentColor; }
+
+.opiniao__link {
+  margin-top: .875rem;
+  font-size: .75rem;
+  letter-spacing: .04em;
+  text-underline-offset: 3px;
+}
+/* Empurrado para o pé: com três cartões lado a lado, os nomes caem todos na
+   mesma linha mesmo com textos de alturas diferentes. */
+.opiniao__nome {
+  margin-top: auto;
+  padding-top: .875rem;
+  font-size: .8125rem;
+  color: var(--calma);
+}
+
+/* ---------- endereços ----------------------------------- */
+
+/* O cartão de borda fina com o marcador cravado sobre ela — o gesto que o
+   conceito pediu. O vão entre cartões precisa caber meio marcador. */
+.pontos {
+  display: grid;
+  gap: 2.75rem;
+  margin-top: 3rem;
+}
+
+.ponto {
+  position: relative;
+  padding: 2rem 1.125rem 1.5rem;
+  border: 1px solid var(--ouro);
+  border-radius: var(--curva);
+  text-align: center;
+}
+
+.ponto__marcador {
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 2.5rem; height: 2.5rem;
+  border-radius: 50%;
+  background: var(--tinta);
+  color: var(--fundo);
+}
+.ponto__pin { display: block; }
+
+.ponto__loja {
+  margin-bottom: .375rem;
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--calma);
+}
+.ponto__rua {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.4375rem, 6.6vw, 1.75rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.ponto__bairro {
+  margin-top: .5rem;
+  font-size: .9375rem;
+  font-weight: 400;
+  letter-spacing: .2em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  text-indent: .2em; /* devolve o espaço que o tracking abre à direita */
+}
+.ponto__cidade {
+  margin-top: .375rem;
+  font-size: .8125rem;
+  letter-spacing: .05em;
+  color: var(--calma);
+}
+.ponto__nota {
+  margin-top: .5rem;
+  font-size: .875rem;
+  color: var(--calma);
+}
+.ponto__nota a {
+  display: inline-block;
+  padding: .5rem .25rem;
+  margin: -.5rem -.25rem;
+  text-underline-offset: 3px;
+}
+.ponto .estado { margin-top: .75rem; }
+.ponto .horas { margin-top: .75rem; }
+.ponto .acao--curta + .acao--curta { margin-top: .625rem; }
+
+/* ---------- cardápio ------------------------------------ */
+
+.grupo + .grupo { margin-top: 2rem; }
+.grupo:first-of-type { margin-top: 1.75rem; }
+
+.grupo__nome {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 1.1875rem;
+  letter-spacing: .01em;
+  text-align: center;
+  color: var(--calma-clara);
+}
+.grupo__nome + .itens { margin-top: .75rem; }
+
+.item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem 1rem;
+  padding: .8125rem 0;
+  border-bottom: 1px solid var(--fio-claro);
+}
+.item:first-child { border-top: 1px solid var(--fio-claro); }
+
+.item__dados { display: block; }
+.item__nome, .item__detalhe, .item__selo { display: block; }
+.item__nome {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.25;
+}
+.item__detalhe {
+  margin-top: .1875rem;
+  font-size: .8125rem;
+  line-height: 1.45;
+}
+.item__selo {
+  margin-top: .375rem;
+  font-size: .8125rem;
+  font-weight: 500;
+  color: var(--tinta-clara);
+}
+.item--destaque .item__selo::before {
+  content: "";
+  display: inline-block;
+  width: 4px; height: 4px;
+  margin-right: .5rem;
+  vertical-align: .15em;
+  background: var(--ouro-claro);
+  transform: rotate(45deg);
+}
+.item__preco {
+  flex: none;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  white-space: nowrap;
+}
+
+/* ---------- horários e selo ----------------------------- */
+
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .8125rem;
+  letter-spacing: .04em;
+  color: var(--calma);
+}
+.estado::before {
+  content: "";
+  width: .4375rem; height: .4375rem;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.estado[data-estado="aberto"] { color: var(--tinta); font-weight: 500; }
+
+.horarios > .coluna { text-align: center; }
+.horarios .estado { margin-top: 1.25rem; }
+
+.horas { margin-top: 1rem; }
+.horas div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .3125rem 0;
+  border-bottom: 1px solid var(--fio);
+  font-size: .875rem;
+  text-align: left;
+  color: var(--calma);
+}
+.horas dt { letter-spacing: .04em; }
+.horas [data-hoje] { color: var(--tinta); font-weight: 500; }
+
+/* ---------- entrega ------------------------------------- */
+
+.entrega__lista {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: .5rem;
+}
+.entrega__lista li {
+  padding: .625rem 0;
+  border-bottom: 1px solid var(--fio);
+  font-size: .9375rem;
+  text-align: center;
+}
+
+/* ---------- redes --------------------------------------- */
+
+.redes > .coluna { text-align: center; }
+.redes__lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.75rem;
+  margin-top: 1.25rem;
+}
+.redes__lista a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding-bottom: .125rem;
+  border-bottom: 1px solid var(--ouro);
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .redes__lista a { transition: border-color var(--lento) ease, color var(--lento) ease; }
+}
+.redes__lista a:hover { color: var(--calma); border-bottom-color: var(--calma); }
+.redes__arroba {
+  margin-left: .375rem;
+  font-family: var(--texto);
+  font-size: .8125rem;
+  letter-spacing: .04em;
+  color: var(--calma);
+}
+.redes .acao { margin-top: 1.75rem; }
+
+/* ---------- rodapé -------------------------------------- */
+
+.rodape {
+  margin-top: auto;
+  padding-top: 2.25rem;
+  padding-bottom: 2.75rem;
+  text-align: center;
+}
+.rodape__nome {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.375rem;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.rodape__dado {
+  margin-top: .375rem;
+  font-size: .875rem;
+  color: var(--calma-clara);
+}
+.rodape__dado a {
+  display: inline-block;
+  padding: .5rem .25rem;
+  margin: -.5rem -.25rem;
+  text-underline-offset: 3px;
+}
+.rodape__creditos {
+  margin-top: 1rem;
+  font-size: .8125rem;
+  color: var(--calma-clara);
+}
+
+/* ---------- telas largas -------------------------------- */
+
+@media (min-width: 46rem) {
+  :root { --margem: 2.5rem; --coluna: 36rem; }
+
+  section { padding-bottom: 3.5rem; }
+  section > .coluna { padding-top: 3.5rem; }
+  .chamada > .coluna { padding-top: 2rem; }
+
+  .capa > .coluna { padding-top: 4rem; }
+  .marca { width: min(62%, 19rem); }
+  .assinatura { gap: 1rem; }
+  .capa__frase { font-size: .75rem; letter-spacing: .15em; }
+  .titulo + .regua { max-width: 20rem; }
+
+  .chamada .acao, .redes .acao { width: fit-content; min-width: 20rem; margin-inline: auto; }
+
+  .fotos__grade { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 1.125rem; }
+
+  /* A faixa das avaliações é a única mais larga que a coluna: três cartões
+     lado a lado precisam de ar. Abaixo de ~17rem por cartão o texto começa a
+     quebrar de duas em duas palavras, e aí a serifa fica ilegível. */
+  .opinioes {
+    max-width: 54rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .pontos { gap: 3.25rem; }
+  .ponto { padding: 2.25rem 2rem 1.75rem; }
+
+  .item { padding: .9375rem 0; }
+  .item__nome, .item__preco { font-size: 1.125rem; }
+}

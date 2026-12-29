@@ -58,9 +58,18 @@ function normalizarDiferenciais(bruto) {
 function normalizarAvaliacoes(bruto) {
   return lista(bruto).map((a) => ({
     iniciais: texto(a?.iniciais).slice(0, 6).toUpperCase(),
+    // Nome como o Google mostra: primeiro nome e inicial do sobrenome.
+    nome: texto(a?.nome),
     texto: texto(a?.texto),
     nota: Number.isFinite(+a?.nota) ? Math.max(1, Math.min(5, Math.round(+a.nota))) : 5,
+    // `nota` cai em 5 quando não vem no JSON, que é o padrão histórico dos
+    // outros templates. Mas 5 por omissão é um palpite, não um dado: quem
+    // desenha estrela precisa saber se a nota foi mesmo informada, senão
+    // acaba afirmando uma avaliação que ninguém leu no print.
+    notaInformada: Number.isFinite(+a?.nota),
     quando: texto(a?.quando),
+    unidade: texto(a?.unidade),
+    link: texto(a?.link),
   })).filter((a) => a.texto);
 }
 
@@ -259,6 +268,24 @@ function normalizarDataEspecial(bruto, nome, whats) {
   };
 }
 
+/**
+ * Andaime de layout da seção de avaliações (usado pelo g-forno).
+ *
+ * `true` liga a seção com a lista de aspectos padrão do template; um array de
+ * strings troca essa lista. Devolve `null` (desligado) ou um array — vazio
+ * quer dizer "o template escolhe os aspectos".
+ *
+ * Isto **não é avaliação**: é a marcação de onde as de verdade vão entrar,
+ * para mostrar o layout à loja antes de os prints chegarem. Quem desenha o
+ * andaime é obrigado a anunciá-lo como exemplo na própria página.
+ */
+function normalizarAvaliacoesDemo(bruto) {
+  if (bruto === true) return [];
+  if (!Array.isArray(bruto)) return null;
+  const itens = bruto.map((i) => texto(i)).filter(Boolean);
+  return itens.length ? itens : null;
+}
+
 /** Entrega: aceita uma frase solta ou { resumo, itens: [] }. */
 function normalizarEntrega(bruto) {
   if (typeof bruto === "string") {
@@ -373,6 +400,7 @@ export function normalizar(bruto, baseTemplate) {
     servicos: normalizarServicos(bruto?.servicos),
     diferenciais: normalizarDiferenciais(bruto?.diferenciais),
     avaliacoes: normalizarAvaliacoes(bruto?.avaliacoes),
+    avaliacoesDemo: normalizarAvaliacoesDemo(bruto?.avaliacoes_demo ?? bruto?.avaliacoesDemo),
     ocasioes: normalizarOcasioes(bruto?.ocasioes, nome, whats),
     vitrine: normalizarVitrine(bruto?.vitrine, nome, whats),
     vitrineNota: texto(bruto?.vitrineNota),
@@ -385,6 +413,15 @@ export function normalizar(bruto, baseTemplate) {
     galeriaNota: texto(bruto?.galeriaNota),
     galeriaBotao: texto(bruto?.galeriaBotao),
     momentosTitulo: texto(bruto?.momentosTitulo),
+    // Títulos e rótulos que o g-forno deixa a loja trocar. Texto solto: quem
+    // não usa continua recebendo string vazia e nem repara.
+    enderecosTitulo: texto(bruto?.enderecosTitulo),
+    cardapioTitulo: texto(bruto?.cardapioTitulo),
+    entregaTitulo: texto(bruto?.entregaTitulo),
+    botaoMapa: texto(bruto?.botaoMapa),
+    // O desenho que marca os divisores: "espiral", "trigo", "losango" — ou
+    // nada, que é o padrão. Template que não conhece o campo ignora.
+    ornamento: texto(bruto?.ornamento).toLowerCase(),
     envio: normalizarEnvio(bruto?.envio, nome),
     atendimento: normalizarAtendimento(bruto?.atendimento),
     tiktok: texto(bruto?.tiktok).replace(/^@/, "").replace(/^https?:\/\/(www\.)?tiktok\.com\/@?/, "").replace(/\/$/, ""),
@@ -468,7 +505,11 @@ function montarJsonLd(d) {
   }
   const horas = horariosSchema(d.horarios);
   if (horas.length) ld.openingHoursSpecification = horas;
-  if (d.avaliacoes.length) {
+  // Alguns templates desenham avaliação na página mas ficam de fora do
+  // schema de propósito: marcar `review`/`aggregateRating` só vale quando o
+  // conjunto está conferido e completo, e um rich snippet errado é problema
+  // do cliente, não nosso. O template pede isso com `semSchemaAvaliacoes`.
+  if (d.avaliacoes.length && !d.base.semSchemaAvaliacoes) {
     ld.review = d.avaliacoes.map((a) => ({
       "@type": "Review",
       reviewRating: { "@type": "Rating", ratingValue: a.nota, bestRating: 5 },

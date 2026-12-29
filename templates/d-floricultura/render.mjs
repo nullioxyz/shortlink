@@ -231,9 +231,14 @@ ${cabeca(d, { fontes: base.fontes, tema: base.fundo })}
 
   <div class="faixa">
     <header class="topo">
-${d.logo ? `      <img class="topo__logo" src="${esc(d.logo)}"${
-    d.medidas?.[d.logo] ? ` width="${d.medidas[d.logo].largura}" height="${d.medidas[d.logo].altura}"` : ""
-  } alt="" decoding="async">\n` : ""}${ramo ? `      <p class="topo__ramo">${t(ramo)}</p>\n` : ""}      <h1 class="topo__nome">${t(d.nome)}</h1>
+${d.logo && d.logoCompleto
+    ? `      <h1 class="topo__logotipo"><img src="${esc(d.logo)}"${
+        d.medidas?.[d.logo] ? ` width="${d.medidas[d.logo].largura}" height="${d.medidas[d.logo].altura}"` : ""
+      } alt="${esc(d.nome)}" decoding="async" fetchpriority="high"></h1>${
+        ramo ? `\n      <p class="topo__ramo topo__ramo--sob-logo">${t(ramo)}</p>` : ""}`
+    : `${d.logo ? `      <img class="topo__logo" src="${esc(d.logo)}"${
+        d.medidas?.[d.logo] ? ` width="${d.medidas[d.logo].largura}" height="${d.medidas[d.logo].altura}"` : ""
+      } alt="" decoding="async">\n` : ""}${ramo ? `      <p class="topo__ramo">${t(ramo)}</p>\n` : ""}      <h1 class="topo__nome">${t(d.nome)}</h1>`}
 ${d.slogan ? `      <p class="topo__slogan">${t(d.slogan)}</p>\n` : ""}${
     d.horarios ? `      <p class="selo" hidden data-horarios='${esc(JSON.stringify(d.horarios))}'><span data-selo-texto></span></p>\n` : ""
   }${etiqueta}

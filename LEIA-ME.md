@@ -1,6 +1,6 @@
-# Páginas de link na bio — 5 templates
+# Páginas de link na bio — 7 templates
 
-Cinco conceitos visuais distintos, um único arquivo de dados por cliente,
+Sete conceitos visuais distintos, um único arquivo de dados por cliente,
 HTML estático de verdade. Sem framework, sem CDN, sem backend.
 
 | Template | Para quem | A ideia |
@@ -11,6 +11,7 @@ HTML estático de verdade. Sem framework, sem CDN, sem backend.
 | `d-floricultura` | floricultura, garden, presentes | o **buquê com a etiqueta de barbante**: pedido por ocasião no topo, vitrine de alturas irregulares e faixa de data comemorativa |
 | `e-moda` | moda feminina, boutique, alfaiataria | **"escolha sua loja"**: editorial off-white com didone fina, fotos verticais sangrando e um seletor de unidade em CSS puro que re-mira todos os botões |
 | `f-meialuz` | moda feminina, loja de bairro, catálogo curto | **a régua que completa o título**: creme morno, serifa fina e um fio que corre do fim de cada título até a borda; no catálogo a peça entra inteira no quadro, sem corte, e cada uma tem seu botão de WhatsApp |
+| `g-forno` | padaria, doceria, lanchonete, cafeteria | **a placa esmaltada e o endereçário**: creme, marinho e um fio dourado que desenha tudo o que não é texto; a voluta do ornamento vira a própria régua do topo, e cada unidade é um cartão de borda fina com o marcador cravado nela |
 
 ---
 
@@ -45,6 +46,7 @@ E a demonstração da Tom Flores, montada só com o que eles já publicam
 node build.mjs exemplos/tom-flores.json       d-floricultura --saida dist/d-tom-flores
 node build.mjs exemplos/michele-hoffmann.json e-moda         --saida dist/e-michele
 node build.mjs exemplos/majulita.json         f-meialuz      --saida dist/f-majulita
+node build.mjs exemplos/creta.json            g-forno        --saida dist/g-creta
 ```
 
 Cada uma tem um `*-PENDENCIAS.md` ao lado, com o que ainda falta pedir.
@@ -149,6 +151,7 @@ Todos opcionais; os outros templates ignoram. O exemplo completo está em
 | `vitrineNota` | uma frase abaixo do título da vitrine, para avisar que a foto é referência |
 | `dataEspecial` | a faixa comemorativa: `ativa`, `titulo`, `texto`, `prazo`, `botao`, `mensagem`. `ativa: false` (ou tirar o bloco) desliga |
 | `entrega` | `resumo` mais uma lista de `itens` (bairro, taxa, prazo). Aceita só uma frase solta |
+| `logoCompleto` | `true` quando o logo já traz o nome escrito: a imagem vira o cabeçalho, no lugar do nome em serifa grande, e o nome fica no `alt` para leitor de tela |
 
 ### Campos extras do `e-moda`
 
@@ -225,6 +228,80 @@ Ainda assim é quebra-galho: só o número em `whatsapp` garante a mensagem em
 qualquer aparelho. Com o atalho, **teste no celular antes de entregar** — o
 build avisa no terminal toda vez.
 
+### Campos extras do `g-forno`
+
+Todos opcionais; os outros templates ignoram. O exemplo está em
+`exemplos/creta.json` (loja de verdade — leia o
+`exemplos/creta-PENDENCIAS.md` antes de mostrar).
+
+| Campo | O que é |
+|---|---|
+| `tons` | os três tons da página, como no `f-meialuz`: `fundo` (o creme), `alt` (a faixa do cardápio e o rodapé) e `tinta` (o texto). O padrão é creme `#fcf5e4` com marinho `#0a2a5e`. **O build deriva o resto** — texto apagado, fios, o dourado das linhas — conferindo contraste a cada build |
+| `cor` | o dourado dos fios, das bordas e do ornamento. Padrão `#c6861f`. **Ele nunca vira texto nesta página** — só traço |
+| `ornamento` | o desenho dos divisores: `"espiral"` (a voluta grega), `"trigo"`, `"losango"` ou nada. Desenhado em SVG pelo template, na cor do fio |
+| `enderecosTitulo` | o título da seção de unidades. Padrão: "Nossos endereços" com duas ou mais, "Onde a gente está" com uma |
+| `cardapioTitulo` | o título do cardápio. Padrão: "Cardápio" |
+| `entregaTitulo` | o título da entrega. Padrão: "Delivery" |
+| `botaoMapa` | o texto do botão de rota. Padrão: "Como chegar" |
+| `galeria` | as fotos dos produtos: `src`, `alt` e, se quiser, `nome` e `detalhe` de legenda. Sem galeria, a seção não existe |
+| `galeriaTitulo`, `galeriaNota` | título e frase da seção de fotos. Padrão do título: "Nossos produtos" |
+| `avaliacoes_demo` | liga o **andaime de layout** da seção "O que dizem no Google", entre os produtos e os endereços. `true` usa os três aspectos padrão (o recheio, o atendimento, a tradição); um array de strings troca a lista. **Não é avaliação** — veja abaixo |
+
+O `g-forno` usa `unidades`, `endereco`, `horarios`, `mapa`, `servicos` (vira o
+cardápio, com grupo, detalhe e preço), `entrega`, `aviso`, `avaliacoes` e as
+redes do mesmo jeito que os outros. Ele **não desenha** `diferenciais`,
+`vitrine`, `ocasioes`, `dataEspecial`, `envio` nem `atendimento` — se vierem,
+o build avisa.
+
+**As avaliações entram pelo campo `avaliacoes`** e só mostram o que está
+escrito. Além de `texto`, cada uma aceita `nome` (primeiro nome e inicial do
+sobrenome, como o Google mostra), `nota`, `quando`, `unidade` e `link`. O que
+faltar some do cartão — inclusive a estrela: `nota` cai em 5 por omissão no
+núcleo, por compatibilidade com os templates antigos, e **5 por omissão é
+palpite, não leitura de print**, então o `g-forno` só desenha estrela quando a
+nota está escrita à mão no JSON.
+
+**Elas ficam fora do JSON-LD de propósito** (`semSchemaAvaliacoes` no `base` do
+template): nem `review`, nem `aggregateRating`. Marcar isso no schema só vale
+com o conjunto conferido contra a ficha do Google, e rich snippet errado é
+problema do cliente, não nosso. Os outros templates seguem marcando como antes.
+
+**`avaliacoes_demo` é andaime, não depoimento.** Serve para mostrar à loja onde
+os comentários do Google vão cair enquanto os prints não chegam, e a página diz
+isso em letra cheia: um selo em marinho chapado escrito "Exemplo de layout:
+avaliações reais entram aqui", e cada cartão com o texto "Comentário de um
+cliente sobre ___" no lugar da opinião. **As estrelas ficam só em contorno** —
+sem nota de verdade não há o que preencher, e estrela cheia seria inventar
+avaliação. Não entra nota média nem total: somar ou estimar isso seria inventar
+número. Nada disso vai para o JSON-LD — nem `review`, nem `aggregateRating`.
+
+Não há selo de aviso na página: o único sinal é a palavra "Exemplo" no começo
+do texto de cada cartão, escrita no `render.mjs` e **nunca vinda do JSON**. Se
+alguém tirar esse prefixo, a seção passa a parecer depoimento de cliente — não
+mexa nele sem o print na mão.
+
+Com `avaliacoes` de verdade no JSON o andaime inteiro some, selo junto: os dois
+na mesma página seriam convite a confundir exemplo com depoimento. O build
+avisa no terminal que o `g-forno` ainda não desenha `avaliacoes`, que é o sinal
+de que falta ligar o caminho das reais.
+
+**A voluta é a régua.** No topo, o ornamento não fica ao lado da linha: a cauda
+dele *é* o começo dela. O desenho sai da espiral já na horizontal e o CSS só
+continua o fio de onde ele parou — por isso a espiral é gerada ponto a ponto
+(espiral de Arquimedes, contorno preenchido), afinando até virar ponta no
+miolo e chegando à grossura exata do fio na saída. Trigo e losango não têm
+cauda: viram só a medalha que corta o fio ao meio.
+
+**"Como chegar" não precisa do link do Maps.** Se a unidade tiver `mapa`, ele
+é usado. Se não tiver, o botão monta uma busca do Google Maps com o endereço
+escrito — cai no ponto certo sem depender de a loja estar cadastrada lá.
+
+**Dourado nunca é texto.** Sobre o creme o ocre dá 2,8:1: passa como traço (o
+mínimo de um elemento gráfico é 3:1, e o build firma a cor nesse piso), nunca
+como letra. Todo texto da página é a tinta ou a tinta apagada, as duas
+conferidas em 4,5:1 a cada build. Se trocar os `tons`, a regra continua valendo
+— é derivação, não valor cravado.
+
 Só `nome` e `whatsapp` são realmente obrigatórios. Testado: com esses dois a
 página gera e fica apresentável.
 
@@ -288,7 +365,7 @@ Entre 100 e 140 KB por cliente, com fonte e tudo.
   a página não pula enquanto as fotos carregam.
 - **JSON-LD `LocalBusiness`** com endereço, horários, avaliações e catálogo
   de serviços. O `@type` muda por template (`AutoRepair`, `LocalBusiness`,
-  `ProfessionalService`, `Florist`, `ClothingStore`). Os produtos da vitrine entram no catálogo
+  `ProfessionalService`, `Florist`, `ClothingStore`, `Bakery`). Os produtos da vitrine entram no catálogo
   como `Product` — sem preço numérico, porque o campo é texto livre.
 - **Favicon** é gerado em SVG embutido, com as iniciais sobre a cor de
   destaque. Nenhum arquivo extra.
@@ -302,7 +379,7 @@ build.mjs            o gerador
 cliente.json         esqueleto em branco, para copiar por cliente
 nucleo/              dados, cor, horários, imagem, <head>, aberto.js, licença das fontes
 templates/           a-oficina, b-vitrine, c-cartao, d-floricultura,
-                     e-moda, f-meialuz
+                     e-moda, f-meialuz, g-forno
                      (render.mjs + estilo.css + fontes)
 exemplos/            os três negócios fictícios de demonstração
 _fontes/             de onde as woff2 vieram, com o script de download

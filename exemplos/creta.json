@@ -1,0 +1,49 @@
+{
+  "indexar": false,
+  "nome": "Creta",
+  "ramo": "Chipa grega recheada",
+  "slogan": "A original chipa grega recheada",
+  "desde": 1969,
+  "cidade": "Campo Grande",
+  "uf": "MS",
+  "whatsapp": "6798440017",
+  "mensagem": "Olá! Vim pela página da Creta e queria fazer um pedido.",
+  "instagram": "https://www.instagram.com/cretachipagrega/",
+  "cor": "#c6861f",
+  "tons": {
+    "fundo": "#fcf5e4",
+    "alt": "#f6ebd4",
+    "tinta": "#0a2a5e"
+  },
+  "ornamento": "espiral",
+  "logo": "imagens/creta/logo.webp",
+  "logoCompleto": true,
+  "enderecosTitulo": "Nossos endereços",
+  "avaliacoes": [
+    { "texto": "a melhor chipa de campo grande. Sempre vou com minha familia." },
+    { "texto": "sou de sp e nunca comi algo tão bom assim. Sempre que vou a campo grande vou comer nesse lugar." },
+    { "texto": "A melhor de CG" }
+  ],
+  "unidades": [
+    {
+      "nome": "Itayangá Park",
+      "whatsapp": "6798440017",
+      "endereco": {
+        "rua": "Rua Chad de Scaff, 494",
+        "bairro": "Itayangá Park",
+        "cidade": "Campo Grande",
+        "uf": "MS"
+      }
+    },
+    {
+      "nome": "Jardim dos Estados",
+      "whatsapp": "6798440017",
+      "endereco": {
+        "rua": "Rua Goiás, 850",
+        "bairro": "Jardim dos Estados",
+        "cidade": "Campo Grande",
+        "uf": "MS"
+      }
+    }
+  ]
+}

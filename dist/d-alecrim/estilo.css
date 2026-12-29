@@ -127,6 +127,11 @@ a { color: inherit; }
 
 .topo__logo { display: block; width: 4.5rem; height: auto; margin-bottom: 1rem; }
 
+/* logo que já traz o nome escrito: a imagem é o cabeçalho, sem repetir em texto */
+.topo__logotipo { margin: 0; }
+.topo__logotipo img { display: block; width: clamp(8rem, 36vw, 11.5rem); height: auto; }
+.topo__ramo--sob-logo { margin: 1rem 0 0; padding-right: 0; max-width: 34ch; }
+
 .selo {
   display: inline-flex;
   justify-self: start;
@@ -622,6 +627,7 @@ a { color: inherit; }
 @media (min-width: 64rem) {
   .topo { padding-right: 9.5rem; }
   .topo__nome { font-size: calc(4.5rem * var(--nome-ajuste, 1)); }
+  .topo__logotipo img { width: 13rem; }
   .topo__slogan { font-size: 1.25rem; max-width: 34ch; }
   .etiqueta { top: 1.5rem; right: 0; }
   .secao__apoio { margin-top: -.5rem; }

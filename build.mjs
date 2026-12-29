@@ -37,6 +37,7 @@ templates disponíveis:
   d-floricultura  flores e plantas — pedido por ocasião, com vitrine
   e-moda          moda feminina — editorial, com seletor de loja
   f-meialuz       moda feminina — café escuro e dourado, com catálogo de peças
+  g-forno         padaria, doceria, lanche — a placa esmaltada e o endereçário
 
 exemplo:
   node build.mjs exemplos/a-alinhamento.json a-oficina`);
