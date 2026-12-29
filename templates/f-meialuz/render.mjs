@@ -10,8 +10,9 @@
 // calha de ícone + fio vertical + texto: os fios de todas as linhas somam
 // uma coluna contínua, e é ela que organiza a leitura — não um marcador.
 //
-// O catálogo é uma grade regular, e a peça entra INTEIRA no quadro
-// (contain): nenhuma roupa é cortada para a grade ficar bonitinha.
+// O catálogo é fluxo em colunas, não grade: cada foto guarda a proporção do
+// próprio arquivo e encosta direto no papel, sem moldura e sem corte. As
+// alturas desiguais escalonam as colunas sozinhas.
 //
 // Os três tons da página vêm do JSON (campo "tons"), e o template funciona
 // tanto escuro (café com dourado) quanto claro (papel morno e bronze): os
@@ -59,6 +60,27 @@ function tonsDerivados(d) {
   // a que enxerga melhor sobre o creme. Página escura → o próprio café;
   // página clara → a tinta.
   const tintaClara = contraste(fundo, alt) >= contraste(tinta, alt) ? fundo : tinta;
+
+  // Botão cheio. NÃO usa a cor de destaque: dourado chapado em área grande
+  // fica pesado e meio sujo contra o papel, e na arte da própria loja o
+  // bronze só aparece como fio, ícone e letra pequena — nunca como chapado.
+  //
+  // O cheio aqui é a tinta da página AQUECIDA na direção do bronze: na
+  // página clara dá um chocolate quente, na escura um creme amanteigado.
+  // Fica marrom de verdade em vez de um preto, e amarra o botão à marca sem
+  // virar mancha amarela. A base é o tom que mais se afasta do fundo, então
+  // a conta funciona nos dois sentidos sem nenhum valor cravado.
+  const maiorContraste = (lista, contra) =>
+    lista.reduce((a, b) => (contraste(b, contra) > contraste(a, contra) ? b : a));
+  const baseAcao = maiorContraste([tinta, alt], fundo);
+  let acaoFundo = misturar(baseAcao, d.paleta.cor, 0.28);
+  let acaoTinta = maiorContraste([alt, fundo, tinta], acaoFundo);
+  // Se o aquecimento tiver comido o contraste do texto, volta à base crua.
+  if (contraste(acaoFundo, acaoTinta) < 4.5) {
+    acaoFundo = baseAcao;
+    acaoTinta = maiorContraste([alt, fundo, tinta], acaoFundo);
+  }
+
   return {
     fundo,
     claro: alt,
@@ -68,7 +90,36 @@ function tonsDerivados(d) {
     "calma-clara": apagar(tintaClara, alt),
     fio: misturar(fundo, tinta, 0.22),
     "fio-claro": misturar(alt, tintaClara, 0.16),
+    "acao-fundo": acaoFundo,
+    "acao-tinta": acaoTinta,
   };
+}
+
+/**
+ * A proporção do quadro do catálogo, lida das fotos da PRÓPRIA loja.
+ *
+ * O quadro precisa ser fixo para a grade alinhar — legenda e botão de todas
+ * as peças na mesma linha. Mas um quadro cravado (4:5, por exemplo) sobra
+ * creme vazio em tudo que não for exatamente 4:5, e sobra em quantidade
+ * diferente em cada peça: foi isso que deixou a lista com cara de quebrada.
+ *
+ * Então a proporção é a MEDIANA das fotos que a loja mandou — o quadro se
+ * molda ao acervo dela, e a sobra cai para perto de zero sozinha. A mediana,
+ * e não a média, para uma foto deitada perdida no meio não entortar tudo; o
+ * limite ainda segura o caso de o acervo inteiro ser extremo.
+ */
+function proporcaoPecas(d) {
+  const razoes = (d.galeria ?? [])
+    .map((p) => d.medidas?.[p.src])
+    .filter((m) => m && m.largura && m.altura)
+    .map((m) => m.largura / m.altura)
+    .sort((a, b) => a - b);
+  if (!razoes.length) return 0.8;
+  const meio = razoes.length / 2;
+  const mediana = razoes.length % 2
+    ? razoes[Math.floor(meio)]
+    : (razoes[meio - 1] + razoes[meio]) / 2;
+  return Math.round(Math.min(1.15, Math.max(0.68, mediana)) * 1000) / 1000;
 }
 
 /* --- ornamento e ícones -------------------------------------------------- */
@@ -156,7 +207,7 @@ function chamada(d) {
   if (!d.whatsLink) return "";
   return `    <section class="chamada" id="falar" aria-label="Falar com a loja">
       <div class="coluna">
-        ${acao(d.whatsLink, "Falar no WhatsApp", d.whatsFmt || "", " acao--ouro")}
+        ${acao(d.whatsLink, "Falar no WhatsApp", d.whatsFmt || "", " acao--cheia")}
       </div>
     </section>`;
 }
@@ -219,8 +270,8 @@ ${tituloSecao(d, "t-catalogo", d.galeriaTitulo || "O catálogo", "        ")}${
 ${d.galeria.map((p, i) => {
     const alvo = p.link || d.whatsLink;
     const legenda = p.nome || `Peça ${i + 1}`;
-    // object-fit: contain dentro de um quadro de proporção fixa — as fotos
-    // ficam todas do mesmo tamanho sem que nenhuma peça seja cortada.
+    // A foto entra na largura da coluna e guarda a altura natural dela: o
+    // width/height do arquivo já reserva o espaço, então nada pula ao carregar.
     const corpo = `            <span class="peca__quadro">
               <img src="${esc(p.src)}"${medida(d, p.src)} loading="${i < 2 ? "eager" : "lazy"}" decoding="async" alt="${esc(p.alt || legenda)}">
             </span>
@@ -267,7 +318,7 @@ ${selo(u.horarios, "          ")}${
     }${u.nota ? `          <p class="loja__dado">${t(u.nota)}</p>\n` : ""}${
       u.telefoneLink ? `          <p class="loja__dado">Telefone <a href="${esc(u.telefoneLink)}">${esc(u.telefoneFmt)}</a></p>\n` : ""
     }${u.mapa ? `          <p class="loja__dado"><a href="${esc(u.mapa)}" target="_blank" rel="noopener">Ver no mapa</a></p>\n` : ""
-    }${horas(u.horariosGrupos, "          ")}          ${acao(u.link, "Falar no WhatsApp", u.whatsFmt || "", " acao--ouro")}
+    }${horas(u.horariosGrupos, "          ")}          ${acao(u.link, "Falar no WhatsApp", u.whatsFmt || "", " acao--cheia")}
         </article>`).join("\n")}
       </div>
     </section>`;
@@ -333,7 +384,7 @@ export function render(d) {
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
-${cabeca(d, { fontes: base.fontes, tema: d.tons.fundo, vars: tonsDerivados(d) })}
+${cabeca(d, { fontes: base.fontes, tema: d.tons.fundo, vars: { ...tonsDerivados(d), "peca-proporcao": proporcaoPecas(d) } })}
 </head>
 <body>
 ${d.whatsLink ? `  <a class="pular" href="#falar">Ir direto para o WhatsApp</a>\n` : ""}

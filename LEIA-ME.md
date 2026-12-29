@@ -10,7 +10,7 @@ HTML estático de verdade. Sem framework, sem CDN, sem backend.
 | `c-cartao` | dentista, advogado, contador, psicólogo, estética | o **cartão gravado**: filete duplo, selo-monograma e rótulos pendurados na margem |
 | `d-floricultura` | floricultura, garden, presentes | o **buquê com a etiqueta de barbante**: pedido por ocasião no topo, vitrine de alturas irregulares e faixa de data comemorativa |
 | `e-moda` | moda feminina, boutique, alfaiataria | **"escolha sua loja"**: editorial off-white com didone fina, fotos verticais sangrando e um seletor de unidade em CSS puro que re-mira todos os botões |
-| `f-meialuz` | moda feminina, loja de bairro, catálogo curto | **a régua partida pelo medalhão**: papel morno e bronze, tudo composto no eixo, e cada seção aberta por um fio fino cortado ao meio por um ornamento pequeno — o mesmo sinal fecha o rodapé. Onde há lista, a linha é calha de ícone, fio vertical e texto. No catálogo a peça entra inteira no quadro, sem corte, e cada uma tem seu botão de WhatsApp |
+| `f-meialuz` | moda feminina, loja de bairro, catálogo curto | **a régua partida pelo medalhão**: papel morno e bronze, tudo composto no eixo, e cada seção aberta por um fio fino cortado ao meio por um ornamento pequeno — o mesmo sinal fecha o rodapé. Onde há lista, a linha é calha de ícone, fio vertical e texto. O catálogo é grade alinhada, mas o quadro não é desenhado nem cravado: a proporção é a mediana das fotos da própria loja |
 | `g-forno` | padaria, doceria, lanchonete, cafeteria | **a placa esmaltada e o endereçário**: creme, marinho e um fio dourado que desenha tudo o que não é texto; a voluta do ornamento vira a própria régua do topo, e cada unidade é um cartão de borda fina com o marcador cravado nela |
 
 ---
@@ -231,19 +231,43 @@ Esse negrito é da Archivo, que é variável de verdade no eixo de peso — a
 Cormorant do arquivo não é, e por isso nenhum texto em serifa desta página pede
 negrito: sairia sintético.
 
-**Nenhuma peça é cortada.** No catálogo cada foto entra inteira num quadro de
-proporção fixa, com uma mata clara de 8 px em volta. Assim a grade alinha nas
-duas pontas — e os botões de todas as peças caem na mesma linha — sem que
-ninguém perca a barra da saia. É a diferença para o `e-moda`, que preenche a
-célula (`cover`) e aceita o corte.
+**O catálogo é grade alinhada, e a proporção do quadro é calculada.** Duas
+colunas no celular, três no desktop; a legenda e o botão de todas as peças
+caem na mesma linha. O quadro tem proporção fixa — é o que faz a grade
+alinhar — mas essa proporção **não está cravada no CSS**: o build calcula a
+**mediana** das fotos que a loja mandou e entrega em `--peca-proporcao`.
 
-A foto é limitada por `max-width`/`max-height`, **não** por `width`/`height:
-100%`. Com altura em porcentagem o navegador não tem contra o que resolver — o
-`aspect-ratio` do quadro ainda não é altura definida nesse ponto — e cai na
-altura natural do arquivo: o quadro das fotos mais verticais estica e a legenda
-de uma peça desalinha da outra. Com os máximos, a imagem encolhe até caber nos
-dois eixos guardando a proporção dela, que dá o mesmo resultado do `contain`, e
-o quadro nunca cresce.
+Isso importa. Com um 4:5 cravado, tudo que não fosse exatamente 4:5 sobrava
+creme vazio, e em quantidade diferente a cada peça: medindo a página da
+Majulita, a foto quadrada sobrava **59 px** em cima e embaixo enquanto a
+vertical sobrava **18 px**. Com a mediana (0,824 no acervo dela) a sobra das
+verticais cai a **zero** e a das quadradas a 35 px — e some de vista, porque
+o quadro deixou de ser desenhado: **sem borda e sem mata**, fundo do próprio
+papel. O que sobra vira respiro em vez de uma caixa apontando para o buraco.
+
+Mediana e não média: uma foto deitada perdida no meio do acervo não entorta
+a grade inteira. Fica limitada entre 0,68 e 1,15, para o caso de o acervo
+todo ser extremo, e cai em 4:5 quando não há dimensão lida.
+
+A peça continua entrando **inteira**, sem corte. É a diferença para o
+`e-moda`, que preenche a célula (`cover`) e aceita o corte.
+
+**Bronze é fio, nunca chapado.** O botão cheio desta página **não** usa a cor
+de destaque. Dourado chapado numa área do tamanho de um botão puxa a página
+inteira para o amarelo queimado e briga com a tinta escura por cima — e na
+arte da própria loja o bronze só aparece como fio, ícone e letra pequena.
+
+O cheio é a **tinta da página aquecida 28% na direção do bronze**: na página
+clara dá um chocolate (`#583f27`, creme por cima a 8,9:1), na escura um creme
+amanteigado (`#e5d2b8`, café por cima a 12,7:1). Marrom de verdade em vez de
+um preto, amarrado à marca sem virar mancha amarela. A base é sempre o tom
+que mais se afasta do fundo, então a conta funciona nos dois sentidos sem
+nenhum valor cravado, e cai na base crua se o aquecimento comer o contraste.
+Sai em `--acao-fundo` e `--acao-tinta`.
+
+Como o bronze deixou de ser chapado, ele pode ser **mais marrom**: a cor da
+Majulita é `#a87848`, amostrada da arte deles, no lugar do `#bb8a52` mais
+amarelo que a versão anterior precisava para o texto do botão passar em AA.
 
 **Sobre o `whatsappLink`.** Conferido contra o servidor do WhatsApp:
 `wa.me/message/XXXX?text=…` **descarta a mensagem** — o 302 do `wa.me` manda

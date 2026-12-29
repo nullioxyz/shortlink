@@ -14,10 +14,18 @@
    encostam um no outro e somam uma coluna contínua: é ela que
    organiza a leitura, não um marcador por item.
 
-   No catálogo a peça entra INTEIRA no quadro (contain). Grade
-   regular sem cortar roupa: o quadro é claro e a sobra some
-   nele. Cortar a barra de uma saia para alinhar a grade não é
-   opção numa página de moda.
+   O catálogo é grade alinhada: legenda e botão de todas as
+   peças caem na mesma linha. O quadro tem proporção fixa, mas
+   a proporção é a MEDIANA das fotos da própria loja, lida pelo
+   build — não um 4:5 cravado que sobraria creme vazio em tudo
+   que não fosse 4:5. E o quadro não é desenhado: sem borda,
+   sem mata, fundo do próprio papel. A peça entra inteira, sem
+   corte: cortar a barra de uma saia para alinhar uma grade não
+   é opção numa página de moda.
+
+   O cheio dos botões é marrom, nunca o bronze. Bronze chapado
+   em área grande puxa a página para o amarelo queimado; aqui
+   ele é fio, ícone e letra pequena, como na arte da loja.
 
    Nenhuma cor de apoio está cravada aqui. Os três tons vêm do
    JSON e o build deriva o resto conferindo contraste, então a
@@ -61,15 +69,21 @@
   --calma-clara: #6f5c4a;
   --fio: #ded0c2;
   --fio-claro: #e6dacb;
+  /* O cheio dos botões: a tinta aquecida na direção do bronze. Nunca o
+     bronze chapado — ver o comentário em tonsDerivados(). */
+  --acao-fundo: #583f27;
+  --acao-tinta: #fff3e4;
+  /* Proporção do quadro do catálogo; o build troca pela mediana das fotos. */
+  --peca-proporcao: .8;
 
-  --cor: #bb8a52;
-  --cor-alt: #87633b;
-  --cor-sobre: #39291a;
-  --cor-texto: #87633b;
-  --cor-borda: #ac7f4b;
-  --cor-forte: #926c40;
-  --cor-veu: #f0ded0;
-  --cor-fraca: #f8eade;
+  --cor: #a87848;
+  --cor-alt: #8d653c;
+  --cor-sobre: #000000;
+  --cor-texto: #8d653c;
+  --cor-borda: #a87848;
+  --cor-forte: #835d38;
+  --cor-veu: #eddecd;
+  --cor-fraca: #f6e9dc;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -111,8 +125,8 @@ img { display: block; max-width: 100%; height: auto; }
   z-index: 40;
   padding: .875rem 1.25rem;
   border-radius: var(--pilula);
-  background: var(--cor);
-  color: var(--cor-sobre);
+  background: var(--acao-fundo);
+  color: var(--acao-tinta);
   font-weight: 500;
 }
 .pular:focus { left: .5rem; top: .5rem; }
@@ -253,7 +267,12 @@ section > .coluna { padding-top: 2.75rem; }
 /* ---------- botões -------------------------------------- */
 
 /* Pílula: a forma de botão da página, do WhatsApp grande ao botão de cada
-   peça. Não há canto reto em nada que se clica. */
+   peça. Não há canto reto em nada que se clica.
+
+   O cheio é marrom, não dourado. Dourado chapado numa área deste tamanho
+   puxa a página para o amarelo queimado e briga com a tinta escura por
+   cima; o bronze desta página é fio, ícone e letra pequena — como na arte
+   da própria loja. Ver tonsDerivados() no render. */
 .acao {
   display: flex;
   flex-wrap: wrap;
@@ -274,11 +293,11 @@ section > .coluna { padding-top: 2.75rem; }
 }
 .acao__apoio { font-weight: 400; font-size: .875rem; opacity: .8; }
 
-.acao--ouro { background: var(--cor); border-color: var(--cor); color: var(--cor-sobre); }
-.acao--ouro:hover { background: var(--cor-sobre); border-color: var(--cor-sobre); color: var(--cor); }
+.acao--cheia { background: var(--acao-fundo); border-color: var(--acao-fundo); color: var(--acao-tinta); }
+.acao--cheia:hover { background: var(--tinta); border-color: var(--tinta); }
 
-.acao--contorno { background: var(--claro); border-color: var(--cor-borda); }
-.acao--contorno:hover { background: var(--cor); border-color: var(--cor); color: var(--cor-sobre); }
+.acao--contorno { background: transparent; border-color: var(--cor-borda); }
+.acao--contorno:hover { background: var(--acao-fundo); border-color: var(--acao-fundo); color: var(--acao-tinta); }
 
 .chamada { padding-top: 0; padding-bottom: 2.5rem; }
 .chamada > .coluna { padding-top: 0; }
@@ -384,6 +403,16 @@ section > .coluna { padding-top: 2.75rem; }
 
 /* ---------- catálogo ------------------------------------ */
 
+/* Grade alinhada: legenda e botão de todas as peças caem na mesma linha.
+
+   O quadro é de proporção fixa, mas a proporção NÃO está cravada aqui — ela
+   é a mediana das fotos da própria loja, calculada pelo build e entregue em
+   --peca-proporcao. Um 4:5 cravado sobrava creme vazio em tudo que não fosse
+   4:5, e em quantidade diferente a cada peça; com a mediana a sobra cai para
+   perto de zero sozinha, seja qual for o acervo do cliente.
+
+   E o quadro não é desenhado: sem borda, sem mata, fundo do próprio papel.
+   O que sobra é respiro, não uma caixa chamando atenção para o buraco. */
 .pecas {
   width: 100%;
   max-width: var(--coluna);
@@ -391,7 +420,7 @@ section > .coluna { padding-top: 2.75rem; }
   padding: 0 var(--margem);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem .875rem;
+  gap: 2rem 1.125rem;
 }
 
 .peca { display: flex; }
@@ -399,30 +428,21 @@ section > .coluna { padding-top: 2.75rem; }
   display: flex;
   flex-direction: column;
   width: 100%;
-  text-align: center;
   text-decoration: none;
 }
 
-/* Quadro de proporção fixa com a foto inteira dentro. O claro do quadro
-   preenche a sobra, então a grade alinha sem cortar a peça. O fio em volta
-   é o mesmo bronze dos outros: sem ele a mata some dentro do papel.
-
-   A foto é limitada por max-width/max-height e NÃO por width/height: 100%.
-   Com altura em porcentagem o navegador não tem contra o que resolver — o
-   aspect-ratio ainda não é altura definida nesse momento — e cai na altura
-   natural do arquivo, o que estica o quadro das fotos mais verticais e
-   desalinha a legenda de uma peça para a outra. Com os máximos, a imagem
-   encolhe até caber nos dois eixos guardando a proporção dela, que é o
-   mesmo resultado do contain, e o quadro nunca cresce. */
+/* A foto é limitada por max-width/max-height, e não por width/height: 100%:
+   com altura em porcentagem o navegador não tem contra o que resolver — o
+   aspect-ratio ainda não é altura definida nesse ponto — e cai na altura
+   natural do arquivo, esticando o quadro das fotos mais verticais. Com os
+   máximos ela encolhe até caber nos dois eixos guardando a proporção dela,
+   que é o mesmo resultado do contain, e o quadro nunca cresce. */
 .peca__quadro {
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  aspect-ratio: 4 / 5;
-  padding: .5rem;
-  border: 1px solid var(--cor-veu);
-  background: var(--claro);
+  aspect-ratio: var(--peca-proporcao, .8);
 }
 .peca__quadro img {
   width: auto;
@@ -431,12 +451,15 @@ section > .coluna { padding-top: 2.75rem; }
   max-height: 100%;
 }
 
+/* Legenda à esquerda: é legenda de editorial, não rótulo centrado de cartão.
+   O alinhamento à esquerda dá um eixo à coluna em vez de deixar três textos
+   de larguras diferentes flutuando. */
 .peca__texto {
   display: flex;
   flex-direction: column;
   flex: 1;
   gap: .875rem;
-  padding-top: .8125rem;
+  padding-top: .75rem;
 }
 .peca__dados { display: block; }
 /* spans dentro de um <a>: sem isso eles correm na mesma linha */
@@ -444,12 +467,11 @@ section > .coluna { padding-top: 2.75rem; }
 
 .peca__nome {
   font-family: var(--display);
-  font-size: 1.25rem;
+  font-size: 1.1875rem;
   line-height: 1.25;
-  color: var(--cor-texto);
 }
 .peca__detalhe {
-  margin-top: .1875rem;
+  margin-top: .125rem;
   font-size: .8125rem;
   line-height: 1.45;
   color: var(--calma);
@@ -469,12 +491,16 @@ section > .coluna { padding-top: 2.75rem; }
   font-weight: 500;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .peca__acao { transition: background-color var(--lento) ease, color var(--lento) ease; }
+  .peca__quadro img { transition: opacity var(--lento) ease; }
+  .peca__acao { transition: background-color var(--lento) ease, color var(--lento) ease, border-color var(--lento) ease; }
 }
+.peca__link:hover .peca__quadro img,
+.peca__link:focus-visible .peca__quadro img { opacity: .88; }
 .peca__link:hover .peca__acao,
 .peca__link:focus-visible .peca__acao {
-  background: var(--cor);
-  color: var(--cor-sobre);
+  background: var(--acao-fundo);
+  border-color: var(--acao-fundo);
+  color: var(--acao-tinta);
 }
 
 /* ---------- lojas --------------------------------------- */
@@ -565,7 +591,7 @@ section > .coluna { padding-top: 2.75rem; }
 @media (prefers-reduced-motion: no-preference) {
   .redes__lista a { transition: border-color var(--lento) ease, color var(--lento) ease; }
 }
-.redes__lista a:hover { border-color: var(--cor-borda); color: var(--cor-texto); }
+.redes__lista a:hover { border-color: var(--acao-fundo); color: var(--acao-fundo); }
 
 /* ---------- rodapé -------------------------------------- */
 
@@ -615,9 +641,10 @@ section > .coluna { padding-top: 2.75rem; }
 
   .pecas {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem 1.5rem;
+    gap: 2.5rem 1.75rem;
     margin-top: 2.25rem;
   }
+  .peca__nome { font-size: 1.25rem; }
 
   .calha, .momento__link { grid-template-columns: 3.25rem minmax(0, 1fr); }
 }
