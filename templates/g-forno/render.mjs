@@ -15,6 +15,7 @@
 // aqui — cores, marca, textos e fotos saem todos do arquivo de dados.
 
 import { esc, t, juntar } from "../../nucleo/html.mjs";
+import { linkWhats } from "../../nucleo/dados.mjs";
 import { misturar, contraste } from "../../nucleo/cor.mjs";
 import { cabeca } from "../../nucleo/cabeca.mjs";
 
@@ -482,23 +483,84 @@ ${d.aviso && !d.horarios ? `        <p class="nota nota--centro">${t(d.aviso)}</
     </section>`;
 }
 
+/**
+ * Preço como a página mostra e como a mensagem do WhatsApp cita.
+ *
+ * O campo `preco` é texto livre no projeto inteiro — tanto "12,00" quanto
+ * "a partir de R$ 120" são válidos. Número puro ganha o "R$"; qualquer coisa
+ * que já tenha palavra ou símbolo passa intacta. O mesmo resultado vai para a
+ * tela e para a mensagem, então nunca aparece "R$ R$" nem some o cifrão.
+ */
+const precoDe = (preco) => (/^[\d.,]+$/.test(preco) ? `R$ ${preco}` : preco);
+
+/**
+ * O pré-pedido. Abre o WhatsApp da loja com o item já escrito — quantidade,
+ * nome e preço — e devolve a pergunta da unidade para a loja, que é quem sabe
+ * qual tem o item no balcão agora. Não existe carrinho nem pagamento aqui: a
+ * página só redige a primeira mensagem da conversa.
+ */
+function pedido(d, item) {
+  const preco = precoDe(item.preco);
+  const mensagem = `Olá! Vi o cardápio no site e quero pedir: 1x ${item.nome}`
+    + `${preco ? ` (${preco})` : ""}. Qual unidade pode me atender?`;
+  return { preco, link: linkWhats(d.whats, mensagem, d.whatsDireto) };
+}
+
+/**
+ * Uma linha do cardápio. A linha INTEIRA é o alvo do toque — nome, descrição e
+ * preço entram no nome acessível do link, e o "Pedir" é um <span> com cara de
+ * botão, não um <button> dentro de <a> (que seria HTML inválido e armadilha de
+ * teclado). Sem WhatsApp a linha continua na página, só não vira link.
+ */
+function linhaItem(d, i, recuo) {
+  const { preco, link } = pedido(d, i);
+  // Sem invólucro: nome, preço, descrição e "Pedir" são filhos diretos da
+  // grade, para o botão subir ao lado da descrição em vez de abrir uma faixa
+  // só dele embaixo de tudo.
+  const corpo = `${recuo}  <span class="item__nome">${t(i.nome)}</span>
+${preco ? `${recuo}  <span class="item__preco">${t(preco)}</span>\n` : ""}${
+    i.detalhe ? `${recuo}  <span class="item__detalhe">${t(i.detalhe)}</span>\n` : ""
+  }${i.destaque ? `${recuo}  <span class="item__selo">${t(i.destaque)}</span>\n` : ""}`;
+  const miolo = link
+    ? `${recuo}<a class="item__link" href="${esc(link)}" target="_blank" rel="noopener">
+${corpo}${recuo}  <span class="item__pedir">Pedir</span>
+${recuo}</a>`
+    : `${recuo}<div class="item__link">\n${corpo}${recuo}</div>`;
+  return `${recuo.slice(2)}<li class="item${i.favorito ? " item--favorito" : ""}">\n${miolo}\n${recuo.slice(2)}</li>`;
+}
+
+/**
+ * O cardápio em dois registros, como num balcão de verdade: o quadro atrás da
+ * caixa, com meia dúzia de coisas grandes, e o cardápio impresso que você pega
+ * com tudo. Os destaques são o quadro; o <details> por categoria é o impresso.
+ *
+ * O acordeão é <details>/<summary> puro — abre e fecha sem uma linha de
+ * JavaScript, e com o JS desligado todas as categorias continuam alcançáveis.
+ */
 function cardapio(d) {
   if (!d.servicos.length) return "";
-  return `    <section class="faixa cardapio" aria-labelledby="t-cardapio">
+  const favoritos = d.servicos.flatMap((g) => g.itens.filter((i) => i.favorito));
+  const nota = d.cardapioNota;
+  return `    <section class="faixa cardapio" id="cardapio" aria-labelledby="t-cardapio">
       <div class="coluna">
         <h2 class="titulo" id="t-cardapio">${t(d.cardapioTitulo || "Cardápio")}</h2>
 ${divisor(d.ornamento)}
-${d.servicos.map((g) => `        <div class="grupo">
-${g.grupo ? `          <h3 class="grupo__nome">${t(g.grupo)}</h3>\n` : ""}          <ul class="itens">
-${g.itens.map((i) => `            <li class="item${i.destaque ? " item--destaque" : ""}">
-              <span class="item__dados">
-                <span class="item__nome">${t(i.nome)}</span>
-${i.detalhe ? `                <span class="item__detalhe">${t(i.detalhe)}</span>\n` : ""}${
-    i.destaque ? `                <span class="item__selo">${t(i.destaque)}</span>\n` : ""
-  }              </span>
-${i.preco ? `              <span class="item__preco">${t(i.preco)}</span>\n` : ""}            </li>`).join("\n")}
-          </ul>
-        </div>`).join("\n")}
+${nota ? `        <p class="nota nota--centro">${t(nota)}</p>\n` : ""}${
+    favoritos.length ? `        <ul class="itens itens--favoritos">
+${favoritos.map((i) => linhaItem(d, i, "            ")).join("\n")}
+        </ul>\n` : ""
+  }        <div class="completo">
+${favoritos.length ? `          <h3 class="completo__titulo">Ver cardápio completo</h3>\n` : ""}
+${d.servicos.map((g, n) => `          <details class="categoria"${n === 0 ? " open" : ""}>
+            <summary class="categoria__cabeca">
+              <span class="categoria__nome">${t(g.grupo || "Cardápio")}</span>
+              <span class="categoria__conta">${g.itens.length} ${g.itens.length === 1 ? "opção" : "opções"}</span>
+            </summary>
+${g.nota ? `            <p class="categoria__nota">${t(g.nota)}</p>\n` : ""}            <ul class="itens">
+${g.itens.map((i) => linhaItem(d, i, "                ")).join("\n")}
+            </ul>
+          </details>`).join("\n")}
+        </div>
       </div>
     </section>`;
 }
@@ -598,9 +660,9 @@ ${d.logo
 
 ${chamada(d)}
 ${fotos(d)}
+${cardapio(d)}
 ${d.avaliacoes.length ? avaliacoesReais(d) : avaliacoesDemo(d, demo)}
 ${enderecos(d)}
-${cardapio(d)}
 ${horarios(d)}
 ${entrega(d)}
 ${redes(d, temMiolo)}

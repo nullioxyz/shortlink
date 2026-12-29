@@ -1,14 +1,21 @@
 // f-meialuz — moda feminina, catálogo e WhatsApp.
 //
-// Editorial de creme morno: a assinatura da loja no alto, e daí para baixo
-// tudo alinhado à esquerda. Cada título puxa uma régua fina que corre dele
-// até a borda direita da coluna — é a marca da casa, no lugar do rótulo em
-// caixa-alta. O catálogo é uma grade regular, e a peça entra INTEIRA no
-// quadro (contain): nenhuma roupa é cortada para a grade ficar bonitinha.
+// Papel morno e bronze. A página é composta no eixo: a assinatura da loja no
+// alto, e daí para baixo tudo centrado. Cada seção é aberta por uma régua
+// fina PARTIDA AO MEIO por um pequeno medalhão — é a marca da casa, no lugar
+// do rótulo em caixa-alta. O mesmo sinal fecha a página no rodapé, e o par
+// abre-e-fecha é o que dá começo e fim ao papel.
+//
+// Onde há lista (condições, momentos, horários), a linha é desenhada como
+// calha de ícone + fio vertical + texto: os fios de todas as linhas somam
+// uma coluna contínua, e é ela que organiza a leitura — não um marcador.
+//
+// O catálogo é uma grade regular, e a peça entra INTEIRA no quadro
+// (contain): nenhuma roupa é cortada para a grade ficar bonitinha.
 //
 // Os três tons da página vêm do JSON (campo "tons"), e o template funciona
-// tanto escuro (café com dourado) quanto claro (um fundo dourado inteiro):
-// os tons de apoio são derivados e conferidos em contraste a cada build.
+// tanto escuro (café com dourado) quanto claro (papel morno e bronze): os
+// tons de apoio são derivados e conferidos em contraste a cada build.
 //
 // Nada da loja mora aqui: nome, cores, fotos, peças e links vêm do JSON.
 
@@ -43,8 +50,8 @@ function apagar(tinta, fundo, limite = 0.45) {
 /**
  * Tons que nascem dos três do JSON. Ficam aqui, e não fixos no CSS, porque o
  * template serve tanto para a página escura (café com dourado) quanto para a
- * clara (um fundo dourado inteiro, por exemplo). Nenhum cinza é cravado: cada
- * tom é derivado e conferido contra o fundo em que vai ser usado.
+ * clara (papel morno e bronze). Nenhum cinza é cravado: cada tom é derivado e
+ * conferido contra o fundo em que vai ser usado.
  */
 function tonsDerivados(d) {
   const { fundo, alt, tinta } = d.tons;
@@ -64,6 +71,56 @@ function tonsDerivados(d) {
   };
 }
 
+/* --- ornamento e ícones -------------------------------------------------- */
+
+// O desenho do medalhão que parte a régua. Marca cheia e pequena: ela é
+// pontuação, não ilustração. "nenhum" deixa a régua inteira.
+const ORNAMENTOS = {
+  coracao: `<path d="M12 20.6S4 15.4 2.3 11.3C.9 7.9 3 4.4 6.6 4.4c2 0 3.6 1 5.4 3 1.8-2 3.4-3 5.4-3 3.6 0 5.7 3.5 4.3 6.9C20 15.4 12 20.6 12 20.6z"/>`,
+  losango: `<path d="M12 2.2 18.2 12 12 21.8 5.8 12z"/>`,
+  flor: `<circle cx="12" cy="7.1" r="4.3"/><circle cx="12" cy="16.9" r="4.3"/><circle cx="7.1" cy="12" r="4.3"/><circle cx="16.9" cy="12" r="4.3"/>`,
+};
+
+/** Ícones de contorno da calha das listas. Traço só, mesma grade de 24. */
+const ICONES = {
+  etiqueta: `<path d="M20.5 3.5h-7.1a2 2 0 0 0-1.4.6l-8 8a2 2 0 0 0 0 2.8l5.1 5.1a2 2 0 0 0 2.8 0l8-8a2 2 0 0 0 .6-1.4z"/><circle cx="16.6" cy="7.4" r="1.3"/>`,
+  calendario: `<rect x="3.4" y="5" width="17.2" height="15.6" rx="2.2"/><path d="M3.4 10.2h17.2M8.2 2.6v4.4M15.8 2.6v4.4"/>`,
+  relogio: `<circle cx="12" cy="12" r="8.9"/><path d="M12 6.6V12l3.6 2.2"/>`,
+  loja: `<path d="M4.6 10.4v9.1a1.2 1.2 0 0 0 1.2 1.2h12.4a1.2 1.2 0 0 0 1.2-1.2v-9.1"/><path d="m2.6 9.6 1.9-5.6a1.2 1.2 0 0 1 1.1-.8h12.8a1.2 1.2 0 0 1 1.1.8l1.9 5.6"/><path d="M2.6 9.6a2.4 2.4 0 0 0 4.7 0 2.4 2.4 0 0 0 4.7 0 2.4 2.4 0 0 0 4.7 0 2.4 2.4 0 0 0 4.7 0"/>`,
+  recibo: `<path d="M5.6 2.6v18.8l2.1-1.5 2.1 1.5 2.2-1.5 2.1 1.5 2.1-1.5 2.2 1.5V2.6z"/><path d="M9 7.8h6M9 11.8h6M9 15.8h3.4"/>`,
+  cartao: `<rect x="2.6" y="5.2" width="18.8" height="13.6" rx="2.2"/><path d="M2.6 9.8h18.8M6.4 14.8h4.2"/>`,
+  sacola: `<path d="M4.6 7.6h14.8l1 12.8H3.6z"/><path d="M8.6 10.2V6.4a3.4 3.4 0 0 1 6.8 0v3.8"/>`,
+  cabide: `<path d="M9.6 5.2A2.4 2.4 0 1 1 12 7.6v2.2"/><path d="m12 9.8-8.4 6.1a1.4 1.4 0 0 0 .8 2.5h15.2a1.4 1.4 0 0 0 .8-2.5z"/>`,
+  entrega: `<path d="M2.6 6.4h11v11h-11z"/><path d="M13.6 10.2h3.8l3 3v4.2h-6.8"/><circle cx="7" cy="18.4" r="2"/><circle cx="17.2" cy="18.4" r="2"/>`,
+  proibido: `<circle cx="12" cy="12" r="8.9"/><path d="m5.7 5.7 12.6 12.6"/>`,
+  coracao: `<path d="M12 20.6S4 15.4 2.3 11.3C.9 7.9 3 4.4 6.6 4.4c2 0 3.6 1 5.4 3 1.8-2 3.4-3 5.4-3 3.6 0 5.7 3.5 4.3 6.9C20 15.4 12 20.6 12 20.6z"/>`,
+};
+
+const svg = (miolo, classe, traco) =>
+  `<svg class="${classe}" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"` +
+  (traco
+    ? ` fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">`
+    : ` fill="currentColor">`) +
+  `${miolo}</svg>`;
+
+/** O desenho escolhido no JSON. "nenhum" (ou desconhecido) → régua lisa. */
+const marcaDe = (d) => {
+  const pedido = d.ornamento || "coracao";
+  return ORNAMENTOS[pedido] ? svg(ORNAMENTOS[pedido], "sinal") : "";
+};
+
+/** A régua partida: fio, medalhão, fio. Sem ornamento, fio inteiro. */
+function regua(d, recuo) {
+  const figura = marcaDe(d);
+  return `${recuo}<p class="marco" aria-hidden="true"><span class="marco__fio"></span>${
+    figura ? `<span class="marco__selo">${figura}</span><span class="marco__fio"></span>` : ""
+  }</p>\n`;
+}
+
+/** Régua partida mais o título centrado embaixo dela. */
+const tituloSecao = (d, id, texto, recuo) =>
+  `${regua(d, recuo)}${recuo}<h2 class="titulo" id="${esc(id)}">${t(texto)}</h2>\n`;
+
 /* --- pedaços repetidos -------------------------------------------------- */
 
 // width/height reais do arquivo: a página não pula enquanto carrega e, como
@@ -73,7 +130,7 @@ const medida = (d, src) => {
   return m ? ` width="${m.largura}" height="${m.altura}"` : "";
 };
 
-/** Botão. Dourado chapado com texto escuro, ou só o contorno. */
+/** Botão. Pílula bronze com texto escuro, ou só o contorno. */
 function acao(href, rotulo, apoio, classe = "") {
   if (!href) return "";
   return `<a class="acao${classe}" href="${esc(href)}" target="_blank" rel="noopener">
@@ -86,9 +143,10 @@ const selo = (horarios, recuo) =>
     ? `${recuo}<p class="estado" hidden data-horarios='${esc(JSON.stringify(horarios))}'><span data-selo-texto></span></p>\n`
     : "";
 
+/** Horários na mesma calha de fio das outras listas: dia | fio | faixas. */
 const horas = (grupos, recuo) => grupos.length
-  ? `${recuo}<dl class="loja__horas">
-${grupos.map((g) => `${recuo}  <div data-dias="${esc(g.dias.join(" "))}"><dt>${esc(g.rotulo)}</dt><dd>${g.textos.map(esc).join(", ")}</dd></div>`).join("\n")}
+  ? `${recuo}<dl class="horas">
+${grupos.map((g) => `${recuo}  <div class="horas__linha" data-dias="${esc(g.dias.join(" "))}"><dt class="horas__dia">${esc(g.rotulo)}</dt><dd class="horas__faixa">${g.textos.map(esc).join(", ")}</dd></div>`).join("\n")}
 ${recuo}</dl>\n`
   : "";
 
@@ -103,16 +161,45 @@ function chamada(d) {
     </section>`;
 }
 
+/**
+ * Condições: troca, pagamento, reserva. Cada linha é rótulo neutro mais o
+ * dado que importa, e o dado é que ganha peso. Nada aqui é escrito pelo
+ * template — sem o campo no JSON a seção não existe.
+ */
+function condicoes(d) {
+  if (!d.condicoes) return "";
+  const c = d.condicoes;
+  return `    <section class="faixa-clara condicoes" aria-labelledby="t-condicoes">
+      <div class="coluna">
+${tituloSecao(d, "t-condicoes", c.titulo || "Como funciona", "        ")}${
+    c.nota ? `        <p class="nota">${t(c.nota)}</p>\n` : ""
+  }        <ul class="regras">
+${c.itens.map((i) => {
+    const desenho = ICONES[i.icone] ? svg(ICONES[i.icone], "regra__fig", true) : marcaDe(d);
+    return `          <li class="regra calha">
+            <span class="calha__marca">${desenho}</span>
+            <span class="calha__texto">
+${i.rotulo ? `              <span class="regra__rotulo">${t(i.rotulo)}</span>\n` : ""}${
+      i.destaque ? `              <strong class="regra__dado">${t(i.destaque)}</strong>\n` : ""
+    }            </span>
+          </li>`;
+  }).join("\n")}
+        </ul>
+      </div>
+    </section>`;
+}
+
 function momentos(d) {
   if (!d.ocasioes.length) return "";
-  return `    <section class="faixa-clara momentos" aria-labelledby="t-momentos">
+  return `    <section class="momentos" aria-labelledby="t-momentos">
       <div class="coluna">
-        <h2 class="titulo" id="t-momentos">${t(d.momentosTitulo)}</h2>
-        <ul class="momentos__lista">
+${tituloSecao(d, "t-momentos", d.momentosTitulo, "        ")}        <ul class="momentos__lista">
 ${d.ocasioes.map((o) => `          <li class="momento">
-            <a class="momento__link" href="${esc(o.link || d.whatsLink)}" target="_blank" rel="noopener">
-              <span class="momento__nome">${t(o.rotulo)}</span>
-${o.nota ? `              <span class="momento__nota">${t(o.nota)}</span>\n` : ""}              <span class="momento__fio" aria-hidden="true"></span>
+            <a class="momento__link calha" href="${esc(o.link || d.whatsLink)}" target="_blank" rel="noopener">
+              <span class="calha__marca">${marcaDe(d)}</span>
+              <span class="momento__texto calha__texto">
+                <span class="momento__nome">${t(o.rotulo)}</span>
+${o.nota ? `                <span class="momento__nota">${t(o.nota)}</span>\n` : ""}              </span>
             </a>
           </li>`).join("\n")}
         </ul>
@@ -126,8 +213,8 @@ function catalogo(d) {
   const nota = d.galeriaNota;
   return `    <section class="catalogo" aria-labelledby="t-catalogo">
       <div class="coluna">
-        <h2 class="titulo" id="t-catalogo">${t(d.galeriaTitulo || "O catálogo")}</h2>
-${nota ? `        <p class="nota">${t(nota)}</p>\n` : ""}      </div>
+${tituloSecao(d, "t-catalogo", d.galeriaTitulo || "O catálogo", "        ")}${
+    nota ? `        <p class="nota">${t(nota)}</p>\n` : ""}      </div>
       <ul class="pecas">
 ${d.galeria.map((p, i) => {
     const alvo = p.link || d.whatsLink;
@@ -162,8 +249,8 @@ function envio(d) {
   const alvo = linkWhats(d.whats, d.envio.mensagem, d.whatsDireto);
   return `    <section class="faixa-clara envio" aria-labelledby="t-envio">
       <div class="coluna">
-        <h2 class="titulo" id="t-envio">${t(d.envio.titulo)}</h2>
-${d.envio.texto ? `        <p class="corpo">${t(d.envio.texto)}</p>\n` : ""}        ${acao(alvo, d.envio.botao, "WhatsApp", " acao--contorno")}
+${tituloSecao(d, "t-envio", d.envio.titulo, "        ")}${
+    d.envio.texto ? `        <p class="corpo">${t(d.envio.texto)}</p>\n` : ""}        ${acao(alvo, d.envio.botao, "WhatsApp", " acao--contorno")}
       </div>
     </section>`;
 }
@@ -172,15 +259,15 @@ function lojas(d) {
   if (!d.unidades.length) return "";
   return `    <section class="lojas" id="lojas" aria-labelledby="t-lojas">
       <div class="coluna">
-        <h2 class="titulo" id="t-lojas">${t(d.unidades.length > 1 ? "As lojas" : "A loja")}</h2>
-${d.unidades.map((u) => `        <article class="loja">
+${tituloSecao(d, "t-lojas", d.unidades.length > 1 ? "As lojas" : "A loja", "        ")}${
+    d.unidades.map((u) => `        <article class="loja">
           <h3 class="loja__nome">${t(u.nome)}</h3>
 ${selo(u.horarios, "          ")}${
-    u.endereco ? `          <address class="loja__dado">${t(u.endereco.linha1)}${u.endereco.linha2 ? `<br>${t(u.endereco.linha2)}` : ""}${u.endereco.cep ? `<br>CEP ${esc(u.endereco.cep)}` : ""}</address>\n` : ""
-  }${u.nota ? `          <p class="loja__dado">${t(u.nota)}</p>\n` : ""}${
-    u.telefoneLink ? `          <p class="loja__dado">Telefone <a href="${esc(u.telefoneLink)}">${esc(u.telefoneFmt)}</a></p>\n` : ""
-  }${u.mapa ? `          <p class="loja__dado"><a href="${esc(u.mapa)}" target="_blank" rel="noopener">Ver no mapa</a></p>\n` : ""
-  }${horas(u.horariosGrupos, "          ")}          ${acao(u.link, "Falar no WhatsApp", u.whatsFmt || "", " acao--ouro")}
+      u.endereco ? `          <address class="loja__dado">${t(u.endereco.linha1)}${u.endereco.linha2 ? `<br>${t(u.endereco.linha2)}` : ""}${u.endereco.cep ? `<br>CEP ${esc(u.endereco.cep)}` : ""}</address>\n` : ""
+    }${u.nota ? `          <p class="loja__dado">${t(u.nota)}</p>\n` : ""}${
+      u.telefoneLink ? `          <p class="loja__dado">Telefone <a href="${esc(u.telefoneLink)}">${esc(u.telefoneFmt)}</a></p>\n` : ""
+    }${u.mapa ? `          <p class="loja__dado"><a href="${esc(u.mapa)}" target="_blank" rel="noopener">Ver no mapa</a></p>\n` : ""
+    }${horas(u.horariosGrupos, "          ")}          ${acao(u.link, "Falar no WhatsApp", u.whatsFmt || "", " acao--ouro")}
         </article>`).join("\n")}
       </div>
     </section>`;
@@ -192,8 +279,7 @@ function enderecoSolto(d) {
   if (!d.endereco && !d.horariosGrupos.length && !d.mapa) return "";
   return `    <section class="lojas" id="lojas" aria-labelledby="t-loja">
       <div class="coluna">
-        <h2 class="titulo" id="t-loja">A loja</h2>
-        <article class="loja">
+${tituloSecao(d, "t-loja", "A loja", "        ")}        <article class="loja">
 ${selo(d.horarios, "          ")}${
     d.endereco ? `          <address class="loja__dado">${t(d.endereco.linha1)}<br>${t(d.endereco.linha2)}${d.endereco.cep ? `<br>CEP ${esc(d.endereco.cep)}` : ""}</address>\n` : ""
   }${d.telefoneLink ? `          <p class="loja__dado">Telefone <a href="${esc(d.telefoneLink)}">${esc(d.telefoneFmt)}</a></p>\n` : ""
@@ -207,8 +293,8 @@ function lojaVirtual(d) {
   if (!d.atendimento) return "";
   return `    <section class="virtual" aria-labelledby="t-virtual">
       <div class="coluna">
-        <h2 class="titulo" id="t-virtual">${t(d.atendimento.rotulo)}</h2>
-${d.atendimento.nota ? `        <p class="corpo">${t(d.atendimento.nota)}</p>\n` : ""}        ${acao(d.atendimento.link, "Abrir a loja virtual", "", " acao--contorno")}
+${tituloSecao(d, "t-virtual", d.atendimento.rotulo, "        ")}${
+    d.atendimento.nota ? `        <p class="corpo">${t(d.atendimento.nota)}</p>\n` : ""}        ${acao(d.atendimento.link, "Abrir a loja virtual", "", " acao--contorno")}
       </div>
     </section>`;
 }
@@ -222,8 +308,7 @@ function redes(d) {
   if (!itens) return "";
   return `    <section class="redes" aria-labelledby="t-redes">
       <div class="coluna">
-        <h2 class="titulo" id="t-redes">Onde a gente posta</h2>
-        <div class="redes__lista">
+${tituloSecao(d, "t-redes", "Onde a gente posta", "        ")}        <div class="redes__lista">
 ${itens}
         </div>
       </div>
@@ -255,8 +340,12 @@ ${d.whatsLink ? `  <a class="pular" href="#falar">Ir direto para o WhatsApp</a>\
   <header class="capa${d.foto ? "" : " capa--so-marca"}">
 ${d.foto ? `    <img class="capa__foto" src="${esc(d.foto)}"${medida(d, d.foto)} decoding="async" fetchpriority="high" alt="${esc(d.fotoAlt || `Peças à venda na ${d.nome}`)}">\n` : ""}    <div class="coluna capa__texto">
 ${d.logo
-    ? `      <img class="marca" src="${esc(d.logo)}"${medida(d, d.logo)} decoding="async" alt="${esc(d.nome)}">\n`
-    : `      <p class="marca marca--texto">${t(d.nome)}</p>\n`
+    // A assinatura É o nome da loja — o alt já diz isso — então ela é o h1.
+    // Sem arquivo, o nome entra como texto no mesmo lugar, também em h1:
+    // a página não pode ficar sem título de primeiro nível.
+    ? `      <h1 class="capa__titulo"><img class="marca" src="${esc(d.logo)}"${medida(d, d.logo)} decoding="async" fetchpriority="high" alt="${esc(d.nome)}"></h1>\n`
+    : `      <h1 class="marca marca--texto">${t(d.nome)}</h1>\n`
+  }${marcaDe(d) ? `      <p class="capa__selo" aria-hidden="true">${marcaDe(d)}</p>\n` : ""
   }${d.slogan ? `      <p class="capa__frase">${t(d.slogan)}</p>\n` : ""
   }${linha ? `      <p class="capa__linha">${t(linha)}</p>\n` : ""}${selo(d.horarios, "      ")}    </div>
   </header>
@@ -264,6 +353,7 @@ ${d.logo
 ${chamada(d)}
 ${momentos({ ...d, momentosTitulo: tituloMomentos })}
 ${catalogo(d)}
+${condicoes(d)}
 ${envio(d)}
 ${lojas(d)}
 ${enderecoSolto(d)}
@@ -272,7 +362,7 @@ ${redes(d)}
 
   <footer class="rodape">
     <div class="coluna">
-      <div class="rodape__interno">
+${regua(d, "      ")}      <div class="rodape__interno">
         <p class="rodape__nome">${t(d.nome)}</p>
 ${d.endereco && !d.unidades.length ? `        <address class="rodape__dado">${t(d.endereco.completo)}</address>\n` : ""}${rodapeDados ? rodapeDados + "\n" : ""}${
     linha || d.cidadeUf ? `        <p class="rodape__creditos">${t(juntar([linha, d.cidadeUf], " — "))}</p>\n` : ""

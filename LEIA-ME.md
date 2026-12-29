@@ -10,7 +10,7 @@ HTML estático de verdade. Sem framework, sem CDN, sem backend.
 | `c-cartao` | dentista, advogado, contador, psicólogo, estética | o **cartão gravado**: filete duplo, selo-monograma e rótulos pendurados na margem |
 | `d-floricultura` | floricultura, garden, presentes | o **buquê com a etiqueta de barbante**: pedido por ocasião no topo, vitrine de alturas irregulares e faixa de data comemorativa |
 | `e-moda` | moda feminina, boutique, alfaiataria | **"escolha sua loja"**: editorial off-white com didone fina, fotos verticais sangrando e um seletor de unidade em CSS puro que re-mira todos os botões |
-| `f-meialuz` | moda feminina, loja de bairro, catálogo curto | **a régua que completa o título**: creme morno, serifa fina e um fio que corre do fim de cada título até a borda; no catálogo a peça entra inteira no quadro, sem corte, e cada uma tem seu botão de WhatsApp |
+| `f-meialuz` | moda feminina, loja de bairro, catálogo curto | **a régua partida pelo medalhão**: papel morno e bronze, tudo composto no eixo, e cada seção aberta por um fio fino cortado ao meio por um ornamento pequeno — o mesmo sinal fecha o rodapé. Onde há lista, a linha é calha de ícone, fio vertical e texto. No catálogo a peça entra inteira no quadro, sem corte, e cada uma tem seu botão de WhatsApp |
 | `g-forno` | padaria, doceria, lanchonete, cafeteria | **a placa esmaltada e o endereçário**: creme, marinho e um fio dourado que desenha tudo o que não é texto; a voluta do ornamento vira a própria régua do topo, e cada unidade é um cartão de borda fina com o marcador cravado nela |
 
 ---
@@ -199,6 +199,8 @@ Todos opcionais; os outros templates ignoram. O exemplo está em
 | Campo | O que é |
 |---|---|
 | `tons` | as três cores da página: `fundo`, `alt` (as faixas e os cartões claros) e `tinta` (o texto sobre o fundo). O template traz um padrão escuro — café quase preto, creme e dourado — e o JSON troca o que quiser. **O build deriva o resto a partir daí** (texto apagado, fios, tinta dos cartões) conferindo o contraste a cada build, então inverter a página de escura para clara não quebra nenhuma legibilidade |
+| `ornamento` | o desenho do medalhão que parte a régua de cada seção: `"coracao"` (o padrão), `"losango"`, `"flor"` — ou `"nenhum"`, que deixa o fio inteiro. Desenhado em SVG pelo template, na cor do fio. É o mesmo sinal que aparece embaixo da assinatura, no rodapé e na calha das listas sem ícone nomeado |
+| `condicoes` | a lista de regras da loja: troca, pagamento, reserva. `titulo`, `nota` e `itens`, cada item com `rotulo` (o texto neutro) e `destaque` (o dado que importa, desenhado com mais peso). `"Prazo de troca: 7 dias corridos"` numa string só também funciona — o que vem depois dos dois-pontos vira o destaque. `icone` escolhe o desenho da calha: `calendario`, `etiqueta`, `recibo`, `cartao`, `loja`, `sacola`, `cabide`, `entrega`, `relogio`, `proibido`, `coracao`. Sem `icone`, entra o ornamento |
 | `whatsappLink` | um link pronto de WhatsApp no lugar do número: o atalho `wa.me/message/XXXX` do WhatsApp Business. Serve de quebra-galho — veja o aviso abaixo |
 | `galeriaTitulo` | o título do catálogo. Padrão: "O catálogo" |
 | `galeriaBotao` | o texto do botão de cada cartão. Padrão: "Quero esta peça" |
@@ -211,11 +213,37 @@ O `f-meialuz` usa `ocasioes`, `unidades`, `endereco`, `horarios`, `mapa`,
 aparece se estiver no JSON. Ele **não desenha** `avaliacoes`, `diferenciais`,
 `vitrine`, `servicos`, `dataEspecial` nem `entrega` — se vierem, o build avisa.
 
+**A régua é partida, não corrida.** O fio que marca a seção não corre do título
+até a borda: ele é cortado ao meio por um medalhão pequeno, e o título vem
+centrado embaixo dele, em caixa-alta com entreletra aberta. O mesmo par de fio
+e ornamento fecha o rodapé — abre e fecha o papel. Quem não quiser desenho
+nenhum põe `ornamento: "nenhum"` e fica só o fio.
+
+**A calha de fio organiza toda lista da página.** Condições, momentos e
+horários são desenhados do mesmo jeito: ícone na calha, um fio vertical, o
+texto. O fio é borda da célula de texto e corre a altura cheia da linha, então
+linhas encostadas somam **uma coluna contínua** — é ela que guia a leitura, no
+lugar de um marcador por item.
+
+**Nas condições, o peso está no dado, não no rótulo.** "Prazo de troca:" é só o
+caminho; "7 dias corridos" é o que a cliente veio ler, e é o que vai em negrito.
+Esse negrito é da Archivo, que é variável de verdade no eixo de peso — a
+Cormorant do arquivo não é, e por isso nenhum texto em serifa desta página pede
+negrito: sairia sintético.
+
 **Nenhuma peça é cortada.** No catálogo cada foto entra inteira num quadro de
-proporção fixa (`object-fit: contain`), com uma mata clara de 8 px em volta.
-Assim a grade alinha nas duas pontas — e os botões de todas as peças caem na
-mesma linha — sem que ninguém perca a barra da saia. É a diferença para o
-`e-moda`, que preenche a célula (`cover`) e aceita o corte.
+proporção fixa, com uma mata clara de 8 px em volta. Assim a grade alinha nas
+duas pontas — e os botões de todas as peças caem na mesma linha — sem que
+ninguém perca a barra da saia. É a diferença para o `e-moda`, que preenche a
+célula (`cover`) e aceita o corte.
+
+A foto é limitada por `max-width`/`max-height`, **não** por `width`/`height:
+100%`. Com altura em porcentagem o navegador não tem contra o que resolver — o
+`aspect-ratio` do quadro ainda não é altura definida nesse ponto — e cai na
+altura natural do arquivo: o quadro das fotos mais verticais estica e a legenda
+de uma peça desalinha da outra. Com os máximos, a imagem encolhe até caber nos
+dois eixos guardando a proporção dela, que dá o mesmo resultado do `contain`, e
+o quadro nunca cresce.
 
 **Sobre o `whatsappLink`.** Conferido contra o servidor do WhatsApp:
 `wa.me/message/XXXX?text=…` **descarta a mensagem** — o 302 do `wa.me` manda
@@ -241,6 +269,9 @@ Todos opcionais; os outros templates ignoram. O exemplo está em
 | `ornamento` | o desenho dos divisores: `"espiral"` (a voluta grega), `"trigo"`, `"losango"` ou nada. Desenhado em SVG pelo template, na cor do fio |
 | `enderecosTitulo` | o título da seção de unidades. Padrão: "Nossos endereços" com duas ou mais, "Onde a gente está" com uma |
 | `cardapioTitulo` | o título do cardápio. Padrão: "Cardápio" |
+| `cardapioNota` | uma linha sob o título ("Receita original desde 1969") |
+| `servicos[].nota` | a frase de abertura da categoria ("Feitas de modo artesanal e com leite tipo A.") |
+| `servicos[].itens[].favorito` | `true` puxa o item para a fileira de destaques, no alto do cardápio. É flag; quem quer rótulo visível no item usa `destaque`, que é texto |
 | `entregaTitulo` | o título da entrega. Padrão: "Delivery" |
 | `botaoMapa` | o texto do botão de rota. Padrão: "Como chegar" |
 | `galeria` | as fotos dos produtos: `src`, `alt` e, se quiser, `nome` e `detalhe` de legenda. Sem galeria, a seção não existe |
@@ -291,6 +322,31 @@ continua o fio de onde ele parou — por isso a espiral é gerada ponto a ponto
 (espiral de Arquimedes, contorno preenchido), afinando até virar ponta no
 miolo e chegando à grossura exata do fio na saída. Trigo e losango não têm
 cauda: viram só a medalha que corta o fio ao meio.
+
+**O cardápio tem dois registros.** No alto, os itens marcados com
+`favorito: true` saem numa fileira solta, com nome e preço grandes e a
+descrição sempre à vista — é o quadro atrás do balcão. Abaixo, "Ver cardápio
+completo" abre uma categoria por `<details>`, com a linha mais compacta — é o
+cardápio impresso que o cliente pega. **O acordeão é `<details>`/`<summary>`
+puro:** abre, fecha e responde ao teclado sem uma linha de JavaScript, e com o
+JS desligado todas as categorias continuam alcançáveis. Sem nenhum `favorito`
+no JSON, a fileira e o título "Ver cardápio completo" somem, e as categorias
+viram o cardápio inteiro.
+
+**Cada linha é um pré-pedido.** A linha toda é o alvo do toque e abre o
+WhatsApp da loja com a mensagem escrita:
+
+> Olá! Vi o cardápio no site e quero pedir: 1x Chipa Grega de Camarão
+> (R$ 19,00). Qual unidade pode me atender?
+
+A pergunta da unidade é de propósito: quem sabe o que tem no balcão agora é a
+loja, não a página. **Não existe carrinho nem pagamento** — a página só redige
+a primeira mensagem da conversa.
+
+**O preço é texto livre, e isso importa.** `"12,00"` vira `R$ 12,00` na tela e
+na mensagem; `"a partir de R$ 120"` passa intacto nos dois. A regra é simples:
+número puro ganha o cifrão, qualquer coisa com palavra ou símbolo fica como
+veio — então nunca sai "R$ R$" nem some o cifrão.
 
 **"Como chegar" não precisa do link do Maps.** Se a unidade tiver `mapa`, ele
 é usado. Se não tiver, o botão monta uma busca do Google Maps com o endereço

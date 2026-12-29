@@ -66,10 +66,10 @@ Google antes de eles aprovarem.
    Falta, de cada uma — e **nada disso eu preencho por dedução**:
 
    - **Nome** (primeiro nome e inicial do sobrenome, como o Google mostra).
-     Sem ele o cartão sai sem assinatura, que é como está agora.
+   Sem ele o cartão sai sem assinatura, que é como está agora.
    - **Estrelas.** Não desenhei nenhuma: o campo `nota` cai em 5 por omissão
-     no núcleo, e 5 por omissão é palpite, não leitura de print. O template só
-     desenha estrela quando a nota está escrita no JSON.
+   no núcleo, e 5 por omissão é palpite, não leitura de print. O template só
+   desenha estrela quando a nota está escrita no JSON.
    - **A unidade** a que cada avaliação pertence.
    - **A data**, só se aparecer como data no print ("há 2 meses" serve).
    - **O link da ficha** de cada loja, para o "Ver no Google" de cada cartão.
@@ -86,54 +86,83 @@ Google antes de eles aprovarem.
 Cada item abaixo liga uma seção inteira. Sem o dado, a seção simplesmente não
 é gerada — a página não fica com buraco.
 
-5. **Fotos da chipa.** É o que vende. Nenhuma veio, então a seção de produtos
-   não existe. Pedir 3 a 6 fotos boas, de preferência tiradas no celular com
-   luz do dia, e o nome de cada recheio. (campo `galeria`)
+5. **Conferir o cardápio inteiro com a loja.** Estão na página 20 itens em 6
+   categorias, com preço, e cada linha abre o WhatsApp com o pedido escrito.
+   **Preço de padaria muda**, então isto precisa de um "confere" antes de ir
+   ao ar — e de um combinado de quem avisa quando mudar.
 
-6. **Cardápio e preço.** Quais são os recheios, o que mais sai, quanto custa.
-   Vira a seção "Cardápio", com grupo, descrição e preço. Sem preço, muita
-   gente não chama no WhatsApp só para perguntar quanto custa. (campo
-   `servicos`)
+   Três decisões de transcrição que eu tomei e que valem confirmar:
 
-7. **Horário de cada dia, das duas lojas.** Liga a tabela de horários dentro do
-   cartão de cada unidade e o selo "Aberto agora, fecha às ___", que é
-   calculado no fuso de Campo Grande. Se as duas abrem no mesmo horário, pode
-   ser um só na raiz do JSON. (campo `horarios`, dentro de cada `unidades`)
+   - **"Bandeja com 10 unidades" saiu do nome e virou descrição** na Chipa
+   Grega Tradicional Congelada. Assim a mensagem do WhatsApp sai "1x Chipa
+   Grega Tradicional Congelada (R$ 110,00)" em vez de arrastar a medida para
+   dentro do nome. Nos líquidos foi ao contrário: "500 ml" e "300 ml"
+   **ficaram no nome**, porque é o que diferencia um suco do outro no pedido.
+   - **Maiúscula no começo de cada descrição.** Na lista que recebi elas vinham
+   em caixa baixa ("recheio de queijo caipira meia cura"), que é sintaxe de
+   lista, não escolha de quem escreveu — o próprio texto do Integral já traz
+   maiúscula depois do "!". Nada além da primeira letra foi mexido.
+   - **Os cinco destaques** (Tradicional, Carne Seca, Frango com Requeijão,
+   Banoffe e Moustache) vieram do pedido, não da loja. É a vitrine do
+   cardápio: vale perguntar à Creta se são mesmo esses que eles querem
+   empurrar.
 
-8. **Entrega.** Entregam? Em que bairros, por quanto, em quanto tempo? Vira a
-   seção "Delivery". (campo `entrega`)
+6. **Descrição dos itens que estão sem.** Sete entraram só com nome e preço:
+   Frango com Requeijão, Camarão, Doce de Leite, Nutella, Coalhada Batida,
+   Suco de Polpa 300 ml e Chá Mate 500 ml. Uma linha em cada ajuda a vender —
+   e o Camarão a R$ 19,00 sem nenhuma palavra é o caso mais caro da lista.
 
-9. **CEP e complemento de cada endereço.** Hoje só tem rua, número, bairro e
-   cidade. Com o CEP o cartão fica completo e o JSON-LD de cada filial também.
+7. **O que cada unidade tem.** A mensagem do pedido termina perguntando "Qual
+   unidade pode me atender?" justamente porque a página não sabe. Se a Creta
+   souber dizer o que sai em cada loja, dá para pôr o item ligado à unidade e
+   tirar essa pergunta do caminho do cliente.
 
-10. **Telefone fixo**, se existir, e o **CNPJ** para o rodapé.
+8. **Alergênicos.** Só o Moustache avisa "Contém açúcar". Se houver outro item
+   com aviso obrigatório, ele precisa entrar na descrição.
+
+9. **Fotos da chipa.** É o que vende, e agora que há cardápio a falta pesa
+   mais. Nenhuma veio, então a seção de produtos não existe. Pedir 3 a 6 fotos
+   boas, de preferência tiradas no celular com luz do dia. (campo `galeria`)
+
+10. **Horário de cada dia, das duas lojas.** Liga a tabela de horários dentro do
+    cartão de cada unidade e o selo "Aberto agora, fecha às ___", que é
+    calculado no fuso de Campo Grande. Se as duas abrem no mesmo horário, pode
+    ser um só na raiz do JSON. (campo `horarios`, dentro de cada `unidades`)
+
+11. **Entrega.** Entregam? Em que bairros, por quanto, em quanto tempo? Vira a
+    seção "Delivery". (campo `entrega`)
+
+12. **CEP e complemento de cada endereço.** Hoje só tem rua, número, bairro e
+    cidade. Com o CEP o cartão fica completo e o JSON-LD de cada filial também.
+
+13. **Telefone fixo**, se existir, e o **CNPJ** para o rodapé.
 
 ## Decisões que valem confirmar com a loja
 
-11. **O "Desde 1969" veio do conceito**, não de ninguém da loja. Conferir o ano
+14. **O "Desde 1969" veio do conceito**, não de ninguém da loja. Conferir o ano
     antes de pôr no ar — é o tipo de coisa que o cliente corrige na hora.
 
-12. **A frase do topo** é a mesma do conceito: "A original chipa grega
+15. **A frase do topo** é a mesma do conceito: "A original chipa grega
     recheada". Se mudou, é o campo `slogan`.
 
-13. **"Como chegar" está montando uma busca no Google Maps com o endereço
-     escrito**, porque não veio link do Maps. Funciona e cai no ponto certo.
-     Se eles tiverem a ficha da loja no Google, o link de lá é melhor: ele abre
-     a ficha com foto, horário e avaliações. (campo `mapa`, dentro de cada
-     unidade — eles mandam pelo app: *Compartilhar → Copiar link*)
+16. **"Como chegar" está montando uma busca no Google Maps com o endereço
+    escrito**, porque não veio link do Maps. Funciona e cai no ponto certo.
+    Se eles tiverem a ficha da loja no Google, o link de lá é melhor: ele abre
+    a ficha com foto, horário e avaliações. (campo `mapa`, dentro de cada
+    unidade — eles mandam pelo app: *Compartilhar → Copiar link*)
 
-14. **As cores saíram do `conceito.jpg`**, medidas no arquivo: creme `#fcf5e4`,
+17. **As cores saíram do `conceito.jpg`**, medidas no arquivo: creme `#fcf5e4`,
     marinho `#0a2a5e`, dourado ocre `#c6861f`. O dourado só aparece em linha,
     borda e ornamento — nunca em texto, porque sobre o creme ele dá 2,8:1 e
     some para quem enxerga pouco.
 
 ## Antes de pôr no ar
 
-15. **Imagem de compartilhamento, 1200 × 630.** É a foto que aparece quando o
+18. **Imagem de compartilhamento, 1200 × 630.** É a foto que aparece quando o
     link é colado no WhatsApp e no Instagram. Sem ela o link vai sem foto. Não
     gerei nenhuma porque não há foto da loja nem do produto para usar.
     (campo `og`)
 
-16. **Domínio final**, para preencher `site` e ligar o `indexar: true`.
+19. **Domínio final**, para preencher `site` e ligar o `indexar: true`.
     Enquanto `site` estiver vazio, a prévia do link sai sem foto mesmo com o
     `og` pronto — vários apps só aceitam URL absoluta.

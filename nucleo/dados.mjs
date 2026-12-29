@@ -27,21 +27,30 @@ function normalizarServicos(bruto) {
   const grupos = [];
   for (const g of lista(bruto)) {
     if (typeof g === "string") {
-      grupos.push({ grupo: "", itens: [{ nome: g.trim(), detalhe: "", preco: "", destaque: "" }] });
+      grupos.push({ grupo: "", nota: "", itens: [{ nome: g.trim(), detalhe: "", preco: "", destaque: "", favorito: false }] });
       continue;
     }
     if (!g || typeof g !== "object") continue;
     const itens = lista(g.itens).map((i) =>
       typeof i === "string"
-        ? { nome: i.trim(), detalhe: "", preco: "", destaque: "" }
-        : { nome: texto(i?.nome), detalhe: texto(i?.detalhe), preco: texto(i?.preco), destaque: texto(i?.destaque) }
+        ? { nome: i.trim(), detalhe: "", preco: "", destaque: "", favorito: false }
+        : {
+            nome: texto(i?.nome),
+            detalhe: texto(i?.detalhe),
+            preco: texto(i?.preco),
+            destaque: texto(i?.destaque),
+            // Puxa o item para a fileira de destaques do cardápio. É flag,
+            // não rótulo: quem quer rótulo visível usa "destaque", que é texto.
+            favorito: i?.favorito === true,
+          }
     ).filter((i) => i.nome);
-    if (itens.length) grupos.push({ grupo: texto(g.grupo), itens });
+    // "nota" é a frase de abertura da categoria ("Feitas de modo artesanal…").
+    if (itens.length) grupos.push({ grupo: texto(g.grupo), nota: texto(g.nota ?? g.texto), itens });
   }
   // Grupos soltos sem nome viram um só, para não criar seções órfãs.
   const semNome = grupos.filter((g) => !g.grupo);
   if (semNome.length > 1) {
-    const unido = { grupo: "", itens: semNome.flatMap((g) => g.itens) };
+    const unido = { grupo: "", nota: "", itens: semNome.flatMap((g) => g.itens) };
     return [...grupos.filter((g) => g.grupo), unido];
   }
   return grupos;
@@ -199,6 +208,39 @@ function normalizarEnvio(bruto, nome) {
     botao: texto(bruto.botao) || "Falar no WhatsApp",
     mensagem: texto(bruto.mensagem) || `Olá! Vim pela página da ${nome} e compro de outra cidade. Queria saber sobre envio.`,
   };
+}
+
+/**
+ * Lista de condições: troca, pagamento, reserva, o que a loja repete todo dia
+ * no WhatsApp. Cada linha é um rótulo neutro mais o dado que importa —
+ * "Prazo de troca:" / "7 dias corridos" — e o template desenha o dado com
+ * mais peso. Só isso: nada aqui é inventado quando o JSON vem vazio.
+ */
+function normalizarCondicoes(bruto) {
+  if (!bruto || typeof bruto !== "object" || Array.isArray(bruto)) {
+    const itens = normalizarCondicaoItens(bruto);
+    return itens.length ? { titulo: "", nota: "", itens } : null;
+  }
+  const itens = normalizarCondicaoItens(bruto.itens);
+  if (!itens.length) return null;
+  return { titulo: texto(bruto.titulo), nota: texto(bruto.nota), itens };
+}
+
+function normalizarCondicaoItens(bruto) {
+  return lista(bruto).map((i) => {
+    if (typeof i === "string") i = { rotulo: i };
+    // "Prazo de troca: 7 dias corridos" numa string só também funciona: o
+    // que vem depois dos dois-pontos é o dado.
+    let rotulo = texto(i?.rotulo);
+    let destaque = texto(i?.destaque);
+    if (!destaque && rotulo.includes(":")) {
+      const corte = rotulo.indexOf(":");
+      destaque = rotulo.slice(corte + 1).trim();
+      rotulo = rotulo.slice(0, corte + 1).trim();
+    }
+    if (!rotulo && !destaque) return null;
+    return { rotulo, destaque, icone: texto(i?.icone).toLowerCase() };
+  }).filter(Boolean);
 }
 
 /** Botão opcional de atendimento automático (catálogo, bot, loja virtual). */
@@ -407,6 +449,9 @@ export function normalizar(bruto, baseTemplate) {
     catalogoNota: texto(bruto?.catalogoNota),
     dataEspecial: normalizarDataEspecial(bruto?.dataEspecial, nome, whats),
     entrega: normalizarEntrega(bruto?.entrega),
+    // Troca, pagamento, reserva: o que a loja repete todo dia no WhatsApp.
+    // Template que não conhece o campo ignora.
+    condicoes: normalizarCondicoes(bruto?.condicoes),
     unidades,
     galeria: normalizarGaleria(bruto?.galeria, nome, whats, whatsDireto),
     galeriaTitulo: texto(bruto?.galeriaTitulo),
@@ -417,6 +462,7 @@ export function normalizar(bruto, baseTemplate) {
     // não usa continua recebendo string vazia e nem repara.
     enderecosTitulo: texto(bruto?.enderecosTitulo),
     cardapioTitulo: texto(bruto?.cardapioTitulo),
+    cardapioNota: texto(bruto?.cardapioNota),
     entregaTitulo: texto(bruto?.entregaTitulo),
     botaoMapa: texto(bruto?.botaoMapa),
     // O desenho que marca os divisores: "espiral", "trigo", "losango" — ou

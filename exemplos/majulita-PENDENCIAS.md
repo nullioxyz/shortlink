@@ -48,18 +48,53 @@ Google antes de eles aprovarem.
    levemente macio. **Pedir o vetor** (`.svg`, `.ai`, `.pdf` ou `.eps`) ou, na
    falta dele, um PNG de 1000 px ou mais.
 
+## A página foi redesenhada a partir da referência da loja
+
+A arte de "Política de trocas" que eles publicaram
+(`templates/lojamajulita/referencia.jpg`) virou a direção visual da página:
+fundo rosado em vez do creme neutro, bronze no lugar do dourado mais amarelo,
+nada de branco nem de preto, botões em pílula, e cada seção aberta por um fio
+fino cortado ao meio por um coração. **Só a linguagem foi usada — nenhum
+texto, foto, ilustração ou letra da arte deles foi copiado.**
+
+Falta o conteúdo que daria vida à parte principal da referência:
+
+5. **A política de trocas, escrita.** A referência é exatamente isso, e a
+   página agora tem a seção pronta para recebê-la (campo `condicoes`): uma
+   lista com ícone, fio e, em cada linha, o rótulo mais o dado em destaque.
+   Está vazia porque **nada disso foi passado** — prazo, exigência de etiqueta,
+   comprovante, onde a troca é feita, o que não troca. Não inventei nenhum
+   desses números. Com o texto da loja na mão, é só preencher:
+
+   ```json
+   "condicoes": {
+     "titulo": "Política de trocas",
+     "itens": [
+       { "icone": "calendario", "rotulo": "Prazo de troca:", "destaque": "___ dias" },
+       { "icone": "etiqueta",   "rotulo": "___" }
+     ]
+   }
+   ```
+
+   Ícones disponíveis: `calendario`, `etiqueta`, `recibo`, `cartao`, `loja`,
+   `sacola`, `cabide`, `entrega`, `relogio`, `proibido`, `coracao`.
+
+6. **Formas de pagamento.** Mesma seção, mesma lista. Cartão, pix, parcelamento
+   — se eles passarem, entra junto das trocas sem mexer em mais nada.
+
 ## Decisões que valem confirmar com a loja
 
-5. **A cor do logo na página.** A página usa o logo dourado original
-   (`imagens/majulita/logo.webp`), sobre fundo branco — do mesmo jeito que a
-   marca já usa. Existe também uma versão monocromática escura dos mesmos
-   traços (`imagens/majulita/logo-escuro.webp`), caso um dia a página vá para
-   um fundo dourado ou claro demais para o dourado aparecer.
+7. **A cor do logo na página.** A página usa o logo dourado original
+   (`imagens/majulita/logo.webp`), agora sobre o fundo rosado da referência —
+   que é o mesmo fundo em que a marca já assina nas artes dela. Existe também
+   uma versão monocromática escura dos mesmos traços
+   (`imagens/majulita/logo-escuro.webp`), caso um dia a página vá para um
+   fundo claro demais para o dourado aparecer.
 
-6. **A frase do topo.** Saiu a pedido. Se quiserem uma, é o campo `slogan` —
+8. **A frase do topo.** Saiu a pedido. Se quiserem uma, é o campo `slogan` —
    uma linha só, em serifa fina embaixo do logo.
 
-7. **Preço.** Nenhuma peça tem preço, porque nenhum foi passado. Sem preço o
+9. **Preço.** Nenhuma peça tem preço, porque nenhum foi passado. Sem preço o
    catálogo perde força: muita gente não chama no WhatsApp só para perguntar
    quanto custa.
 
@@ -68,22 +103,22 @@ Google antes de eles aprovarem.
 Cada item abaixo liga uma seção inteira. Sem o dado, a seção simplesmente não
 é gerada — a página não fica com buraco.
 
-8. **Endereço, horário de cada dia e link do Google Maps.** Ligam a seção
+10. **Endereço, horário de cada dia e link do Google Maps.** Ligam a seção
    "A loja" e o selo "Aberto agora / Fechado". Se houver mais de uma unidade,
    é o campo `unidades`, uma por loja.
-9. **Envio para fora.** Mandam para outras cidades? Como, e em quanto tempo?
+11. **Envio para fora.** Mandam para outras cidades? Como, e em quanto tempo?
    (campo `envio`)
-10. **Loja virtual.** O link atual aparece fora de serviço, então ficou de fora.
+12. **Loja virtual.** O link atual aparece fora de serviço, então ficou de fora.
     Quando houver um novo, é o campo `atendimento`. (campo `atendimento`)
-11. **Instagram, TikTok e Facebook** (usuário), para o rodapé e o `sameAs` do
+13. **Instagram, TikTok e Facebook** (usuário), para o rodapé e o `sameAs` do
     JSON-LD.
 
 ## Antes de pôr no ar
 
-12. **Imagem de compartilhamento, 1200 × 630.** É a foto que aparece quando o
+14. **Imagem de compartilhamento, 1200 × 630.** É a foto que aparece quando o
     link é colado no WhatsApp e no Instagram. Sem ela o link vai sem foto.
     Não gerei uma recortando as fotos da loja porque qualquer corte 1200 × 630
     cortaria a peça. (campo `og`)
-13. **Domínio final**, para preencher `site` e ligar o `indexar: true`.
+15. **Domínio final**, para preencher `site` e ligar o `indexar: true`.
     Enquanto `site` estiver vazio, a prévia do link sai sem foto mesmo com o
     `og` pronto — vários apps só aceitam URL absoluta.

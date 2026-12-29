@@ -520,31 +520,35 @@ blockquote.opiniao__texto p { margin: 0; }
 
 /* ---------- cardápio ------------------------------------ */
 
-.grupo + .grupo { margin-top: 2rem; }
-.grupo:first-of-type { margin-top: 1.75rem; }
+/* Cardápio é lista, não grade de cartões: o olho desce os nomes pela esquerda
+   e os preços pela direita. É o único bloco alinhado à esquerda da página —
+   tabela de dados não se lê centrada. */
 
-.grupo__nome {
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: 1.1875rem;
-  letter-spacing: .01em;
-  text-align: center;
-  color: var(--calma-clara);
-}
-.grupo__nome + .itens { margin-top: .75rem; }
+.cardapio .nota--centro { margin-inline: auto; max-width: 30ch; }
 
-.item {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .75rem 1rem;
-  padding: .8125rem 0;
-  border-bottom: 1px solid var(--fio-claro);
-}
+.itens { margin-top: 1.5rem; }
+
+.item { border-bottom: 1px solid var(--fio-claro); }
 .item:first-child { border-top: 1px solid var(--fio-claro); }
 
-.item__dados { display: block; }
+/* A linha inteira é o alvo do toque. Grade de duas colunas: dados à esquerda,
+   preço no alto da direita e o "Pedir" logo abaixo dele. */
+.item__link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1rem;
+  padding: .875rem 0;
+  text-decoration: none;
+}
+a.item__link { padding-bottom: 1rem; }
+
+/* Linha 1: nome e preço. Linha 2: descrição e o botão, lado a lado. Linha 3:
+   o selo, quando houver. Nada de faixa vazia só para o botão. */
+.item__nome { grid-area: 1 / 1 / 2 / 2; }
+.item__detalhe { grid-area: 2 / 1 / 3 / 2; }
+.item__selo { grid-area: 3 / 1 / 4 / 2; }
 .item__nome, .item__detalhe, .item__selo { display: block; }
+
 .item__nome {
   font-family: var(--display);
   font-weight: 700;
@@ -552,9 +556,10 @@ blockquote.opiniao__texto p { margin: 0; }
   line-height: 1.25;
 }
 .item__detalhe {
-  margin-top: .1875rem;
+  margin-top: .25rem;
   font-size: .8125rem;
-  line-height: 1.45;
+  line-height: 1.5;
+  max-width: 44ch;
 }
 .item__selo {
   margin-top: .375rem;
@@ -562,7 +567,9 @@ blockquote.opiniao__texto p { margin: 0; }
   font-weight: 500;
   color: var(--tinta-clara);
 }
-.item--destaque .item__selo::before {
+/* O losango acompanha qualquer selo, não só o de um estado de linha que não
+   existe mais — a classe do <li> hoje marca destaque, não rótulo. */
+.item__selo::before {
   content: "";
   display: inline-block;
   width: 4px; height: 4px;
@@ -571,12 +578,126 @@ blockquote.opiniao__texto p { margin: 0; }
   background: var(--ouro-claro);
   transform: rotate(45deg);
 }
+
 .item__preco {
-  flex: none;
+  grid-area: 1 / 2 / 2 / 3;
+  align-self: start;
+  justify-self: end;
   font-family: var(--display);
   font-weight: 700;
   font-size: 1.0625rem;
   white-space: nowrap;
+}
+
+/* Pedir fica sob o preço, na mesma coluna: o polegar cai na direita e a
+   coluna de preços continua inteira para quem só quer comparar valor. */
+.item__pedir {
+  grid-area: 2 / 2 / 4 / 3;
+  justify-self: end;
+  align-self: start;
+  margin-top: .5rem;
+  padding: .5rem .875rem;
+  border: 1px solid var(--ouro-claro);
+  border-radius: var(--curva-menor);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .item__pedir { transition: background-color var(--lento) ease, color var(--lento) ease, border-color var(--lento) ease; }
+}
+.item__link:hover .item__pedir,
+.item__link:focus-visible .item__pedir {
+  background: var(--tinta-clara);
+  border-color: var(--tinta-clara);
+  color: var(--claro);
+}
+
+/* Os destaques são as mesmas linhas, com mais ar e nome maior: é o quadro
+   atrás do balcão, não um cartão de vitrine. */
+.itens--favoritos .item__link { padding: 1.125rem 0 1.25rem; }
+.itens--favoritos .item__nome { font-size: 1.25rem; }
+.itens--favoritos .item__preco { font-size: 1.25rem; }
+
+/* ---------- cardápio completo (acordeão) ---------------- */
+
+.completo { margin-top: 2.5rem; }
+/* Sem destaques acima, as categorias são o cardápio inteiro e não há título
+   intermediário: elas sobem e encostam no divisor da seção. */
+.completo:first-of-type { margin-top: 1.5rem; }
+
+.completo__titulo {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 1.25rem;
+  letter-spacing: .01em;
+  text-align: center;
+}
+
+.categoria { border-bottom: 1px solid var(--ouro-claro); }
+.categoria:first-of-type { border-top: 1px solid var(--ouro-claro); margin-top: 1.25rem; }
+
+.categoria__cabeca {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 3.25rem;
+  padding: .9375rem 2.25rem .9375rem 0;
+  position: relative;
+  cursor: pointer;
+  list-style: none;
+}
+/* O triângulo do navegador some: no lugar dele, o mais-menos dourado, que é
+   sinal de cardápio impresso e não de menu de aplicativo. */
+.categoria__cabeca::-webkit-details-marker { display: none; }
+.categoria__cabeca::before,
+.categoria__cabeca::after {
+  content: "";
+  position: absolute;
+  right: .375rem;
+  top: 50%;
+  width: .6875rem;
+  height: 1px;
+  background: var(--ouro-claro);
+}
+.categoria__cabeca::after { transform: rotate(90deg); }
+[open] > .categoria__cabeca::after { transform: none; }
+
+.categoria__nome {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.25;
+}
+.categoria__conta {
+  flex: none;
+  font-size: .75rem;
+  color: var(--calma-clara);
+}
+
+.categoria__nota {
+  margin-bottom: .25rem;
+  font-size: .875rem;
+  line-height: 1.55;
+  color: var(--calma-clara);
+  max-width: 48ch;
+}
+.categoria .itens { margin-top: .75rem; margin-bottom: 1.25rem; }
+.categoria .item:first-child { border-top: 1px solid var(--fio-claro); }
+
+/* O cardápio completo é o impresso que você pega: mesma linha, menos corpo.
+   Sem esse degrau os dois registros viram a mesma coisa duas vezes. */
+.categoria .item__link { padding: .75rem 0 .875rem; }
+.categoria .item__nome,
+.categoria .item__preco { font-size: .9375rem; }
+.categoria .item__detalhe { margin-top: .1875rem; font-size: .75rem; }
+.categoria .item__pedir {
+  margin-top: .375rem;
+  padding: .4375rem .8125rem;
+  font-size: .6875rem;
 }
 
 /* ---------- horários e selo ----------------------------- */
@@ -726,6 +847,10 @@ blockquote.opiniao__texto p { margin: 0; }
   .pontos { gap: 3.25rem; }
   .ponto { padding: 2.25rem 2rem 1.75rem; }
 
-  .item { padding: .9375rem 0; }
+  .item__link { padding: 1rem 0; }
   .item__nome, .item__preco { font-size: 1.125rem; }
+  .itens--favoritos .item__nome,
+  .itens--favoritos .item__preco { font-size: 1.375rem; }
+  .completo__titulo { font-size: 1.4375rem; }
+  .categoria__nome { font-size: 1.125rem; }
 }

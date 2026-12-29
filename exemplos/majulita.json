@@ -5,13 +5,14 @@
   "descricao": "Catálogo da Majulita: veja as peças e fale direto no WhatsApp.",
   "whatsappLink": "https://wa.me/message/FFECN4PNLRBAD1",
   "mensagem": "Olá! Vim pelo site da Majulita e queria ver as peças.",
-  "cor": "#c89a5b",
+  "cor": "#bb8a52",
   "tons": {
-    "fundo": "#faf6f0",
-    "alt": "#ffffff",
-    "tinta": "#2a2118"
+    "fundo": "#fbede2",
+    "alt": "#fff3e4",
+    "tinta": "#39291a"
   },
   "logo": "imagens/majulita/logo.webp",
+  "ornamento": "coracao",
   "galeriaTitulo": "Catálogo",
   "galeriaBotao": "Quero esta peça",
   "galeria": [

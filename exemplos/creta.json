@@ -19,10 +19,152 @@
   "logo": "imagens/creta/logo.webp",
   "logoCompleto": true,
   "enderecosTitulo": "Nossos endereços",
+  "cardapioTitulo": "Cardápio",
+  "cardapioNota": "Receita original desde 1969",
+  "servicos": [
+    {
+      "grupo": "Chipas gregas recheadas salgadas",
+      "nota": "Salgado com receita original, desde 1969. Massa fininha e crocante recheada com deliciosos sabores.",
+      "itens": [
+        {
+          "nome": "Chipa Grega Tradicional",
+          "preco": "12,00",
+          "detalhe": "Recheio de queijo caipira meia cura.",
+          "favorito": true
+        },
+        {
+          "nome": "Chipa Grega de Carne Seca",
+          "preco": "16,00",
+          "detalhe": "Carne seca com requeijão. Receita do recheio assinada pelo grande chef Marcílio Galeano.",
+          "favorito": true
+        },
+        {
+          "nome": "Chipa Grega de Frango com Requeijão",
+          "preco": "12,00",
+          "favorito": true
+        },
+        {
+          "nome": "Chipa Grega Integral",
+          "preco": "12,00",
+          "detalhe": "Para comer sem culpa! Massa integral recheada com queijo caipira meia cura."
+        },
+        {
+          "nome": "Chipa Grega de Bacalhau",
+          "preco": "19,00",
+          "detalhe": "Bacalhau com azeitonas pretas. Acompanha azeite aromatizado."
+        },
+        {
+          "nome": "Chipa Grega de Camarão",
+          "preco": "19,00"
+        },
+        {
+          "nome": "Chipa Grega Tradicional Congelada",
+          "preco": "110,00",
+          "detalhe": "Bandeja com 10 unidades. Recheio de queijo caipira meia cura."
+        },
+        {
+          "nome": "Chipa Grega Caprese",
+          "preco": "16,00",
+          "detalhe": "Mozzarella de búfala, tomate seco e manjericão."
+        }
+      ]
+    },
+    {
+      "grupo": "Chipas gregas recheadas doces",
+      "nota": "Contêm como base a nossa chipa grega tradicional de queijo caipira.",
+      "itens": [
+        {
+          "nome": "Chipa Grega de Goiabada",
+          "preco": "16,00",
+          "detalhe": "A famosa Romeu e Julieta!"
+        },
+        {
+          "nome": "Chipa Grega de Doce de Leite",
+          "preco": "16,00"
+        },
+        {
+          "nome": "Chipa Grega de Nutella",
+          "preco": "16,00"
+        },
+        {
+          "nome": "Chipa Grega de Banoffe",
+          "preco": "16,00",
+          "detalhe": "Novidade da casa! Queijo caipira, banana, doce de leite e uma pitada de canela.",
+          "favorito": true
+        }
+      ]
+    },
+    {
+      "grupo": "Coalhadas",
+      "nota": "Feitas de modo artesanal e com leite tipo A. Sem adição de açúcar ou conservantes.",
+      "itens": [
+        {
+          "nome": "Coalhada Batida",
+          "preco": "12,00"
+        },
+        {
+          "nome": "Coalhada com Geleia de Morango",
+          "preco": "22,00",
+          "detalhe": "Geleia de morango 100% artesanal."
+        }
+      ]
+    },
+    {
+      "grupo": "Smoothie",
+      "nota": "Todos são à base de coalhada.",
+      "itens": [
+        {
+          "nome": "Espartano 400 ml",
+          "preco": "18,00",
+          "detalhe": "Açaí + banana."
+        }
+      ]
+    },
+    {
+      "grupo": "Sucos",
+      "itens": [
+        {
+          "nome": "Suco de Laranja 500 ml",
+          "preco": "14,00",
+          "detalhe": "Espremido na hora."
+        },
+        {
+          "nome": "Suco de Laranja 300 ml",
+          "preco": "10,00",
+          "detalhe": "Espremido na hora."
+        },
+        {
+          "nome": "Suco de Polpa 300 ml",
+          "preco": "9,00"
+        }
+      ]
+    },
+    {
+      "grupo": "Chás",
+      "itens": [
+        {
+          "nome": "Chá Mate 500 ml",
+          "preco": "12,00"
+        },
+        {
+          "nome": "Moustache",
+          "preco": "14,00",
+          "detalhe": "Espuma de gengibre + chá mate com limão. Contém açúcar.",
+          "favorito": true
+        }
+      ]
+    }
+  ],
   "avaliacoes": [
-    { "texto": "a melhor chipa de campo grande. Sempre vou com minha familia." },
-    { "texto": "sou de sp e nunca comi algo tão bom assim. Sempre que vou a campo grande vou comer nesse lugar." },
-    { "texto": "A melhor de CG" }
+    {
+      "texto": "a melhor chipa de campo grande. Sempre vou com minha familia."
+    },
+    {
+      "texto": "sou de sp e nunca comi algo tão bom assim. Sempre que vou a campo grande vou comer nesse lugar."
+    },
+    {
+      "texto": "A melhor de CG"
+    }
   ],
   "unidades": [
     {
